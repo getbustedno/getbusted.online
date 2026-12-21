@@ -2,7 +2,7 @@
 # Brukes av build.py (bare forsiden per land; hjelp og juridiske sider lenker til engelsk, finlandssvensk til svensk).
 # Kort og tall fra appens cards.json på v1.0.5 (des 2026). Ingen alkoholord, ingen priser.
 # Finland og Tyskland er ikke åpnet i butikkene ennå: merkene sier «Tulossa pian» / «Bald verfügbar» og er ikke lenker.
-# Irland: App Store er åpen (samme app), Google Play er ikke slått på i Irland ennå.
+# Irland og Finland: App Store og Google Play er åpne (21. des). Tyskland: bare App Store.
 
 NEW_LANGS = ['fi', 'fs', 'de', 'ie']
 HREFLANG = {'fi': 'fi', 'fs': 'sv-FI', 'de': 'de', 'ie': 'en-IE'}
@@ -174,7 +174,7 @@ NEW_T['fi'] = dict(
        ('Montako voi pelata?', '2-30. Isot porukat saavat enemmän kortteja, jotka koskevat kaikkia yhtä aikaa.'),
        ('Suomeksi vai ruotsiksi?', 'Molemmilla. Valitse Suomi tai Svenska aloitusnäytöltä, ja vaihda kieltä kesken pelin kortin kulman FI/SV-napista.'),
        ('Voiko pelata joukkueina?', 'Kyllä. Valitse parit tai kaksi joukkuetta, Punainen vastaan Sininen, kun aloitatte pelin. Sovellus laskee pisteet.'),
-       ('Mistä saan sen?', 'iPhonelle App Storesta: hae ”Get Busted” tai napauta painiketta sivun yläosassa. Android-versio tulee pian Google Playhin.')],
+       ('Mistä saan sen?', 'Hae ”Get Busted” App Storesta (iPhone) tai Google Playsta (Android), tai napauta painiketta sivun yläosassa.')],
   help='Ohjeet', privacy='Tietosuoja', contact='Yhteystiedot', foot='Täysi-ikäisille (18+)',
   terms='Käyttöehdot', cookies='Evästeet', buy='Ostot ja palautukset', skip='Siirry sisältöön', orgno='Org. nro', country='Norja',
   u=_u(h1=('Bilepeli, joka ', 'vie', ' illan'),
@@ -228,7 +228,7 @@ NEW_T['fs'] = dict(
        ('Hur många kan spela?', '2 till 30. Stora gäng får fler kort som gäller alla samtidigt.'),
        ('Svenska eller finska?', 'Båda. Välj Suomi eller Svenska på startskärmen, och byt språk mitt i spelet med FI/SV i hörnet av kortet.'),
        ('Kan vi spela i lag?', 'Ja. Välj duos eller två lag, Röd mot Blå, när ni startar spelet. Appen räknar poängen.'),
-       ('Var laddar jag ner den?', 'På iPhone i App Store: sök på «Get Busted» eller tryck på knappen högst upp på sidan. Android-versionen kommer snart till Google Play.')],
+       ('Var laddar jag ner den?', 'Sök på «Get Busted» i App Store (iPhone) eller Google Play (Android), eller tryck på knappen högst upp på sidan.')],
   help='Hjälp', privacy='Integritet', contact='Kontakt', foot='För vuxna 18+',
   terms='Villkor', cookies='Cookies', buy='Köp och återbetalning', skip='Hoppa till innehållet', orgno='Org.nr', country='Norge',
   u=_u(h1=('Partyspelet som ', 'tar över', ' kvällen'),
@@ -334,7 +334,7 @@ NEW_T['ie'] = dict(
        ('How many can play?', 'From 2 to 30. Big groups get more cards that apply to everyone at once.'),
        ('How do I get the Irish cards?', 'Pick Ireland on the start screen. Phones set to English (Ireland) or Irish start there by themselves.'),
        ('Can we play in teams?', 'Yes. Pick duos or two teams, Red vs Blue, when you set up the game. The app keeps the score.'),
-       ('Where do I get it?', 'On iPhone, search for "Get Busted" in the App Store or tap the button at the top of the page. Android is coming soon on Google Play.')],
+       ('Where do I get it?', 'Search for "Get Busted" in the App Store (iPhone) or on Google Play (Android), or tap the button at the top of the page.')],
   help='Help', privacy='Privacy', contact='Contact', foot='Adults 18+',
   terms='Terms of use', cookies='Cookies', buy='Purchases & refunds', skip='Skip to content', orgno='Org. no.', country='Norway',
   u=_u(h1=('The party game that ', 'runs the night', ''),
@@ -344,7 +344,7 @@ NEW_T['ie'] = dict(
 )
 
 # Butikkmerker: ('ios'|'play', live?) Live = lenke via season.js (STORE). Ikke live = «snart»-tekst og ingen lenke.
-STORES = {'fi': (True, False), 'fs': (True, False), 'de': (True, False), 'ie': (True, False)}  # (App Store, Google Play). Sett Play til True når Android 1.0.5 er ute.
+STORES = {'fi': (True, True), 'fs': (True, True), 'de': (True, False), 'ie': (True, True)}  # (App Store, Google Play). 21. des: Play åpnet i FI og IE. DE: sett Play til True når Tyskland er slått på i Play Console.
 STORE_URL = {'ios': 'https://apps.apple.com/app/id6822369497', 'play': 'https://play.google.com/store/apps/details?id=no.getbusted.app'}
 DL_ON = {'fi': 'Lataa', 'fs': 'Hämta i', 'de': 'Laden im', 'ie': 'Download on'}
 
