@@ -418,7 +418,7 @@ def tbl(caption, heads, rows):
 LEGAL = {}
 
 # ===== English (UK-oriented, also EU readers) =====
-LEGAL['en'] = dict(updated='Last updated: 7 October 2026', updated_terms='Last updated: 8 October 2026', updated_purchases='Last updated: 8 October 2026')
+LEGAL['en'] = dict(updated_privacy='Last updated: 21 December 2026', updated='Last updated: 7 October 2026', updated_terms='Last updated: 8 October 2026', updated_purchases='Last updated: 8 October 2026')
 
 LEGAL['en']['privacy'] = ('Privacy policy', 'How Get Busted handles personal data in the app and on the websites: no accounts, no ads, no analytics.', 'Privacy', f"""
 <h2>In short</h2>
@@ -427,6 +427,7 @@ LEGAL['en']['privacy'] = ('Privacy policy', 'How Get Busted handles personal dat
   <li>The names you enter and your settings are stored only on your phone.</li>
   <li>Purchases go through Apple or Google. We use RevenueCat to keep track of which packs you own, with a random ID and no name.</li>
   <li>This website, getbusted.online, has no visitor statistics and no cookies. It only remembers the language you chose.</li>
+  <li>If you report a card or suggest a country, only what you send yourself is sent, with no name or ID.</li>
 </ul>
 
 <h2>Who is responsible</h2>
@@ -455,6 +456,10 @@ LEGAL['en']['privacy'] = ('Privacy policy', 'How Get Busted handles personal dat
   <li>The app may ask Apple or Google to show a dialog for rating the app in the store. We do not find out what you answer.</li>
   <li>Song cards may have a button that opens Spotify. Spotify's own terms and privacy policy then apply.</li>
 </ul>
+
+<h3>Report a card and suggest a country</h3>
+<p>You can report a card (⋯ in the game) or suggest a country we do not cover yet (in the country picker). Nothing is sent until you tap Send yourself: the card's number and its text as it appears in the card collection (without the names you entered), the reason you chose, anything you write, language, app version and whether it is an iPhone or Android. Country suggestions also include your phone's language setting (for example pl-PL). No user ID or device ID is sent, and IP addresses are not stored. Please do not write names or contact details in the field.</p>
+<p>Reports are received and stored by Cloudflare (Cloudflare, Inc.) in the EU as our processor. We get a short notification on our phone through the ntfy service with the reason and card number, never what you wrote. Reports are only used to fix cards and choose new countries. The legal basis is our legitimate interest in fixing mistakes and improving the game (GDPR Art. 6(1)(f)). Reports are deleted after 12 months at the latest.</p>
 
 <h2>The websites</h2>
 <h3>Hosting</h3>
@@ -599,7 +604,7 @@ LEGAL['en']['cookies'] = ('Cookies and local storage', 'What getbusted.online st
 """)
 
 # ===== Svenska =====
-LEGAL['sv'] = dict(updated='Senast uppdaterad: 19 oktober 2026', updated_terms='Senast uppdaterad: 8 oktober 2026', updated_purchases='Senast uppdaterad: 8 oktober 2026', updated_cookies='Senast uppdaterad: 7 oktober 2026')
+LEGAL['sv'] = dict(updated_privacy='Senast uppdaterad: 21 december 2026', updated='Senast uppdaterad: 19 oktober 2026', updated_terms='Senast uppdaterad: 8 oktober 2026', updated_purchases='Senast uppdaterad: 8 oktober 2026', updated_cookies='Senast uppdaterad: 7 oktober 2026')
 
 LEGAL['sv']['privacy'] = ('Integritetspolicy', 'Så hanterar Get Busted personuppgifter i appen och på webbplatserna: inga konton, ingen reklam, ingen analys.', 'Integritet', f"""
 <h2>Kort sagt</h2>
@@ -609,6 +614,7 @@ LEGAL['sv']['privacy'] = ('Integritetspolicy', 'Så hanterar Get Busted personup
   <li>Köp går via Apple eller Google. Vi använder RevenueCat för att hålla koll på vilka paket du äger, med ett slumpmässigt ID utan namn.</li>
   <li>Den här webbplatsen, getbusted.online, har ingen besöksstatistik och inga cookies. Den kommer bara ihåg språket du har valt.</li>
   <li>Appen är bara för personer som är minst 18 år.</li>
+  <li>Om du rapporterar ett kort eller föreslår ett land skickas bara det du själv skickar in, utan namn eller ID.</li>
 </ul>
 
 <h2>Vem är ansvarig</h2>
@@ -623,7 +629,7 @@ LEGAL['sv']['privacy'] = ('Integritetspolicy', 'Så hanterar Get Busted personup
   <li>Tidigare kvällar (datum, spelarnamn, antal kort, vem som blev mest påkommen och vinnande lag, högst 200 kvällar), som används till sammanfattningen «Wrapped».</li>
   <li>Vilka köp du äger (en kopia, så att appen fungerar utan internet), läget i julkalendern, om appen har bett om ett betyg och om du har slagit på notiser om nya paket.</li>
 </ul>
-<p>Detta skickas inte till oss eller någon annan, och det raderas när du raderar appen. Använd inte fullständiga namn eller känsliga uppgifter om andra som spelarnamn: förnamn eller smeknamn räcker. Appen skickar inte spelarnamn, kortinnehåll eller spelhistorik till någon. Den använder inte mikrofon, kamera, kontakter, plats eller hälsodata, och annons-ID (AD_ID på Android, IDFA på iOS) används inte.</p>
+<p>Detta skickas inte till oss eller någon annan, och det raderas när du raderar appen. Använd inte fullständiga namn eller känsliga uppgifter om andra som spelarnamn: förnamn eller smeknamn räcker. Appen skickar inte spelarnamn eller spelhistorik till någon, och kortinnehåll bara om du själv rapporterar ett kort (se nedan). Den använder inte mikrofon, kamera, kontakter, plats eller hälsodata, och annons-ID (AD_ID på Android, IDFA på iOS) används inte.</p>
 
 <h3>Köp</h3>
 <p>Köp görs i App Store eller Google Play. Apple och Google hanterar betalningen och är själva ansvariga för de uppgifter de har om dig. Vi får aldrig ditt namn, din e-postadress eller dina betalningsuppgifter.</p>
@@ -639,6 +645,10 @@ LEGAL['sv']['privacy'] = ('Integritetspolicy', 'Så hanterar Get Busted personup
   <li>Appen kan be Apple eller Google att visa en ruta för betyg i butiken. Vi får inte veta vad du svarar.</li>
   <li>Låtkort kan ha en knapp som öppnar Spotify. Då gäller Spotifys egna villkor och integritetspolicy.</li>
 </ul>
+
+<h3>Rapportera kort och föreslå land</h3>
+<p>Du kan rapportera ett kort (⋯ i spelet) eller föreslå ett land vi inte har ännu (i landsvalet). Ingenting skickas förrän du själv trycker på Skicka: kortets nummer och text så som den står i kortsamlingen (utan namnen ni har skrivit in), orsaken du valde, det du eventuellt skriver, språk, appversion och om det är iPhone eller Android. Vid landsförslag skickas även telefonens språkinställning (till exempel pl-PL). Inget användar-ID eller enhets-ID skickas, och IP-adressen sparas inte. Skriv inga namn eller kontaktuppgifter i fältet.</p>
+<p>Rapporterna tas emot och sparas av Cloudflare (Cloudflare, Inc.) i EU som vårt personuppgiftsbiträde. Vi får en kort notis i mobilen via tjänsten ntfy med orsaken och kortnumret, aldrig det du har skrivit. Rapporterna används bara för att rätta kort och välja nya länder. Den rättsliga grunden är vårt berättigade intresse av att rätta fel och förbättra spelet (art. 6.1 f i dataskyddsförordningen). Rapporter raderas senast efter 12 månader.</p>
 
 <h2>Webbplatserna</h2>
 <h3>Drift</h3>
@@ -807,7 +817,7 @@ LEGAL['sv']['cookies'] = ('Cookies och lokal lagring', 'Vad getbusted.online spa
 """)
 
 # ===== Dansk =====
-LEGAL['da'] = dict(updated='Sidst opdateret: 7. oktober 2026', updated_terms='Sidst opdateret: 8. oktober 2026', updated_purchases='Sidst opdateret: 8. oktober 2026')
+LEGAL['da'] = dict(updated_privacy='Sidst opdateret: 21. december 2026', updated='Sidst opdateret: 7. oktober 2026', updated_terms='Sidst opdateret: 8. oktober 2026', updated_purchases='Sidst opdateret: 8. oktober 2026')
 
 LEGAL['da']['privacy'] = ('Privatlivspolitik', 'Sådan behandler Get Busted personoplysninger i appen og på hjemmesiderne: ingen konti, ingen reklamer, ingen analyse.', 'Privatliv', f"""
 <h2>Kort fortalt</h2>
@@ -816,6 +826,7 @@ LEGAL['da']['privacy'] = ('Privatlivspolitik', 'Sådan behandler Get Busted pers
   <li>De navne, I skriver ind, og jeres indstillinger gemmes kun på telefonen.</li>
   <li>Køb foregår gennem Apple eller Google. Vi bruger RevenueCat til at holde styr på, hvilke pakker du ejer, med et tilfældigt id uden navn.</li>
   <li>Denne hjemmeside, getbusted.online, har ingen besøgsstatistik og ingen cookies. Den husker kun det sprog, du har valgt.</li>
+  <li>Hvis du rapporterer et kort eller foreslår et land, sendes kun det, du selv sender, uden navn eller id.</li>
 </ul>
 
 <h2>Hvem er ansvarlig</h2>
@@ -844,6 +855,10 @@ LEGAL['da']['privacy'] = ('Privatlivspolitik', 'Sådan behandler Get Busted pers
   <li>Appen kan bede Apple eller Google om at vise en dialog til bedømmelse i butikken. Vi får ikke at vide, hvad du svarer.</li>
   <li>Sangkort kan have en knap, der åbner Spotify. Så gælder Spotifys egne vilkår og privatlivspolitik.</li>
 </ul>
+
+<h3>Rapportér kort og foreslå land</h3>
+<p>Du kan rapportere et kort (⋯ i spillet) eller foreslå et land, vi ikke har endnu (i landevalget). Der sendes intet, før du selv trykker Send: kortets nummer og tekst, som den står i kortsamlingen (uden de navne, I har skrevet ind), den grund, du valgte, det, du eventuelt skriver, sprog, appversion og om det er iPhone eller Android. Ved forslag til lande sendes også telefonens sprogindstilling (for eksempel pl-PL). Der sendes intet bruger-id eller enheds-id, og IP-adressen gemmes ikke. Skriv ikke navne eller kontaktoplysninger i feltet.</p>
+<p>Rapporterne modtages og gemmes af Cloudflare (Cloudflare, Inc.) i EU som vores databehandler. Vi får en kort notifikation på mobilen via tjenesten ntfy med grunden og kortnummeret, aldrig det, du har skrevet. Rapporterne bruges kun til at rette kort og vælge nye lande. Behandlingsgrundlaget er vores legitime interesse i at rette fejl og forbedre spillet (databeskyttelsesforordningens art. 6, stk. 1, litra f). Rapporter slettes senest efter 12 måneder.</p>
 
 <h2>Hjemmesiderne</h2>
 <h3>Drift</h3>
