@@ -1035,8 +1035,9 @@ def langpick(t, alt):
     # Landvalg som i appen: knapp med flagg og land, åpner «Velg land» (rutenett med flagg, land og språk)
     L = t['lang']; names = NL.COUNTRY_NAMES[L]; title, close, miss, sug = NL.PICK_T[L]
     cur = 'fi' if L == 'fs' else L
+    soon = lambda c: f"<i class='cp-soon'>{E(NL.SOON_LABEL[L])}</i>" if c in NL.COUNTRY_SOON else ''
     codes = sorted(NL.FLAGS, key=lambda c: names[c].replace('Ö', 'Zz').replace('Ä', 'Zy').replace('Å', 'Zx'))
-    tiles = ''.join(f"<a class='cp-tile' href='{_lhref(c, alt)}' data-lang='{c}'{CUR if c == cur else ''}><span class='cp-flag'>{NL.FLAGS[c]}</span><b>{E(names[c])}</b><small>{E(NL.LANG_LABEL[c])}</small></a>" for c in codes)
+    tiles = ''.join(f"<a class='cp-tile' href='{_lhref(c, alt)}' data-lang='{c}'{CUR if c == cur else ''}><span class='cp-flag'>{NL.FLAGS[c]}</span><b>{E(names[c])}</b><small>{E(NL.LANG_LABEL[c])}</small>{soon(c)}</a>" for c in codes)
     return (f"<button type='button' class='cp-btn' data-cp aria-haspopup='dialog' aria-label='{E(title)}: {E(names[cur])}'><span class='cp-flag'>{NL.FLAGS[cur]}</span><span class='cp-name'>{E(names[cur])}</span><span class='cp-chev' aria-hidden='true'></span></button>"
             f"<dialog class='cp' aria-label='{E(title)}'><div class='cp-head'><h2>{E(title)}</h2><button type='button' class='cp-x' data-cp-close aria-label='{E(close)}'>✕</button></div>"
             f"<div class='cp-grid'>{tiles}</div><div class='cp-miss'><b>{E(miss)}</b><a href='mailto:{MAIL}?subject=Get%20Busted%20-%20country'>{E(sug)}</a></div></dialog>")
@@ -1583,6 +1584,7 @@ dialog.cp::backdrop{background:rgba(0,0,0,.62)}
 .cp-tile .cp-flag svg{width:44px;height:31px;border-radius:4px}
 .cp-tile b{font-weight:900;font-style:italic;text-transform:uppercase;font-size:18px;line-height:1.1;margin-top:4px}
 .cp-tile small{color:var(--muted);font-size:13px;font-weight:600}
+.cp-tile{position:relative}.cp-soon{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:9px;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:6px}
 .cp-tile[aria-current]{border-color:var(--lime);background:rgba(183,209,71,.14)}
 .nav nav .cp-tile,.nav nav .cp-miss a{margin-left:0;font-size:inherit}
 .cp-tile:hover{border-color:rgba(183,209,71,.6)}

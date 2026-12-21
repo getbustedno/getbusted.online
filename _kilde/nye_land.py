@@ -294,7 +294,7 @@ NEW_T['ie'] = dict(
   path='/ie/', lang='ie', title='Get Busted - the party game that runs the night, made for Ireland',
   desc="Get Busted is the party card game for the whole year: the Twelve Pubs, Stephen's Day, Paddy's Day, stag and hen dos, GAA nights and the afters. 1,200+ cards written for Ireland. Adults 18+.",
   og='One reader, 1,200+ Irish cards and a pack for every season. For iPhone and Android.',
-  nav=[('#how', 'How it works'), ('#packs', 'Packs'), ('#faq', 'FAQ')], download='Download',
+  nav=[('#how', 'How it works'), ('#packs', 'Packs'), ('#faq', 'FAQ')], download='Coming soon',
   lead="One reader holds the phone. Everyone else looks at each other, not at a screen. One game for the whole year: Irish packs for Christmas, Paddy's Day, the stag or hen, match day, college and the afters. The pack that fits right now is always first.",
   soonTo='Coming soon to', note='For adults 18+. Alcohol-free mode is always included.',
   howK='How it works', howH='Ready in 20 seconds',
@@ -334,17 +334,17 @@ NEW_T['ie'] = dict(
        ('How many can play?', 'From 2 to 30. Big groups get more cards that apply to everyone at once.'),
        ('How do I get the Irish cards?', 'Pick Ireland on the start screen. Phones set to English (Ireland) or Irish start there by themselves.'),
        ('Can we play in teams?', 'Yes. Pick duos or two teams, Red vs Blue, when you set up the game. The app keeps the score.'),
-       ('Where do I get it?', 'On iPhone, search for "Get Busted" in the App Store. Android in Ireland is coming soon on Google Play.')],
+       ('When is it out?', 'Soon on iPhone and Android. The Irish cards are ready, and they arrive in the App Store and on Google Play as soon as the update is approved.')],
   help='Help', privacy='Privacy', contact='Contact', foot='Adults 18+',
   terms='Terms of use', cookies='Cookies', buy='Purchases & refunds', skip='Skip to content', orgno='Org. no.', country='Norway',
   u=_u(h1=('The party game that ', 'runs the night', ''),
        stats=[('1,200+', 'Irish cards'), ('7', 'packs for every season'), ('2-30', 'players'), ('Free', 'to get started')],
-       shots=['Team play', 'Twists', 'Rapid', 'Odds', 'Big text'], groups=['Out now', 'Coming soon', 'Only in Ireland'], cards='cards', freeCards='50 free cards every night',
+       shots=['Team play', 'Twists', 'Rapid', 'Odds', 'Big text'], groups=['In from day one', 'Coming soon', 'Only in Ireland'], cards='cards', freeCards='50 free cards every night',
        priceK='Buying', priceH=('Pay once. ', 'No subscription.')),
 )
 
 # Butikkmerker: ('ios'|'play', live?) Live = lenke via season.js (STORE). Ikke live = «snart»-tekst og ingen lenke.
-STORES = {'fi': (False, False), 'fs': (False, False), 'de': (False, False), 'ie': (True, False)}
+STORES = {'fi': (False, False), 'fs': (False, False), 'de': (False, False), 'ie': (False, False)}
 
 # Bryteren Suomi / Svenska øverst på den finske siden
 FI_SWITCH = {'fi': ('Suomi', 'Svenska'), 'fs': ('Suomi', 'Svenska')}
@@ -392,3 +392,6 @@ _PT = {'en': ('Choose country', 'Close', 'Missing your country?', 'Suggest a cou
        'fi': ('Valitse maa', 'Sulje', 'Missing your country?', 'Suggest a country'),
        'de': ('Land wählen', 'Schließen', 'Missing your country?', 'Suggest a country')}
 PICK_T = {**_PT, 'ie': _PT['en'], 'fs': _PT['sv']}
+# Land som ikke er åpnet i butikkene ennå: får «Kommer snart» i landvalget. Fjern landet herfra når appen med språket er godkjent og ute.
+COUNTRY_SOON = {'fi', 'de', 'ie'}
+SOON_LABEL = {'en': 'Coming soon', 'ie': 'Coming soon', 'sv': 'Kommer snart', 'fs': 'Kommer snart', 'da': 'Kommer snart', 'fi': 'Tulossa pian', 'de': 'Bald verfügbar'}
