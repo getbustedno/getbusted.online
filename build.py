@@ -1032,10 +1032,14 @@ def langbar(t, alt):
         f"<a href='{_lhref(l, alt)}' data-lang='{l}' lang='{NL.HREFLANG.get(l, l)}'{CUR if _cur(t, l) else ''}>{n}</a>" for n, l, _ in LANG_ITEMS) + "</span>"
 
 def langpick(t, alt):
-    # Språkvalg i toppen: én knapp som åpner listen (plass til alle land på mobil)
-    cur = next(n for n, l, _ in LANG_ITEMS if _cur(t, l))
-    items = ''.join(f"<a href='{_lhref(l, alt)}' data-lang='{l}' lang='{NL.HREFLANG.get(l, l)}'{CUR if _cur(t, l) else ''}><b>{n}</b> {E(name)}</a>" for n, l, name in LANG_ITEMS)
-    return f"<details class='langpick'><summary aria-label='Language'>{cur}</summary><div class='langs-menu'>{items}</div></details>"
+    # Landvalg som i appen: knapp med flagg og land, åpner «Velg land» (rutenett med flagg, land og språk)
+    L = t['lang']; names = NL.COUNTRY_NAMES[L]; title, close, miss, sug = NL.PICK_T[L]
+    cur = 'fi' if L == 'fs' else L
+    codes = sorted(NL.FLAGS, key=lambda c: names[c].replace('Ö', 'Zz').replace('Ä', 'Zy').replace('Å', 'Zx'))
+    tiles = ''.join(f"<a class='cp-tile' href='{_lhref(c, alt)}' data-lang='{c}'{CUR if c == cur else ''}><span class='cp-flag'>{NL.FLAGS[c]}</span><b>{E(names[c])}</b><small>{E(NL.LANG_LABEL[c])}</small></a>" for c in codes)
+    return (f"<button type='button' class='cp-btn' data-cp aria-haspopup='dialog' aria-label='{E(title)}: {E(names[cur])}'><span class='cp-flag'>{NL.FLAGS[cur]}</span><span class='cp-name'>{E(names[cur])}</span><span class='cp-chev' aria-hidden='true'></span></button>"
+            f"<dialog class='cp' aria-label='{E(title)}'><div class='cp-head'><h2>{E(title)}</h2><button type='button' class='cp-x' data-cp-close aria-label='{E(close)}'>✕</button></div>"
+            f"<div class='cp-grid'>{tiles}</div><div class='cp-miss'><b>{E(miss)}</b><a href='mailto:{MAIL}?subject=Get%20Busted%20-%20country'>{E(sug)}</a></div></dialog>")
 
 def full(p):
     return p if p.startswith('http') else SITE + p
@@ -1114,7 +1118,10 @@ def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
 <script src="/pakkeinfo.js" defer></script>
 <script>
 // Språkvalg huskes; «Kommer»-merket forsvinner på slippdagen.
-document.querySelectorAll('.langs a').forEach(function (a) {{ a.addEventListener('click', function () {{ try {{ localStorage.setItem('gb-lang', a.dataset.lang); }} catch (e) {{}} }}); }});
+var cpd = document.querySelector('dialog.cp');
+if (cpd) {{ document.querySelectorAll('[data-cp]').forEach(function (b) {{ b.addEventListener('click', function () {{ if (cpd.showModal) cpd.showModal(); else cpd.setAttribute('open', ''); }}); }});
+  cpd.addEventListener('click', function (e) {{ if (e.target === cpd || e.target.closest('[data-cp-close]')) cpd.close ? cpd.close() : cpd.removeAttribute('open'); }}); }}
+document.querySelectorAll('.langs a, .cp-tile').forEach(function (a) {{ a.addEventListener('click', function () {{ try {{ localStorage.setItem('gb-lang', a.dataset.lang); }} catch (e) {{}} }}); }});
 var now = Date.now();
 document.querySelectorAll('[data-until]').forEach(function (el) {{ if (now >= new Date(el.dataset.until + 'T00:00:00+01:00').getTime() + 864e5) el.remove(); }});
 </script>
@@ -1563,21 +1570,31 @@ footer .footer-firma{color:var(--muted)}
 .lp-tips h3{font-size:22px;margin-bottom:6px}.lp-tips li{color:var(--muted)}
 @media (max-width:900px){.hero.lp .wrap{grid-template-columns:1fr}.features.three{grid-template-columns:1fr}.lp-stage .cover{width:180px}}
 @media (max-width:900px){.pricing.three{grid-template-columns:1fr}}
-.langpick,.langpick[open]{position:relative;margin:0 0 0 18px;background:none;border:0;padding:0;border-radius:0}
-.langpick summary{float:none;list-style:none;cursor:pointer;padding:5px 26px 5px 10px;border:1px solid #555;border-radius:8px;font-weight:800;font-size:13px;letter-spacing:1px;color:var(--lime);border-color:var(--lime);position:relative}
-.langpick summary::-webkit-details-marker{display:none}
-.langpick summary::after,.langpick[open] summary::after{content:'';float:none;color:var(--lime);position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg)}
-.langpick[open] summary::after{transform:translateY(-20%) rotate(225deg)}
-.langs-menu{position:absolute;right:0;top:calc(100% + 8px);background:#232323;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:170px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:30}
-.nav nav .langs-menu a{display:flex;gap:10px;align-items:center;margin:0;padding:9px 10px;border-radius:8px;font-size:15px;font-weight:700}
-.langs-menu a b{display:inline-block;min-width:24px;font-size:12px;letter-spacing:1px;color:var(--muted)}
-.langs-menu a:hover{background:rgba(255,255,255,.06)}
-.langs-menu a[aria-current]{color:var(--lime)}.langs-menu a[aria-current] b{color:var(--lime)}
+.cp-btn{display:inline-flex;align-items:center;gap:9px;height:40px;margin-left:18px;padding:0 14px 0 10px;border-radius:20px;border:2px solid var(--lime);background:rgba(183,209,71,.12);color:var(--fg);font:inherit;font-weight:900;font-style:italic;text-transform:uppercase;font-size:15px;letter-spacing:.5px;cursor:pointer}
+.cp-flag{display:inline-flex;flex:none}.cp-flag svg{width:24px;height:17px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.cp-chev{width:7px;height:7px;border-right:2px solid var(--lime);border-bottom:2px solid var(--lime);transform:translateY(-2px) rotate(45deg);margin-left:2px}
+dialog.cp{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:16px 16px 20px;background:var(--bg);color:var(--fg);border-radius:24px;width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.cp::backdrop{background:rgba(0,0,0,.62)}
+.cp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cp-head h2{font-size:30px;color:var(--lime);margin:0;text-transform:uppercase}
+.cp-x{width:44px;height:44px;border-radius:22px;border:2px solid #5A5A5A;background:none;color:var(--fg);font-size:18px;font-weight:800;cursor:pointer}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cp-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:108px;padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:#2B2B2B;text-decoration:none;color:var(--fg);text-align:center}
+.cp-tile .cp-flag svg{width:44px;height:31px;border-radius:4px}
+.cp-tile b{font-weight:900;font-style:italic;text-transform:uppercase;font-size:18px;line-height:1.1;margin-top:4px}
+.cp-tile small{color:var(--muted);font-size:13px;font-weight:600}
+.cp-tile[aria-current]{border-color:var(--lime);background:rgba(183,209,71,.14)}
+.nav nav .cp-tile,.nav nav .cp-miss a{margin-left:0;font-size:inherit}
+.cp-tile:hover{border-color:rgba(183,209,71,.6)}
+.cp-miss{margin-top:14px;border:2px dashed #5A5A5A;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cp-miss b{font-size:19px;font-weight:900;font-style:italic}
+.cp-miss a{border:2px solid var(--lime);border-radius:14px;padding:10px 20px;font-weight:900;font-style:italic;text-decoration:none;color:var(--lime)}
+@media (max-width:760px){.nav nav .cp-btn{margin-left:8px}.nav nav dialog.cp a{display:flex}dialog.cp{margin:auto auto 0;border-radius:24px 24px 0 0;width:100%;max-width:100%;max-height:92vh}}
+@media (max-width:430px){.cp-name{display:none}.cp-btn{padding:0 12px 0 10px}}
 .fi-switch{display:inline-flex;margin:2px 0 14px;border:1px solid #555;border-radius:999px;padding:3px;gap:2px}
 .fi-switch a{padding:6px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;color:var(--fg)}
 .fi-switch a[aria-current]{background:var(--lime);color:#1E1E1E}
 footer .langs{flex-wrap:wrap}
-@media (max-width:760px){.nav nav .langpick{margin:0 0 0 8px}.nav nav .langs-menu a{display:flex}}
 @media (max-width:760px){.nav nav .langs{display:inline-flex;margin:0 4px}.nav nav .langs a{display:inline-block}.nav nav a.cta{display:none}.nav .brand{white-space:nowrap;font-size:19px}.nav .brand img{width:34px;height:34px}.langs a{padding:4px 6px}}
 """, encoding='utf-8')
 (ROOT / 'CNAME').write_text('getbusted.online\n')

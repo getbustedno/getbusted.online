@@ -361,3 +361,34 @@ IMPRESSUM_HTML = """<p>Angaben gemäß § 5 DDG</p>
   <h2>Verbraucherstreitbeilegung</h2>
   <p>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   <p>Get Busted ist ein Spiel für Erwachsene ab 18 Jahren.</p>"""
+
+# ---------- Landvalg som i appen (knapp med flagg + land, åpner «Velg land» med flagg, land og språk) ----------
+# Flagg som SVG (flagg-emoji vises ikke på Windows)
+def _cross(bg, cross, w=22, h=16, x=8, border=None):
+    b = f"<path d='M{x},0 V{h} M0,{h/2} H{w}' stroke='{border}' stroke-width='4'/>" if border else ''
+    return f"<svg viewBox='0 0 {w} {h}' aria-hidden='true'><rect width='{w}' height='{h}' fill='{bg}'/>{b}<path d='M{x},0 V{h} M0,{h/2} H{w}' stroke='{cross}' stroke-width='2'/></svg>"
+FLAGS = {
+ 'no': _cross('#BA0C2F', '#00205B', border='#fff'),
+ 'sv': _cross('#006AA7', '#FECC00', 16, 10, 5).replace("stroke-width='2'", "stroke-width='2'"),
+ 'da': _cross('#C8102E', '#fff', 37, 28, 14).replace("stroke-width='2'", "stroke-width='4'"),
+ 'fi': _cross('#fff', '#002F6C', 18, 11, 6.5).replace("stroke-width='2'", "stroke-width='3'"),
+ 'en': "<svg viewBox='0 0 60 36' aria-hidden='true'><rect width='60' height='36' fill='#012169'/><path d='M0,0 60,36 M60,0 0,36' stroke='#fff' stroke-width='7'/><path d='M0,0 60,36 M60,0 0,36' stroke='#C8102E' stroke-width='3'/><path d='M30,0 V36 M0,18 H60' stroke='#fff' stroke-width='11'/><path d='M30,0 V36 M0,18 H60' stroke='#C8102E' stroke-width='6'/></svg>",
+ 'ie': FLAG_IE.replace(" width='22' height='13'", ''),
+ 'de': FLAG_DE.replace(" width='22' height='13'", ''),
+}
+# Landnavn på sidens språk (som country.names i appen)
+_N_EN = {'no': 'Norway', 'sv': 'Sweden', 'da': 'Denmark', 'en': 'United Kingdom', 'ie': 'Ireland', 'fi': 'Finland', 'de': 'Germany'}
+_N_SV = {'no': 'Norge', 'sv': 'Sverige', 'da': 'Danmark', 'en': 'Storbritannien', 'ie': 'Irland', 'fi': 'Finland', 'de': 'Tyskland'}
+COUNTRY_NAMES = {
+ 'en': _N_EN, 'ie': _N_EN, 'sv': _N_SV, 'fs': _N_SV,
+ 'da': {'no': 'Norge', 'sv': 'Sverige', 'da': 'Danmark', 'en': 'Storbritannien', 'ie': 'Irland', 'fi': 'Finland', 'de': 'Tyskland'},
+ 'fi': {'no': 'Norja', 'sv': 'Ruotsi', 'da': 'Tanska', 'en': 'Iso-Britannia', 'ie': 'Irlanti', 'fi': 'Suomi', 'de': 'Saksa'},
+ 'de': {'no': 'Norwegen', 'sv': 'Schweden', 'da': 'Dänemark', 'en': 'Großbritannien', 'ie': 'Irland', 'fi': 'Finnland', 'de': 'Deutschland'},
+}
+LANG_LABEL = {'no': 'Norsk', 'sv': 'Svenska', 'da': 'Dansk', 'en': 'English', 'ie': 'English', 'fi': 'Suomi · Svenska', 'de': 'Deutsch'}
+_PT = {'en': ('Choose country', 'Close', 'Missing your country?', 'Suggest a country'),
+       'sv': ('Välj land', 'Stäng', 'Missing your country?', 'Suggest a country'),
+       'da': ('Vælg land', 'Luk', 'Missing your country?', 'Suggest a country'),
+       'fi': ('Valitse maa', 'Sulje', 'Missing your country?', 'Suggest a country'),
+       'de': ('Land wählen', 'Schließen', 'Missing your country?', 'Suggest a country')}
+PICK_T = {**_PT, 'ie': _PT['en'], 'fs': _PT['sv']}
