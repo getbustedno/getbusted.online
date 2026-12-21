@@ -1218,8 +1218,10 @@ def home(t):
     if L in NL.HERO_COVERS: jul, hyt = NL.HERO_COVERS[L]
     ios_live, play_live = NL.STORES.get(L, (True, True))
     def badge(store, svg, live):
-        ds = f' data-store="{store}"' if live else ''
         name = 'App Store' if store == 'ios' else 'Google Play'
+        if new and live:  # nye land: direkte lenke (season.js styrer bare en/sv/da)
+            return f'<a class="badge live" href="{NL.STORE_URL[store]}" rel="noopener">{svg}<span><small>{E(NL.DL_ON[L])}</small><b>{name}</b></span></a>'
+        ds = f' data-store="{store}"' if live else ''
         return f'<span class="badge"{ds}>{svg}<span><small>{E(t["soonTo"])}</small><b>{name}</b></span></span>'
     sw = ''
     if L in NL.FI_SWITCH:

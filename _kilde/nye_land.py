@@ -133,7 +133,7 @@ NEW_T['fi'] = dict(
   path='/fi/', lang='fi', title='Get Busted - bilepeli, joka vie illan',
   desc='Get Busted on bilepeli koko vuodeksi: pikkujoulut, mökki, vappu, juhannus, laivareissu ja lätkäillat. Yli 1 400 korttia, kirjoitettu Suomeen. Jokainen kortti suomeksi ja ruotsiksi. Täysi-ikäisille (18+).',
   og='Yksi lukija, yli 1 400 korttia ja paketti joka kauteen. iPhonelle ja Androidille.',
-  nav=[('#how', 'Näin pelaat'), ('#packs', 'Paketit'), ('#faq', 'Kysymykset')], download='Tulossa pian',
+  nav=[('#how', 'Näin pelaat'), ('#packs', 'Paketit'), ('#faq', 'Kysymykset')], download='Lataa',
   lead='Yksi pitää puhelinta ja lukee ääneen. Muut katsovat toisiaan, eivät ruutua. Yksi peli koko vuodeksi: paketit pikkujouluihin, mökille, vappuun, juhannukseen, laivalle ja lätkäiltoihin. Jokainen kortti on sekä suomeksi että ruotsiksi.',
   soonTo='Tulossa pian', note='Täysi-ikäisille (18+). Alkoholiton tila on aina mukana.',
   howK='Näin pelaat', howH='Valmiina 20 sekunnissa',
@@ -174,7 +174,7 @@ NEW_T['fi'] = dict(
        ('Montako voi pelata?', '2-30. Isot porukat saavat enemmän kortteja, jotka koskevat kaikkia yhtä aikaa.'),
        ('Suomeksi vai ruotsiksi?', 'Molemmilla. Valitse Suomi tai Svenska aloitusnäytöltä, ja vaihda kieltä kesken pelin kortin kulman FI/SV-napista.'),
        ('Voiko pelata joukkueina?', 'Kyllä. Valitse parit tai kaksi joukkuetta, Punainen vastaan Sininen, kun aloitatte pelin. Sovellus laskee pisteet.'),
-       ('Milloin se tulee?', 'Pian iPhonelle ja Androidille. Suomenkieliset kortit ovat valmiina, ja sovellus tulee App Storeen ja Google Playhin heti kun päivitys on hyväksytty.')],
+       ('Mistä saan sen?', 'iPhonelle App Storesta: hae ”Get Busted” tai napauta painiketta sivun yläosassa. Android-versio tulee pian Google Playhin.')],
   help='Ohjeet', privacy='Tietosuoja', contact='Yhteystiedot', foot='Täysi-ikäisille (18+)',
   terms='Käyttöehdot', cookies='Evästeet', buy='Ostot ja palautukset', skip='Siirry sisältöön', orgno='Org. nro', country='Norja',
   u=_u(h1=('Bilepeli, joka ', 'vie', ' illan'),
@@ -187,7 +187,7 @@ NEW_T['fs'] = dict(
   path='/fi/sv/', lang='fs', title='Get Busted - partyspelet som tar över kvällen',
   desc='Get Busted är partyspelet för hela året: lillajul, stugan, vappen, midsommar, Sverigebåten och hockeykvällar. Över 1 400 kort, skrivna för Finland. Varje kort på finlandssvenska och finska. För vuxna 18+.',
   og='En läsare, över 1 400 kort och ett paket för varje säsong. För iPhone och Android.',
-  nav=[('#how', 'Så funkar det'), ('#packs', 'Paket'), ('#faq', 'Frågor')], download='Kommer snart',
+  nav=[('#how', 'Så funkar det'), ('#packs', 'Paket'), ('#faq', 'Frågor')], download='Ladda ner',
   lead='En person håller i telefonen och läser högt. Resten tittar på varandra, inte på en skärm. Ett spel för hela året: paket till lillajulen, stugan, vappen, midsommar, båten och hockeykvällarna. Varje kort finns på både svenska och finska.',
   soonTo='Snart i', note='För vuxna 18+. Alkoholfritt läge finns alltid med.',
   howK='Så funkar det', howH='Igång på 20 sekunder',
@@ -228,7 +228,7 @@ NEW_T['fs'] = dict(
        ('Hur många kan spela?', '2 till 30. Stora gäng får fler kort som gäller alla samtidigt.'),
        ('Svenska eller finska?', 'Båda. Välj Suomi eller Svenska på startskärmen, och byt språk mitt i spelet med FI/SV i hörnet av kortet.'),
        ('Kan vi spela i lag?', 'Ja. Välj duos eller två lag, Röd mot Blå, när ni startar spelet. Appen räknar poängen.'),
-       ('När kommer den?', 'Snart till iPhone och Android. Korten för Finland är klara, och appen kommer till App Store och Google Play så fort uppdateringen är godkänd.')],
+       ('Var laddar jag ner den?', 'På iPhone i App Store: sök på «Get Busted» eller tryck på knappen högst upp på sidan. Android-versionen kommer snart till Google Play.')],
   help='Hjälp', privacy='Integritet', contact='Kontakt', foot='För vuxna 18+',
   terms='Villkor', cookies='Cookies', buy='Köp och återbetalning', skip='Hoppa till innehållet', orgno='Org.nr', country='Norge',
   u=_u(h1=('Partyspelet som ', 'tar över', ' kvällen'),
@@ -241,7 +241,7 @@ NEW_T['de'] = dict(
   path='/de/', lang='de', title='Get Busted - das Partyspiel, das den Abend übernimmt',
   desc='Get Busted ist das Partyspiel für das ganze Jahr: Weihnachtsfeier, Silvester, Karneval, Après-Ski, JGA und Spieleabend. Über 1.400 deutsche Karten, für Deutschland geschrieben. Ab 18.',
   og='Eine Person liest vor, über 1.400 Karten und ein Paket für jede Jahreszeit. Für iPhone und Android.',
-  nav=[('#how', "So geht's"), ('#packs', 'Pakete'), ('#faq', 'FAQ')], download='Bald verfügbar',
+  nav=[('#how', "So geht's"), ('#packs', 'Pakete'), ('#faq', 'FAQ')], download='Laden',
   lead='Eine Person hält das Handy und liest vor. Alle anderen schauen sich an, nicht auf einen Bildschirm. Ein Spiel für das ganze Jahr: Pakete für die Weihnachtsfeier, Silvester, Karneval, Après-Ski, den JGA und jeden Freitag dazwischen. Das Paket, das gerade passt, steht immer vorne.',
   soonTo='Bald im', note='Für Erwachsene ab 18. Der alkoholfreie Modus ist immer dabei.',
   howK="So geht's", howH='Startklar in 20 Sekunden',
@@ -280,7 +280,7 @@ NEW_T['de'] = dict(
        ('Wie viele können mitspielen?', '2 bis 30. Große Gruppen bekommen mehr Karten, die für alle gleichzeitig gelten.'),
        ('Können wir in Teams spielen?', 'Ja. Wählt beim Start Duos oder zwei Teams, Rot gegen Blau. Die App zählt die Punkte.'),
        ('Welche Sprachen?', 'Deutsch, Englisch, Schwedisch, Dänisch, Norwegisch und Finnisch, jeweils mit eigenen Karten. Die Sprache wählst du auf dem Startbildschirm.'),
-       ('Wann kommt Get Busted nach Deutschland?', 'Bald für iPhone und Android. Die deutschen Karten sind fertig, und die App kommt in den App Store und zu Google Play, sobald das Update freigegeben ist.')],
+       ('Wo bekomme ich die App?', 'Fürs iPhone im App Store: Such nach „Get Busted“ oder tipp oben auf der Seite auf den Button. Die Android-Version kommt bald zu Google Play.')],
   help='Hilfe', privacy='Datenschutz', contact='Kontakt', foot='Ab 18',
   terms='Nutzungsbedingungen', cookies='Cookies', buy='Käufe und Erstattung', skip='Zum Inhalt springen', orgno='Org.-Nr.', country='Norwegen',
   impressum='Impressum',
@@ -294,7 +294,7 @@ NEW_T['ie'] = dict(
   path='/ie/', lang='ie', title='Get Busted - the party game that runs the night, made for Ireland',
   desc="Get Busted is the party card game for the whole year: the Twelve Pubs, Stephen's Day, Paddy's Day, stag and hen dos, GAA nights and the afters. 1,200+ cards written for Ireland. Adults 18+.",
   og='One reader, 1,200+ Irish cards and a pack for every season. For iPhone and Android.',
-  nav=[('#how', 'How it works'), ('#packs', 'Packs'), ('#faq', 'FAQ')], download='Coming soon',
+  nav=[('#how', 'How it works'), ('#packs', 'Packs'), ('#faq', 'FAQ')], download='Download',
   lead="One reader holds the phone. Everyone else looks at each other, not at a screen. One game for the whole year: Irish packs for Christmas, Paddy's Day, the stag or hen, match day, college and the afters. The pack that fits right now is always first.",
   soonTo='Coming soon to', note='For adults 18+. Alcohol-free mode is always included.',
   howK='How it works', howH='Ready in 20 seconds',
@@ -334,17 +334,19 @@ NEW_T['ie'] = dict(
        ('How many can play?', 'From 2 to 30. Big groups get more cards that apply to everyone at once.'),
        ('How do I get the Irish cards?', 'Pick Ireland on the start screen. Phones set to English (Ireland) or Irish start there by themselves.'),
        ('Can we play in teams?', 'Yes. Pick duos or two teams, Red vs Blue, when you set up the game. The app keeps the score.'),
-       ('When is it out?', 'Soon on iPhone and Android. The Irish cards are ready, and they arrive in the App Store and on Google Play as soon as the update is approved.')],
+       ('Where do I get it?', 'On iPhone, search for "Get Busted" in the App Store or tap the button at the top of the page. Android is coming soon on Google Play.')],
   help='Help', privacy='Privacy', contact='Contact', foot='Adults 18+',
   terms='Terms of use', cookies='Cookies', buy='Purchases & refunds', skip='Skip to content', orgno='Org. no.', country='Norway',
   u=_u(h1=('The party game that ', 'runs the night', ''),
        stats=[('1,200+', 'Irish cards'), ('7', 'packs for every season'), ('2-30', 'players'), ('Free', 'to get started')],
-       shots=['Team play', 'Twists', 'Rapid', 'Odds', 'Big text'], groups=['In from day one', 'Coming soon', 'Only in Ireland'], cards='cards', freeCards='50 free cards every night',
+       shots=['Team play', 'Twists', 'Rapid', 'Odds', 'Big text'], groups=['Out now', 'Coming soon', 'Only in Ireland'], cards='cards', freeCards='50 free cards every night',
        priceK='Buying', priceH=('Pay once. ', 'No subscription.')),
 )
 
 # Butikkmerker: ('ios'|'play', live?) Live = lenke via season.js (STORE). Ikke live = «snart»-tekst og ingen lenke.
-STORES = {'fi': (False, False), 'fs': (False, False), 'de': (False, False), 'ie': (False, False)}
+STORES = {'fi': (True, False), 'fs': (True, False), 'de': (True, False), 'ie': (True, False)}  # (App Store, Google Play). Sett Play til True når Android 1.0.5 er ute.
+STORE_URL = {'ios': 'https://apps.apple.com/app/id6822369497', 'play': 'https://play.google.com/store/apps/details?id=no.getbusted.app'}
+DL_ON = {'fi': 'Lataa', 'fs': 'Hämta i', 'de': 'Laden im', 'ie': 'Download on'}
 
 # Bryteren Suomi / Svenska øverst på den finske siden
 FI_SWITCH = {'fi': ('Suomi', 'Svenska'), 'fs': ('Suomi', 'Svenska')}
@@ -393,5 +395,5 @@ _PT = {'en': ('Choose country', 'Close', 'Missing your country?', 'Suggest a cou
        'de': ('Land wählen', 'Schließen', 'Missing your country?', 'Suggest a country')}
 PICK_T = {**_PT, 'ie': _PT['en'], 'fs': _PT['sv']}
 # Land som ikke er åpnet i butikkene ennå: får «Kommer snart» i landvalget. Fjern landet herfra når appen med språket er godkjent og ute.
-COUNTRY_SOON = {'fi', 'de', 'ie'}
+COUNTRY_SOON = set()  # 21. des: 1.0.5 ute i App Store i FI, DE og IE
 SOON_LABEL = {'en': 'Coming soon', 'ie': 'Coming soon', 'sv': 'Kommer snart', 'fs': 'Kommer snart', 'da': 'Kommer snart', 'fi': 'Tulossa pian', 'de': 'Bald verfügbar'}
