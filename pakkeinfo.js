@@ -9,6 +9,8 @@
   var gps = document.querySelectorAll('.gp[data-pack]'); // «Hele året»-stripa: trykk åpner pakken direkte
   if ((!tiles.length && !gps.length) || !window.fetch) return;
   var LANG = (document.documentElement.lang || 'no').slice(0, 2);
+  // Egne kort for Irland (en-IE) og Finland (fi, sv-FI): dataene ligger under ie, fi og fs
+  var DL = ({ fi: 'fi', 'sv-FI': 'fs', 'en-IE': 'ie' })[document.documentElement.lang] || LANG;
   var TX = {
     no: { kort: 'kort', niv: ['Mild', 'Frekk', 'Get Fu**ed'], nivT: 'Nivåer', mix: 'Kortmiks', smak: 'Smakebiter', lukk: 'Lukk',
       orig: 'Gratis: 50 kort hver kveld. Lås opp alt med Busted+.', start: 'Med fra start', hint: 'Trykk for å se innholdet',
@@ -24,8 +26,12 @@
       typ: { drikk_om: 'Har du', pekeleken: 'Pegelegen', navnekort: 'Udfordring', sannhet: 'Sandhed', duell: 'Duel', regel: 'Ny regel', hemmelig: 'Hemmelig mission', runde: 'Runde', sang: 'Sangkort', quiz: 'Quiz' } },
     de: { kort: 'Karten', niv: ['Mild', 'Frech', 'Get Fu**ed'], nivT: 'Level', mix: 'Kartenmix', smak: 'Kostproben', lukk: 'Schließen',
       orig: 'Kostenlos: 50 Karten jeden Abend. Alles freischalten mit Busted+.', start: 'Von Anfang an dabei', hint: 'Antippen, um den Inhalt zu sehen',
-      head: { pekeleken: 'Auf drei zeigen alle auf: Wer', drikk_om: 'Busted, wenn du schon mal', sannhet: 'Wahrheit', navnekort: 'Challenge' },
+      head: { pekeleken: 'Auf drei - zeigt auf die Person, die', drikk_om: 'Busted, wenn du schon mal', sannhet: 'Wahrheit', navnekort: 'Challenge' },
       typ: { drikk_om: 'Busted, wenn', pekeleken: 'Zeigespiel', navnekort: 'Challenge', sannhet: 'Wahrheit', duell: 'Duell', regel: 'Neue Regel', hemmelig: 'Geheime Mission', runde: 'Runde', sang: 'Songkarte', quiz: 'Quiz' } },
+    fi: { kort: 'korttia', niv: ['Mieto', 'Rohkea', 'Get Fu**ed'], nivT: 'Tasot', mix: 'Korttimix', smak: 'Maistiaiset', lukk: 'Sulje',
+      orig: 'Ilmainen: 50 korttia joka ilta. Avaa kaikki Busted+:lla.', start: 'Mukana alusta asti', hint: 'Napauta nähdäksesi sisällön',
+      head: { pekeleken: 'Kolmesta - osoita sitä, joka', drikk_om: 'Busted, jos olet', sannhet: 'Totuus', navnekort: 'Haaste' },
+      typ: { drikk_om: 'Busted, jos', pekeleken: 'Osoitusleikki', navnekort: 'Haaste', sannhet: 'Totuus', duell: 'Kaksintaistelu', regel: 'Uusi sääntö', hemmelig: 'Salainen tehtävä', runde: 'Pöydän ympäri', sang: 'Biisikortti', quiz: 'Visa' } },
     en: { kort: 'cards', niv: ['Mild', 'Cheeky', 'Get Fu**ed'], nivT: 'Levels', mix: 'Card mix', smak: 'Sneak peek', lukk: 'Close',
       orig: 'Free: 50 cards every night. Unlock everything with Busted+.', start: 'In from day one', hint: 'Tap to see what is inside',
       head: { pekeleken: 'On three, point at the one who', drikk_om: 'Have you ever ...', sannhet: 'Truth', navnekort: 'Challenge' },
@@ -62,7 +68,7 @@
 
   var DATA = null;
   fetch('/pakkeinfo.json?d=' + Math.floor(Date.now() / 864e5)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    DATA = d && d[LANG];
+    DATA = d && d[DL];
     if (!DATA) return;
     tiles.forEach(function (el) {
       var p = DATA[el.getAttribute('data-pack')], sm = el.querySelector('small');
@@ -84,7 +90,7 @@
     var maks = Math.max.apply(null, p.niv) || 1;
     var bars = p.niv.map(function (n, i) { return '<div class="pi-bar"><b>' + TX.niv[i] + '</b><i><em style="width:' + (100 * n / maks).toFixed(0) + '%"></em></i><span>' + n + '</span></div>'; }).join('');
     var chips = p.typer.slice(0, 6).map(function (t) { return '<span>' + esc(TX.typ[t[0]] || t[0]) + '<b>' + t[1] + '</b></span>'; }).join('');
-    var smak = p.smak.map(function (k) { return '<div class="pi-k"><p class="h">' + esc(TX.head[k.t] || '') + '</p><p class="t">' + esc(k.x) + (k.t === 'drikk_om' && LANG !== 'de' ? '?' : '') + '</p></div>'; }).join('');
+    var smak = p.smak.map(function (k) { return '<div class="pi-k"><p class="h">' + esc(TX.head[k.t] || '') + '</p><p class="t">' + esc(k.x) + (k.t === 'drikk_om' && LANG !== 'de' && LANG !== 'fi' ? '?' : '') + '</p></div>'; }).join('');
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.className = 'pi';
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });

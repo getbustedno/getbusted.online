@@ -2,19 +2,25 @@
 """Pakkeinfo til nettsidene: antall kort per nivå, kortmiks og to smakebiter per pakke og språk.
 Leser cards.json fra appen (master) og skriver pakkeinfo.json. Kjør på nytt når kortene endres:
   python3 _kilde/pakkeinfo.py <sti til cards.json> pakkeinfo.json no        (getbusted.no)
-  python3 _kilde/pakkeinfo.py <sti til cards.json> pakkeinfo.json sv da en  (getbusted.online)
+  python3 _kilde/pakkeinfo.py <sti til cards.json> pakkeinfo.json sv da en de ie fi fs  (getbusted.online)
+Språkene som ikke er nevnt, beholdes i pakkeinfo.json (filen oppdateres, ikke erstattes).
+fs = finlandssvensk: de finske kortene (lang fi) med fs-teksten.
 Smakebitene er nivå 1, uten drikke og uten spillernavn (nettsidene viser aldri alkohol)."""
 import json, re, sys, collections, random
 src, ut, langs = sys.argv[1], sys.argv[2], sys.argv[3:]
 cs = json.load(open(src, encoding='utf-8')); cs = cs if isinstance(cs, list) else cs['cards']
-DRIKK = re.compile(r'drikk|drick|drik|drink|slurk|klunk|tår\b|sip|shot|skål|skål|cheers|øl\b|öl\b|beer|vin\b|wine|sprit|vodka|tequila|champagne|alkohol|alcohol|fyll|full\b|fuld|drunk|bånn|botten|vors|förfest|pregame|promille|bakfull|bakrus|tømmermænd|hungover|bar\b|pub\b|baren|del ut|dela ut|deler ut|hand out|give out|uddel|giv \d|ge bort', re.I)
+DRIKK = re.compile(r'drikk|drick|drik|drink|slurk|klunk|tår\b|sip|shot|skål|skål|cheers|øl\b|öl\b|beer|vin\b|wine|sprit|vodka|tequila|champagne|alkohol|alcohol|fyll|full\b|fuld|drunk|bånn|botten|vors|förfest|pregame|promille|bakfull|bakrus|tømmermænd|hungover|trink|schluck|bier|wein|kneipe|sauf|kater|juo\b|juom|huik|kalja|olut|viina|sima|baari|krapula|humal|kännis|pint|guinness|naked|nackt|sex|bar\b|pub\b|baren|del ut|dela ut|deler ut|hand out|give out|uddel|giv \d|ge bort', re.I)
 SAMPLE_TYPES = ['pekeleken', 'drikk_om', 'sannhet', 'navnekort']
 TYPER = {'drikk_om', 'pekeleken', 'navnekort', 'sannhet', 'duell', 'regel', 'hemmelig', 'runde', 'sang', 'quiz'}
-ut_data = {}
+import os
+ut_data = json.load(open(ut, encoding='utf-8')) if os.path.exists(ut) else {}
 for L in langs:
     by = collections.defaultdict(list)
     for c in cs:
-        if c.get('lang') == L: by[c['pack']].append(c)
+        if L == 'fs' and c.get('lang') == 'fi' and c.get('fs'):
+            c = dict(c, text=c['fs'], twist=c.get('twistFs', c.get('twist', '')))
+            by[c['pack']].append(c)
+        elif c.get('lang') == L: by[c['pack']].append(c)
     d = {}
     for pack, kort in by.items():
         niv = collections.Counter(c.get('spice', 1) for c in kort)

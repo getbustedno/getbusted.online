@@ -1,7 +1,9 @@
 # getbusted.online
 
 Internasjonal nettside for Get Busted: engelsk på /, svensk på /sv/ og dansk på /dk/ (/da/ sender videre). Norsk ligger på getbusted.no.
-Språkvalg øverst (EN / SE / DK / NO). Første besøk fra en svensk eller dansk telefon sendes til /se/ eller /dk/ (/sv/ sender videre til /se/), og valgt språk huskes.
+Språkvalg øverst (knapp med liste: EN / IE / SE / DK / NO / FI / DE).
+
+Nye land (des 2026): Finland på /fi/ (finsk) og /fi/sv/ (finlandssvensk), Tyskland på /de/ (med Impressum på /de/impressum/) og Irland på /ie/. Bare forside per land, tekstene står i _kilde/nye_land.py. Hjelp og juridiske sider lenker til engelsk (finlandssvensk til svensk) til de er oversatt. Første besøk fra finsk, tysk eller irsk telefon sendes til landets side. Første besøk fra en svensk eller dansk telefon sendes til /se/ eller /dk/ (/sv/ sender videre til /se/), og valgt språk huskes.
 
 Hjelp og juridiske sider per språk (lenket i footeren, hjelp og personvern brukes som support- og personvern-URL i butikkene):
 - engelsk: /help/, /terms/, /privacy/, /cookies/, /purchases/

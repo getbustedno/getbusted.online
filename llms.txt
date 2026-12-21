@@ -14,6 +14,9 @@ Key facts:
 - [English](https://getbusted.online/): overview, packs, prices, FAQ
 - [Svenska](https://getbusted.online/se/): partyspel för vuxna, svenska kort
 - [Dansk](https://getbusted.online/dk/): festspil for voksne, danske kort
+- [Suomi](https://getbusted.online/fi/): bilepeli aikuisille, suomalaiset kortit (also in Finland Swedish: https://getbusted.online/fi/sv/)
+- [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten (coming soon)
+- [Ireland](https://getbusted.online/ie/): Irish cards and packs
 - [Norsk](https://getbusted.no/): festspill for voksne, norske kort
 - [Help](https://getbusted.online/help/)
 - [Purchases & refunds](https://getbusted.online/purchases/)

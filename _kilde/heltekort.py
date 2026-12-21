@@ -59,6 +59,9 @@ FOOT = {
     'da': 'Den, flest peger på, får 2 point',
     'en': 'Whoever gets the most fingers gets 2 points',
 }
+# Nye land (fi, fs, de, ie): kortene står i nye_land.py
+import nye_land as _NL
+KORT.update(_NL.HERO_KORT); HEAD.update(_NL.HERO_HEAD); FOOT.update(_NL.HERO_FOOT)
 HANDLE = {l: '@getbusted.no' for l in HEAD}  # samme som i de gamle kortbildene
 
 

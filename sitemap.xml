@@ -1,10 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
+  <loc>https://getbusted.online/fi/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://getbusted.online/"/>
+  <xhtml:link rel="alternate" hreflang="sv" href="https://getbusted.online/se/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/"/>
+  <xhtml:link rel="alternate" hreflang="fi" href="https://getbusted.online/fi/"/>
+  <xhtml:link rel="alternate" hreflang="sv-FI" href="https://getbusted.online/fi/sv/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://getbusted.online/de/"/>
+  <xhtml:link rel="alternate" hreflang="en-IE" href="https://getbusted.online/ie/"/>
+  <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/"/>
+</url>
+<url>
+  <loc>https://getbusted.online/fi/sv/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://getbusted.online/"/>
+  <xhtml:link rel="alternate" hreflang="sv" href="https://getbusted.online/se/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/"/>
+  <xhtml:link rel="alternate" hreflang="fi" href="https://getbusted.online/fi/"/>
+  <xhtml:link rel="alternate" hreflang="sv-FI" href="https://getbusted.online/fi/sv/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://getbusted.online/de/"/>
+  <xhtml:link rel="alternate" hreflang="en-IE" href="https://getbusted.online/ie/"/>
+  <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/"/>
+</url>
+<url>
+  <loc>https://getbusted.online/de/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://getbusted.online/"/>
+  <xhtml:link rel="alternate" hreflang="sv" href="https://getbusted.online/se/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/"/>
+  <xhtml:link rel="alternate" hreflang="fi" href="https://getbusted.online/fi/"/>
+  <xhtml:link rel="alternate" hreflang="sv-FI" href="https://getbusted.online/fi/sv/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://getbusted.online/de/"/>
+  <xhtml:link rel="alternate" hreflang="en-IE" href="https://getbusted.online/ie/"/>
+  <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/"/>
+</url>
+<url>
+  <loc>https://getbusted.online/ie/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://getbusted.online/"/>
+  <xhtml:link rel="alternate" hreflang="sv" href="https://getbusted.online/se/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/"/>
+  <xhtml:link rel="alternate" hreflang="fi" href="https://getbusted.online/fi/"/>
+  <xhtml:link rel="alternate" hreflang="sv-FI" href="https://getbusted.online/fi/sv/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://getbusted.online/de/"/>
+  <xhtml:link rel="alternate" hreflang="en-IE" href="https://getbusted.online/ie/"/>
+  <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/"/>
+</url>
+<url>
+  <loc>https://getbusted.online/de/impressum/</loc>
+</url>
+<url>
   <loc>https://getbusted.online/</loc>
   <xhtml:link rel="alternate" hreflang="en" href="https://getbusted.online/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://getbusted.online/se/"/>
   <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/"/>
+  <xhtml:link rel="alternate" hreflang="fi" href="https://getbusted.online/fi/"/>
+  <xhtml:link rel="alternate" hreflang="sv-FI" href="https://getbusted.online/fi/sv/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://getbusted.online/de/"/>
+  <xhtml:link rel="alternate" hreflang="en-IE" href="https://getbusted.online/ie/"/>
   <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/"/>
 </url>
@@ -13,6 +68,10 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://getbusted.online/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://getbusted.online/se/"/>
   <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/"/>
+  <xhtml:link rel="alternate" hreflang="fi" href="https://getbusted.online/fi/"/>
+  <xhtml:link rel="alternate" hreflang="sv-FI" href="https://getbusted.online/fi/sv/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://getbusted.online/de/"/>
+  <xhtml:link rel="alternate" hreflang="en-IE" href="https://getbusted.online/ie/"/>
   <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/"/>
 </url>
@@ -21,6 +80,10 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://getbusted.online/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://getbusted.online/se/"/>
   <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/"/>
+  <xhtml:link rel="alternate" hreflang="fi" href="https://getbusted.online/fi/"/>
+  <xhtml:link rel="alternate" hreflang="sv-FI" href="https://getbusted.online/fi/sv/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://getbusted.online/de/"/>
+  <xhtml:link rel="alternate" hreflang="en-IE" href="https://getbusted.online/ie/"/>
   <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/"/>
 </url>
@@ -236,8 +299,5 @@
   <xhtml:link rel="alternate" hreflang="da" href="https://getbusted.online/dk/koeb/"/>
   <xhtml:link rel="alternate" hreflang="no" href="https://getbusted.no/kjop/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://getbusted.online/purchases/"/>
-</url>
-<url>
-  <loc>https://getbusted.online/de/</loc>
 </url>
 </urlset>

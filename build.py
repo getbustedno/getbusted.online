@@ -16,6 +16,12 @@ PRIV = {'en': '/privacy/', 'sv': '/se/integritet/', 'da': '/dk/privatliv/', 'no'
 TERMS = {'en': '/terms/', 'sv': '/se/villkor/', 'da': '/dk/vilkaar/', 'no': 'https://getbusted.no/vilkar/'}
 COOK = {'en': '/cookies/', 'sv': '/se/cookies/', 'da': '/dk/cookies/', 'no': 'https://getbusted.no/informasjonskapsler/'}
 BUY = {'en': '/purchases/', 'sv': '/se/kop/', 'da': '/dk/koeb/', 'no': 'https://getbusted.no/kjop/'}
+# Nye land (des 2026): Finland (fi + finlandssvensk fs), Tyskland (de), Irland (ie). Bare forside per land, se _kilde/nye_land.py.
+import nye_land as NL
+NEW_LANGS = NL.NEW_LANGS
+HOME.update(NL.NEW_HOME)
+for _d in (HELP, PRIV, TERMS, COOK, BUY):
+    for _l in NEW_LANGS: _d[_l] = _d[NL.FALLBACK[_l]]
 FIRMA, ORGNR, ADDR = 'Snikkerbua Holding AS', '927 118 300', 'Voldgata 27, 2000 Lillestrøm'
 
 # Ingen priser og ingen lanseringspris på en/sv/da (utenlandske priser er ikke vedtatt). Norske priser står bare på getbusted.no.
@@ -282,6 +288,8 @@ SAMPLES = {
          ('original', 'Original', 'Hemmelig mission', 'Få to andre til at diskutere cykelhjelm, før næste terningslag.')]),
 }
 
+COLORS.update(NL.NEW_COLORS); COUNTS.update(NL.NEW_COUNTS); SAMPLES.update(NL.NEW_SAMPLES); SHOTS_LABEL.update(NL.NEW_SHOTS_LABEL)
+
 def samples_html(L):
     sm = SAMPLES[L]
     cards = ''.join(f"<figure class='sample' style='--c:{COLORS[pk]}'><figcaption>{E(pn)}</figcaption><p class='sample-head'>{E(hd)}</p><blockquote>{E(tx)}</blockquote></figure>" for pk, pn, hd, tx in sm['cards'])
@@ -298,17 +306,17 @@ def samples_html(L):
 # Strukturert data (schema.org) for Google og AI-søk: organisasjon, appen og FAQ-en som står på siden.
 import json as _json
 def jsonld(t):
-    L = t['lang']; url = full(HOME[L])
+    L = t['lang']; url = full(HOME[L]); LL = NL.HREFLANG.get(L, L)
     org = {'@type': 'Organization', '@id': 'https://getbusted.no/#org', 'name': 'Get Busted', 'url': 'https://getbusted.no/',
            'logo': 'https://getbusted.no/img/logo.png', 'email': MAIL,
            'parentOrganization': {'@type': 'Organization', 'name': 'Snikkerbua Holding AS', 'identifier': '927 118 300'},
            'sameAs': ['https://www.instagram.com/getbusted.no/', 'https://www.tiktok.com/@getbusted.no', 'https://www.facebook.com/getbusted.no']}
-    app = {'@type': 'MobileApplication', '@id': url + '#app', 'name': 'Get Busted', 'url': url, 'inLanguage': L,
+    app = {'@type': 'MobileApplication', '@id': url + '#app', 'name': 'Get Busted', 'url': url, 'inLanguage': LL,
            'description': t['desc'], 'applicationCategory': 'GameApplication', 'applicationSubCategory': 'Party game',
            'operatingSystem': 'iOS, Android', 'contentRating': '18+', 'publisher': {'@id': 'https://getbusted.no/#org'},
            'image': f'{SITE}/img/og_{L}.jpg',
            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'NOK', 'description': t['prices'][0][1]}}
-    faq = {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': L,
+    faq = {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': LL,
            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in t['faq']]}
     data = {'@context': 'https://schema.org', '@graph': [org, app, faq]}
     return '<script type="application/ld+json">' + _json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
@@ -394,6 +402,7 @@ for _l, _u in UPDATE.items():
     # Ingen drikkespørsmål i FAQ: erstatt «må vi drikke?», og oppdater lanseringsdato, legg til julekalender
     _t['faq'] = [_u['faq0'] if i == 1 else (_u['faqWhen'] if i == len(_t['faq']) - 1 else qa) for i, qa in enumerate(_t['faq'])] + ([_u['faqCal']] if CAL else [])
     _t['u'] = _u
+T.update(NL.NEW_T)
 
 # ---------- Juridiske sider (okt 2026) ----------
 # Oversatt og tilpasset fra getbusted.no/_kilde/juridisk.py (norsk er kilden). Samme fakta og løfter på alle språk.
@@ -982,6 +991,7 @@ LEGAL_KEYS = (('terms', TERMS), ('privacy', PRIV), ('cookies', COOK), ('purchase
 
 RELEASE = {'reise': '2026-11-05', 'student': '2026-11-12', 'utdrikning': '2026-11-19', 'fotball': '2026-11-21', 'sport': '2026-12-03',
            'friendsgiving': '2026-11-12', 'mello': '2027-01-29', 'paddys': '2027-03-03', 'midsommar': '2027-06-04', 'kraftskiva': '2027-07-30'}
+RELEASE.update(NL.NEW_RELEASE)
 import datetime as _dt
 def is_out(slug):
     r = RELEASE.get(slug)
@@ -1007,32 +1017,55 @@ def packs(lst, t):
 
 CUR = ' aria-current="page"'
 
+LANG_ITEMS = [('EN', 'en', 'English'), ('IE', 'ie', 'Ireland'), ('SE', 'sv', 'Svenska'), ('DK', 'da', 'Dansk'), ('NO', 'no', 'Norsk'),
+              ('FI', 'fi', 'Suomi'), ('DE', 'de', 'Deutsch')]
+
+def _lhref(l, alt):
+    # Nye land har bare forside: lenk dit fra alle sider
+    return alt[l] if l not in NEW_LANGS or alt is HOME else HOME[l]
+
+def _cur(t, l):
+    return t['lang'] == l or (t['lang'] == 'fs' and l == 'fi')
+
 def langbar(t, alt):
-    items = [('EN', 'en'), ('SE', 'sv'), ('DK', 'da'), ('NO', 'no')]
     return "<span class='langs'>" + ''.join(
-        f"<a href='{alt[l]}' data-lang='{l}'{CUR if l == t['lang'] else ''}>{n}</a>" for n, l in items) + "</span>"
+        f"<a href='{_lhref(l, alt)}' data-lang='{l}' lang='{NL.HREFLANG.get(l, l)}'{CUR if _cur(t, l) else ''}>{n}</a>" for n, l, _ in LANG_ITEMS) + "</span>"
+
+def langpick(t, alt):
+    # Språkvalg i toppen: én knapp som åpner listen (plass til alle land på mobil)
+    cur = next(n for n, l, _ in LANG_ITEMS if _cur(t, l))
+    items = ''.join(f"<a href='{_lhref(l, alt)}' data-lang='{l}' lang='{NL.HREFLANG.get(l, l)}'{CUR if _cur(t, l) else ''}><b>{n}</b> {E(name)}</a>" for n, l, name in LANG_ITEMS)
+    return f"<details class='langpick'><summary aria-label='Language'>{cur}</summary><div class='langs-menu'>{items}</div></details>"
 
 def full(p):
     return p if p.startswith('http') else SITE + p
 
 REDIRECT = """<script>
-// Første besøk fra en svensk eller dansk telefon: send til /se/ eller /dk/. Valgt språk huskes.
+// Første besøk fra en svensk, dansk, finsk, tysk eller irsk telefon: send til landets side. Valgt språk huskes.
 try { var c = localStorage.getItem('gb-lang'), l = navigator.language || '';
-  if (!c && /^sv\\b/i.test(l)) location.replace('/se/');
+  if (!c && /^sv-FI/i.test(l)) location.replace('/fi/sv/');
+  else if (!c && /^fi\\b/i.test(l)) location.replace('/fi/');
+  else if (!c && /^de\\b/i.test(l)) location.replace('/de/');
+  else if (!c && (/^en-IE/i.test(l) || /^ga\\b/i.test(l))) location.replace('/ie/');
+  else if (!c && /^sv\\b/i.test(l)) location.replace('/se/');
   else if (!c && /^da\\b/i.test(l)) location.replace('/dk/'); } catch (e) {}
 </script>"""
 
 def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
     """Felles ramme: head, header og footer. alt = adressene til samme side på hvert språk."""
     url = full(alt[t['lang']])
-    langs = LANGS + (['no'] if hreflang_no else [])
-    hl = '\n'.join(f'<link rel="alternate" hreflang="{l}" href="{full(alt[l])}">' for l in langs)
+    langs = LANGS + (NEW_LANGS if alt is HOME else []) + (['no'] if hreflang_no else [])
+    hl = '\n'.join(f'<link rel="alternate" hreflang="{NL.HREFLANG.get(l, l)}" href="{full(alt[l])}">' for l in langs)
+    new = t['lang'] in NEW_LANGS
+    launch = '' if new else ' data-launch="cta"'
+    imp = f"<a href='{NL.IMPRESSUM}'>Impressum</a>" if t['lang'] == 'de' else ''
+    og_img = NL.OG_IMG.get(t['lang'], f"og_{t['lang']}.jpg")
     home = t['path']
     nav = ''.join(f"<a href='{home if not redirect else ''}{h}'>{E(n)}</a>" for h, n in t['nav'])
     dl = '#download' if redirect else home + '#download'
     L = t['lang']
     return f"""<!doctype html>
-<html lang="{t['lang']}">
+<html lang="{NL.HREFLANG.get(t['lang'], t['lang'])}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1040,7 +1073,7 @@ def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
 <meta name="description" content="{E(desc)}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(t['og'] if redirect else desc)}">
-<meta property="og:image" content="{SITE}/img/og_{t['lang']}.jpg">
+<meta property="og:image" content="{SITE}/img/{og_img}">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
 {hl}
@@ -1060,8 +1093,8 @@ def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
     <a class="brand" href="{home}"><img src="/img/logo.png" alt="">Get Busted</a>
     <nav>
       {nav}
-      {langbar(t, alt)}
-      <a class="cta" href="{dl}" data-launch="cta">{E(t['download'])}</a>
+      {langpick(t, alt)}
+      <a class="cta" href="{dl}"{launch}>{E(t['download'])}</a>
     </nav>
   </div>
 </header>
@@ -1072,7 +1105,7 @@ def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
 
 <footer>
   <div class="wrap">
-    <div class="footer-links"><a href="{TERMS[L]}">{E(t['terms'])}</a><a href="{PRIV[L]}">{E(t['privacy'])}</a><a href="{COOK[L]}">{E(t['cookies'])}</a><a href="{BUY[L]}">{E(t['buy'])}</a><a href="{HELP[L]}">{E(t['help'])}</a><a href="mailto:{MAIL}">{E(t['contact'])}</a>{langbar(t, alt)}</div>
+    <div class="footer-links"><a href="{TERMS[L]}">{E(t['terms'])}</a><a href="{PRIV[L]}">{E(t['privacy'])}</a><a href="{COOK[L]}">{E(t['cookies'])}</a><a href="{BUY[L]}">{E(t['buy'])}</a><a href="{HELP[L]}">{E(t['help'])}</a><a href="mailto:{MAIL}">{E(t['contact'])}</a>{imp}{langbar(t, alt)}</div>
     <div class="footer-firma">© 2026 {FIRMA} · {E(t['orgno'])} {ORGNR} · {ADDR}, {E(t['country'])} · {E(t['foot'])}</div>
   </div>
 </footer>
@@ -1102,6 +1135,8 @@ YEAR_LP = {'en': ('Not just for one night', 'A pack for every season', 'Get Bust
            'sv': ('Inte bara för en kväll', 'Ett paket för varje säsong', 'Get Busted har paket för hela året, så appen funkar långt efter det här tillfället.'),
            'da': ('Ikke kun til én aften', 'En pakke til hver sæson', 'Get Busted har pakker til hele året, så appen virker længe efter denne anledning.')}
 
+YEAR.update(NL.NEW_YEAR); YEAR_T.update(NL.NEW_YEAR_T)
+
 def year_strip(t, href):
     L = t['lang']
     info = {x[0]: x for x in t['packs'] + t['specials']}
@@ -1121,14 +1156,18 @@ MADE = {
  'da': ('Skrevet til Danmark, ikke oversat', "<svg viewBox='0 0 37 28' width='22' height='13' aria-hidden='true'><rect width='37' height='28' fill='#C8102E'/><path d='M14,0 V28 M0,14 H37' stroke='#fff' stroke-width='4'/></svg>"),
 }
 
+MADE.update(NL.NEW_MADE)
+
 def home(t):
     u = t['u']; L = t['lang']
     steps = ''.join(f"<div class='step'><div class='n'>{i}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>" for i, (h, p) in enumerate(t['steps'], 1))
     feats = ''.join(f"<div class='feature'><div class='ic' aria-hidden='true'>{ic}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>" for ic, (h, p) in zip(ICONS, t['feats']))
-    shots = ''.join(f"<figure><div class='phone'><picture><source srcset='/img/app_{L}_{f}.webp' type='image/webp'><img src='/img/app_{L}_{f}.jpg' alt='{E(c)}' width='600' height='1304' loading='lazy'></picture></div><figcaption>{E(c)}</figcaption></figure>" for f, c in zip(SHOTS, u['shots']))
+    SL = NL.SHOTS_FROM.get(L, L); new = L in NEW_LANGS
+    fattr, gattr = ('', '') if new else (FAQ_ATTR, GROUP_ATTR)
+    shots = ''.join(f"<figure><div class='phone'><picture><source srcset='/img/app_{SL}_{f}.webp' type='image/webp'><img src='/img/app_{SL}_{f}.jpg' alt='{E(c)}' width='600' height='1304' loading='lazy'></picture></div><figcaption>{E(c)}</figcaption></figure>" for f, c in zip(SHOTS, u['shots']))
     stats = ''.join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in u['stats'])
     resp = ''.join(f"<div><b>{E(h)}</b><p>{E(p)}</p></div>" for h, p in t['resp'])
-    faq = ''.join(f"<details{FAQ_ATTR if (q, a) == u['faqWhen'] else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t['faq'])
+    faq = ''.join(f"<details{fattr if (q, a) == u.get('faqWhen') else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t['faq'])
     doors = ''.join(f"<i class='{'o' if d < 7 else ('t' if d == 7 else '')}'>{d}</i>" for d in range(1, 25))
     cal = ''.join(f"<li>{E(x)}</li>" for x in u['calList'])
     xmas_html = f'''<section class="xmas" data-until="2026-12-31">
@@ -1150,8 +1189,19 @@ def home(t):
     later = [x for x in t['packs'] if x[4] and not is_out(x[0])]
     start = [x for x in start if x[0] != 'halloween'] + [x for x in start if x[0] == 'halloween']
     groups = [(u['groups'][0], start), (u['groups'][1], later)] + ([(u['groups'][2], t['specials'])] if t['specials'] else [])
-    packs_html = ''.join(f"<div class='group'><h3{GROUP_ATTR if i == 0 else ''}>{E(g)}</h3><div class='packs'>\n      {packs(lst, t)}\n    </div></div>" for i, (g, lst) in enumerate(groups))
+    packs_html = ''.join(f"<div class='group'><h3{gattr if i == 0 else ''}>{E(g)}</h3><div class='packs'>\n      {packs(lst, t)}\n    </div></div>" for i, (g, lst) in enumerate([x for x in groups if x[1]]))
     jul = {'en': 'cover_jul_en.jpg', 'sv': 'cover_jul_sv.jpg', 'da': 'cover_jul_da.jpg'}.get(L, 'cover_jul.jpg')
+    hyt = f'cover_hytta_{L}.jpg'
+    if L in NL.HERO_COVERS: jul, hyt = NL.HERO_COVERS[L]
+    ios_live, play_live = NL.STORES.get(L, (True, True))
+    def badge(store, svg, live):
+        ds = f' data-store="{store}"' if live else ''
+        name = 'App Store' if store == 'ios' else 'Google Play'
+        return f'<span class="badge"{ds}>{svg}<span><small>{E(t["soonTo"])}</small><b>{name}</b></span></span>'
+    sw = ''
+    if L in NL.FI_SWITCH:
+        a, b = NL.FI_SWITCH[L]
+        sw = f"<p class='fi-switch'><a href='/fi/' lang='fi'{CUR if L == 'fi' else ''}>{a}</a><a href='/fi/sv/' lang='sv-FI'{CUR if L == 'fs' else ''}>{b}</a></p>"
     h1a, h1b, h1c = u['h1']
     apple = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.2zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>'
     play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.3v17.8c0 .6.1 1 .4 1.3l.1.1 10-10v-.2l-10-10.4zM17 15.6l-3.3-3.3v-.2L17 8.7l.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22c.4.4 1 .4 1.7.1l11.6-6.4M16.9 8.3 5.3 1.7c-.7-.4-1.3-.3-1.7.1l10 10 3.3-3.5z"/></svg>'
@@ -1160,18 +1210,19 @@ def home(t):
     <div>
       <img class="logo" src="/img/logo.png" alt="Get Busted" width="150" height="150">
       <p class="made">{MADE[L][1]}<span>{E(MADE[L][0])}</span></p>
+      {sw}
       <a class="season-pill" href="#packs" hidden></a>
       <h1>{E(h1a)}<em>{E(h1b)}</em>{E(h1c)}</h1>
       <p class="lead">{E(t['lead'])}</p>
       <div class="badges" id="download">
-        <span class="badge" data-store="ios">{apple}<span><small>{E(t['soonTo'])}</small><b>App Store</b></span></span>
-        <span class="badge" data-store="play">{play}<span><small>{E(t['soonTo'])}</small><b>Google Play</b></span></span>
+        {badge('ios', apple, ios_live)}
+        {badge('play', play, play_live)}
       </div>
       <p class="note">{E(t['note'])}</p>
     </div>
     <div class="stage" aria-hidden="true">
       <img class="cover l" src="/img/{jul}" alt="" style="--c:#E0473E" width="360" height="503">
-      <img class="cover r" src="/img/cover_hytta_{L}.jpg" alt="" style="--c:#C7864A" width="360" height="503">
+      <img class="cover r" src="/img/{hyt}" alt="" style="--c:#C7864A" width="360" height="503">
       {hero_card_html(L)}
     </div>
   </div>
@@ -1199,7 +1250,7 @@ def home(t):
     <p class="kicker">{E(t['featK'])}</p>
     <h2>{E(t['featH'])}</h2>
     <div class="features">{feats}</div>
-    <div class="shots" role="region" tabindex="0" aria-label="{E(SHOTS_LABEL[t['lang']])}">{shots}</div>
+    {f'<div class="shots" role="region" tabindex="0" aria-label="{E(SHOTS_LABEL[L])}">{shots}</div>' if shots else ''}
   </div>
 </section>
 
@@ -1442,6 +1493,7 @@ def landing(t, key):
     return page.replace('</head>', '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
 
 def lp_links(L):
+    if L not in LANDINGS: return ''
     x = LPT[L]
     return '<p class="lp-more">' + E(x['more']) + ' ' + ' · '.join(f'<a href="{LP_ALT[k][L]}">{E(LANDINGS[L][k]["menu"])}</a>' for k in LP_ALT) + '</p>'
 
@@ -1453,6 +1505,12 @@ for lang in LANGS:
         write(LP_ALT[_k][lang], landing(t, _k))
     for key, alt in LEGAL_KEYS:
         write(alt[lang], legal_page(t, key, alt))
+
+for lang in NEW_LANGS:
+    write(HOME[lang], home(T[lang]))
+_td = T['de']
+write(NL.IMPRESSUM, re.sub(r'\n<link rel="alternate"[^\n]*', '', shell(_td, {**HOME, 'de': NL.IMPRESSUM}, 'Impressum - Get Busted', 'Impressum von Get Busted (Snikkerbua Holding AS).',
+      f'<article class="article">\n  <p class="kicker">Get Busted</p>\n  <h1>Impressum</h1>\n  {NL.IMPRESSUM_HTML}\n</article>', hreflang_no=False)))
 
 (ROOT / 'online.css').write_text("""/* pakkegalleri rett under hero: 5 kolonner på desktop, sidelengs scroll på mobil */
 .gallery { padding: 8px 0 28px; }
@@ -1505,6 +1563,21 @@ footer .footer-firma{color:var(--muted)}
 .lp-tips h3{font-size:22px;margin-bottom:6px}.lp-tips li{color:var(--muted)}
 @media (max-width:900px){.hero.lp .wrap{grid-template-columns:1fr}.features.three{grid-template-columns:1fr}.lp-stage .cover{width:180px}}
 @media (max-width:900px){.pricing.three{grid-template-columns:1fr}}
+.langpick,.langpick[open]{position:relative;margin:0 0 0 18px;background:none;border:0;padding:0;border-radius:0}
+.langpick summary{float:none;list-style:none;cursor:pointer;padding:5px 26px 5px 10px;border:1px solid #555;border-radius:8px;font-weight:800;font-size:13px;letter-spacing:1px;color:var(--lime);border-color:var(--lime);position:relative}
+.langpick summary::-webkit-details-marker{display:none}
+.langpick summary::after,.langpick[open] summary::after{content:'';float:none;color:var(--lime);position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg)}
+.langpick[open] summary::after{transform:translateY(-20%) rotate(225deg)}
+.langs-menu{position:absolute;right:0;top:calc(100% + 8px);background:#232323;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:170px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:30}
+.nav nav .langs-menu a{display:flex;gap:10px;align-items:center;margin:0;padding:9px 10px;border-radius:8px;font-size:15px;font-weight:700}
+.langs-menu a b{display:inline-block;min-width:24px;font-size:12px;letter-spacing:1px;color:var(--muted)}
+.langs-menu a:hover{background:rgba(255,255,255,.06)}
+.langs-menu a[aria-current]{color:var(--lime)}.langs-menu a[aria-current] b{color:var(--lime)}
+.fi-switch{display:inline-flex;margin:2px 0 14px;border:1px solid #555;border-radius:999px;padding:3px;gap:2px}
+.fi-switch a{padding:6px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;color:var(--fg)}
+.fi-switch a[aria-current]{background:var(--lime);color:#1E1E1E}
+footer .langs{flex-wrap:wrap}
+@media (max-width:760px){.nav nav .langpick{margin:0 0 0 8px}.nav nav .langs-menu a{display:flex}}
 @media (max-width:760px){.nav nav .langs{display:inline-flex;margin:0 4px}.nav nav .langs a{display:inline-block}.nav nav a.cta{display:none}.nav .brand{white-space:nowrap;font-size:19px}.nav .brand img{width:34px;height:34px}.langs a{padding:4px 6px}}
 """, encoding='utf-8')
 (ROOT / 'CNAME').write_text('getbusted.online\n')
@@ -1530,6 +1603,9 @@ Key facts:
 - [English](https://getbusted.online/): overview, packs, prices, FAQ
 - [Svenska](https://getbusted.online/se/): partyspel för vuxna, svenska kort
 - [Dansk](https://getbusted.online/dk/): festspil for voksne, danske kort
+- [Suomi](https://getbusted.online/fi/): bilepeli aikuisille, suomalaiset kortit (also in Finland Swedish: https://getbusted.online/fi/sv/)
+- [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten (coming soon)
+- [Ireland](https://getbusted.online/ie/): Irish cards and packs
 - [Norsk](https://getbusted.no/): festspill for voksne, norske kort
 - [Help](https://getbusted.online/help/)
 - [Purchases & refunds](https://getbusted.online/purchases/)
@@ -1542,13 +1618,15 @@ Key facts:
 
 # Sitemap med hreflang mellom språkene. Norsk hjelpeside finnes ikke, så hjelpesidene lenker bare en/sv/da.
 def sm_entry(loc, alt, langs):
-    links = ''.join(f'\n  <xhtml:link rel="alternate" hreflang="{l}" href="{full(alt[l])}"/>' for l in langs)
+    links = ''.join(f'\n  <xhtml:link rel="alternate" hreflang="{NL.HREFLANG.get(l, l)}" href="{full(alt[l])}"/>' for l in langs)
     return f'<url>\n  <loc>{full(loc)}</loc>{links}\n  <xhtml:link rel="alternate" hreflang="x-default" href="{full(alt["en"])}"/>\n</url>'
 entries = []
-for alt, langs in ((HOME, LANGS + ['no']), (HELP, LANGS), (LP_ALT['xmas'], LANGS + ['no']), (LP_ALT['cabin'], LANGS + ['no']), (LP_ALT['wed'], LANGS + ['no']), (LP_ALT['season'], LANGS + ['no']), (PRIV, LANGS + ['no']), (TERMS, LANGS + ['no']), (COOK, LANGS + ['no']), (BUY, LANGS + ['no'])):
+for l in NEW_LANGS:
+    entries.append(sm_entry(HOME[l], HOME, LANGS + NEW_LANGS + ['no']))
+entries.append('<url>\n  <loc>' + full(NL.IMPRESSUM) + '</loc>\n</url>')
+for alt, langs in ((HOME, LANGS + NEW_LANGS + ['no']), (HELP, LANGS), (LP_ALT['xmas'], LANGS + ['no']), (LP_ALT['cabin'], LANGS + ['no']), (LP_ALT['wed'], LANGS + ['no']), (LP_ALT['season'], LANGS + ['no']), (PRIV, LANGS + ['no']), (TERMS, LANGS + ['no']), (COOK, LANGS + ['no']), (BUY, LANGS + ['no'])):
     for l in LANGS:
         entries.append(sm_entry(alt[l], alt, langs))
-entries.append('<url>\n  <loc>' + full('/de/') + '</loc>\n</url>')  # tysk promoside (kommer snart)
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(entries) + '\n</urlset>\n', encoding='utf-8')
 (ROOT / '404.html').write_text("<!doctype html><meta charset='utf-8'><title>Get Busted</title><meta http-equiv='refresh' content='0;url=/'><a href='/'>Get Busted</a>\n")
 print('ok')
