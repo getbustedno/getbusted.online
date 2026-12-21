@@ -2,7 +2,7 @@
 # Brukes av build.py (bare forsiden per land; hjelp og juridiske sider lenker til engelsk, finlandssvensk til svensk).
 # Kort og tall fra appens cards.json på v1.0.5 (des 2026). Ingen alkoholord, ingen priser.
 # Finland og Tyskland er ikke åpnet i butikkene ennå: merkene sier «Tulossa pian» / «Bald verfügbar» og er ikke lenker.
-# Irland og Finland: App Store og Google Play er åpne (21. des). Tyskland: bare App Store.
+# Irland og Finland: App Store og Google Play er åpne (21. des). Tyskland: begge fra 21. des.
 
 NEW_LANGS = ['fi', 'fs', 'de', 'ie']
 HREFLANG = {'fi': 'fi', 'fs': 'sv-FI', 'de': 'de', 'ie': 'en-IE'}
@@ -280,7 +280,7 @@ NEW_T['de'] = dict(
        ('Wie viele können mitspielen?', '2 bis 30. Große Gruppen bekommen mehr Karten, die für alle gleichzeitig gelten.'),
        ('Können wir in Teams spielen?', 'Ja. Wählt beim Start Duos oder zwei Teams, Rot gegen Blau. Die App zählt die Punkte.'),
        ('Welche Sprachen?', 'Deutsch, Englisch, Schwedisch, Dänisch, Norwegisch und Finnisch, jeweils mit eigenen Karten. Die Sprache wählst du auf dem Startbildschirm.'),
-       ('Wo bekomme ich die App?', 'Fürs iPhone im App Store: Such nach „Get Busted“ oder tipp oben auf der Seite auf den Button. Die Android-Version kommt bald zu Google Play.')],
+       ('Wo bekomme ich die App?', 'Such nach „Get Busted“ im App Store (iPhone) oder bei Google Play (Android), oder tipp oben auf der Seite auf den Button.')],
   help='Hilfe', privacy='Datenschutz', contact='Kontakt', foot='Ab 18',
   terms='Nutzungsbedingungen', cookies='Cookies', buy='Käufe und Erstattung', skip='Zum Inhalt springen', orgno='Org.-Nr.', country='Norwegen',
   impressum='Impressum',
@@ -344,7 +344,7 @@ NEW_T['ie'] = dict(
 )
 
 # Butikkmerker: ('ios'|'play', live?) Live = lenke via season.js (STORE). Ikke live = «snart»-tekst og ingen lenke.
-STORES = {'fi': (True, True), 'fs': (True, True), 'de': (True, False), 'ie': (True, True)}  # (App Store, Google Play). 21. des: Play åpnet i FI og IE. DE: sett Play til True når Tyskland er slått på i Play Console.
+STORES = {'fi': (True, True), 'fs': (True, True), 'de': (True, True), 'ie': (True, True)}  # (App Store, Google Play). 21. des: Play åpnet i FI og IE. DE åpnet i Play samme dag (171 land).
 STORE_URL = {'ios': 'https://apps.apple.com/app/id6822369497', 'play': 'https://play.google.com/store/apps/details?id=no.getbusted.app'}
 DL_ON = {'fi': 'Lataa', 'fs': 'Hämta i', 'de': 'Laden im', 'ie': 'Download on'}
 
