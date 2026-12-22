@@ -18,6 +18,7 @@ COOK = {'en': '/cookies/', 'sv': '/se/cookies/', 'da': '/dk/cookies/', 'no': 'ht
 BUY = {'en': '/purchases/', 'sv': '/se/kop/', 'da': '/dk/koeb/', 'no': 'https://getbusted.no/kjop/'}
 # Nye land (des 2026): Finland (fi + finlandssvensk fs), Tyskland (de), Irland (ie). Bare forside per land, se _kilde/nye_land.py.
 import nye_land as NL
+import festleker as FL
 NEW_LANGS = NL.NEW_LANGS
 HOME.update(NL.NEW_HOME)
 for _d in (HELP, PRIV, TERMS, COOK, BUY):
@@ -34,8 +35,8 @@ LANGS = ['en', 'sv', 'da']
 
 T = {
  'en': dict(
-  path='/', lang='en', hero='en', title='Get Busted - the party game that runs the night',
-  desc='Get Busted is the party card game for the whole year: the Christmas do, Friendsgiving, St. Paddy\'s, cabin weekends, stag and hen dos and game nights. 2,500+ cards in English across 12 packs. Adults 18+.',
+  path='/', lang='en', hero='en', title='Party game app for adults, 2-30 players - Get Busted',
+  desc='Party game app for adults 18+: one phone, one reader, 2-30 players. 2,500+ cards for house parties, stag and hen dos, New Year and game nights.',
   og='One reader, 2,500+ cards and a pack for every season. For iPhone and Android.',
   nav=[('#how', 'How it works'), ('#packs', 'Packs'), ('#faq', 'FAQ')], download='Download',
   h1='The party game that runs the night',
@@ -102,8 +103,8 @@ T = {
           ('Something else?', f'Email <a href="mailto:{MAIL}">{MAIL}</a>. For purchases, include the purchase date or the receipt from Apple or Google.')],
  ),
  'sv': dict(
-  path='/se/', lang='sv', hero='sv', title='Get Busted - partyspelet som tar över kvällen',
-  desc='Get Busted är partyspelet för hela året: julbordet, Mello, midsommar, kräftskivan, stugan och spelkvällen. 2 900+ kort på svenska i 13 paket, skrivna för Sverige. För vuxna 18+.',
+  path='/se/', lang='sv', hero='sv', title='Partyspel för vuxna i mobilen, 2-30 spelare - Get Busted',
+  desc='Partyspel för vuxna 18+: en telefon, en läsare och 2-30 spelare. 2 900+ svenska kort till förfesten, nyår, Mello, midsommar, svensexan och stugan.',
   og='En läsare, 2 900+ kort och ett paket för varje säsong. För iPhone och Android.',
   nav=[('#how', 'Så funkar det'), ('#packs', 'Paket'), ('#faq', 'Frågor')], download='Ladda ner',
   h1='Festspelet som styr kvällen',
@@ -171,8 +172,8 @@ T = {
           ('Något annat?', f'Mejla <a href="mailto:{MAIL}">{MAIL}</a>. Gäller det ett köp, skicka med köpdatum eller kvittot från Apple eller Google.')],
  ),
  'da': dict(
-  path='/dk/', lang='da', hero='sv', title='Get Busted - festspillet, der tager over aftenen',
-  desc='Get Busted er festspillet til hele året: julefrokosten, nytår, sommerhuset, polterabenden og spilleaftenen. 3.000+ kort på dansk. For voksne 18+.',
+  path='/dk/', lang='da', hero='sv', title='Festspil for voksne på mobilen, 2-30 spillere - Get Busted',
+  desc='Festspil for voksne 18+: én telefon, én oplæser og 2-30 spillere. 3.000+ danske kort til festen, nytår, sommerhuset, polterabenden og julefrokosten.',
   og='Én oplæser, 3.000+ kort og en pakke til hver sæson. Til iPhone og Android.',
   nav=[('#how', 'Sådan virker det'), ('#packs', 'Pakker'), ('#faq', 'Spørgsmål')], download='Hent',
   h1='Festspillet der styrer aftenen',
@@ -262,7 +263,7 @@ HERO_ALT = {
 # Eksempelkort på forsiden (fra appens cards.json på test-bygg, okt 2026). Bare kort uten alkoholord og uten straff.
 # Navnene er oppdiktet og brukes ikke andre steder.
 SAMPLES = {
- 'en': dict(k='A taste', h=('Cards from ', 'the app'), lead='A few picks from the packs out at launch. The names get swapped for your crew.',
+ 'en': dict(k='A taste', h=('Cards from ', 'the app'), lead='A few picks from the packs. The names get swapped for your crew.',
   cards=[('original', 'Original', 'On three, point at the one who', 'would get scammed by a deepfake of their own mum'),
          ('jul', 'Christmas', 'On three, point at the one who', 'will lose Whamageddon first this year'),
          ('hytta', 'The Cabin', 'On three, point at the one who', 'sends the Splitwise request before the car is even unpacked'),
@@ -270,7 +271,7 @@ SAMPLES = {
          ('original', 'Original', 'On three, point at the one who', 'nods along to crypto talk without understanding a single word'),
          ('original', 'Original', 'Truth', 'Rory: what’s the longest situationship you’ve been in, and how did it end?'),
          ('original', 'Original', 'Secret mission', 'Get someone to ask you “what’s wrong with you?” before the next dice roll.')]),
- 'sv': dict(k='Smakprov', h=('Kort från ', 'appen'), lead='Ett litet urval ur paketen som finns från start. Namnen byts mot ert gäng.',
+ 'sv': dict(k='Smakprov', h=('Kort från ', 'appen'), lead='Ett litet urval ur paketen. Namnen byts mot ert gäng.',
   cards=[('jul', 'Jul', 'På tre - peka på den som', 'somnar först i soffan under Kalle Anka'),
          ('original', 'Original', 'På tre - peka på den som', 'beställer för två på Max klockan tre och äter upp allt själv'),
          ('hytta', 'Stugan', 'På tre - peka på den som', 'frågar efter wifi-lösenordet i en stuga utan rinnande vatten'),
@@ -278,7 +279,7 @@ SAMPLES = {
          ('jul', 'Jul', 'På tre - peka på den som', 'säger ”vi borde ses i mellandagarna” och aldrig hör av sig'),
          ('original', 'Original', 'Sanning', 'Signe: vilken Mellolåt kan du hela texten till?'),
          ('original', 'Original', 'Hemligt uppdrag', 'Få gänget att börja prata bostadspriser före nästa tärningsslag.')]),
- 'da': dict(k='Smagsprøver', h=('Kort fra ', 'appen'), lead='Et lille udvalg fra pakkerne, der er klar fra start. Navnene bliver skiftet ud med jeres.',
+ 'da': dict(k='Smagsprøver', h=('Kort fra ', 'appen'), lead='Et lille udvalg fra pakkerne. Navnene bliver skiftet ud med jeres.',
   cards=[('original', 'Original', 'På tre - peg på den, der', 'regner fællesspisningen ud på MobilePay ned til 50 øre'),
          ('jul', 'Jul', 'På tre - peg på den, der', 'græder til Fra alle os til alle jer'),
          ('hytta', 'Sommerhuset', 'På tre - peg på den, der', 'ikke kan tænde op i brændeovnen, men nægter at få hjælp'),
@@ -290,7 +291,7 @@ SAMPLES = {
 
 COLORS.update(NL.NEW_COLORS); COUNTS.update(NL.NEW_COUNTS); SAMPLES.update(NL.NEW_SAMPLES); SHOTS_LABEL.update(NL.NEW_SHOTS_LABEL)
 
-def samples_html(L):
+def samples_html(L, cur=None):
     sm = SAMPLES[L]
     cards = ''.join(f"<figure class='sample' style='--c:{COLORS[pk]}'><figcaption>{E(pn)}</figcaption><p class='sample-head'>{E(hd)}</p><blockquote>{E(tx)}</blockquote></figure>" for pk, pn, hd, tx in sm['cards'])
     return f"""<section id="cards">
@@ -299,7 +300,7 @@ def samples_html(L):
     <h2>{E(sm['h'][0])}<em>{E(sm['h'][1])}</em></h2>
     <p class="lead">{E(sm['lead'])}</p>
     <div class="samples">{cards}</div>
-    {lp_links(L)}
+    {lp_links(L, cur)}
   </div>
 </section>"""
 
@@ -328,11 +329,11 @@ ICONS = ['✨', '🔄', '⚡', '🤫', '🎵', '⚔️', '🎯', '🔠', '📊']
 SHOTS = ['3_lag', '4_vri', '5_rapid', '6_odds', '7_stortekst']
 UPDATE = {
  'en': dict(
-  desc='Get Busted is the party card game for the whole year: the Christmas do, Friendsgiving, St. Paddy\'s, cabin weekends, stag and hen dos and game nights. 2,500+ cards in English across 12 packs. Adults 18+.',
+  desc='Party game app for adults 18+: one phone, one reader, 2-30 players. 2,500+ cards for house parties, stag and hen dos, New Year and game nights.',
   og='One reader, 2,500+ cards and a pack for every season. For iPhone and Android.',
   h1=('The party game that ', 'runs the night', ''),
   lead='One reader holds the phone. Everyone else looks at each other, not at a screen. One game for the whole year: 12 packs for the Christmas do, Friendsgiving, St. Paddy\'s, the cabin weekend, stag and hen dos and every Friday in between. The pack that fits right now is always first.',
-  soonTo='Coming soon to', note='For adults 18+. Alcohol-free mode is always included.', download='Coming soon',
+  soonTo='Download on', note='For adults 18+. Alcohol-free mode is always included.', download='Download',
   steps=[('Add your crew', '2 to 30 players. Names go straight onto the cards, so nobody gets to hide.'),
          ('Pick packs and level', 'Mild, Cheeky or Get Fu**ed. The levels stack, so Get Fu**ed has the lot. Play solo, in fixed duos or Red vs Blue.'),
          ('Read out loud and play', 'The reader reads the cards. The dice, the twists and the Rapid rounds show up on their own.')],
@@ -350,11 +351,11 @@ UPDATE = {
   faqCal=('What is the advent calendar?', 'A new door every day from 1 to 24 December, free for everyone. The cards, rules and dice sides you open get mixed into every game until the end of December.'),
   foot='Adults 18+'),
  'sv': dict(
-  desc='Get Busted är partyspelet för hela året: julbordet, Mello, midsommar, kräftskivan, stugan och spelkvällen. 2 900+ kort på svenska i 13 paket, skrivna för Sverige. För vuxna 18+.',
+  desc='Partyspel för vuxna 18+: en telefon, en läsare och 2-30 spelare. 2 900+ svenska kort till förfesten, nyår, Mello, midsommar, svensexan och stugan.',
   og='En läsare, 2 900+ kort och ett paket för varje säsong. För iPhone och Android.',
   h1=('Partyspelet som ', 'tar över', ' kvällen'),
   lead='En person håller i telefonen och läser högt. Resten tittar på varandra, inte på en skärm. Ett spel för hela året: 13 paket till julbordet, Mello, midsommar, kräftskivan, stugan, svensexan och alla fredagar däremellan. Paketet som passar just nu ligger alltid först.',
-  soonTo='29 oktober i', note='För vuxna 18+. Alkoholfritt läge finns alltid med.', download='29 oktober',
+  soonTo='Hämta i', note='För vuxna 18+. Alkoholfritt läge finns alltid med.', download='Ladda ner',
   steps=[('Skriv in gänget', '2 till 30 spelare. Namnen hamnar direkt på korten, så ingen kan gömma sig.'),
          ('Välj paket och nivå', 'Mild, Fräck eller Get Fu**ed. Nivåerna bygger på varandra, så Get Fu**ed har allt. Spela var för sig, i fasta duos eller Röd mot Blå.'),
          ('Läs högt och kör', 'Läsaren läser korten. Tärningen, twistarna och Rapid-rundorna dyker upp av sig själva.')],
@@ -372,11 +373,11 @@ UPDATE = {
   faqCal=('Vad är julkalendern?', 'En ny lucka varje dag 1-24 december, gratis för alla. Korten, reglerna och tärningssidorna ni öppnar blandas in i alla spel december ut.'),
   foot='För vuxna 18+'),
  'da': dict(
-  desc='Get Busted er festspillet til hele året: julefrokosten, nytår, sommerhuset, polterabenden og spilleaftenen. 3.000+ kort på dansk. For voksne 18+.',
+  desc='Festspil for voksne 18+: én telefon, én oplæser og 2-30 spillere. 3.000+ danske kort til festen, nytår, sommerhuset, polterabenden og julefrokosten.',
   og='Én oplæser, 3.000+ kort og en pakke til hver sæson. Til iPhone og Android.',
   h1=('Festspillet, der ', 'tager over', ' aftenen'),
   lead='Én person holder telefonen og læser højt. Resten kigger på hinanden, ikke på en skærm. Ét spil til hele året: pakker til julefrokosten, sommerhuset, polterabenden, kampaftenen og alle fredage ind imellem. Pakken, der passer lige nu, ligger altid først.',
-  soonTo='Snart i', note='For voksne 18+. Alkoholfri tilstand er altid med.', download='Kommer snart',
+  soonTo='Hent i', note='For voksne 18+. Alkoholfri tilstand er altid med.', download='Hent appen',
   steps=[('Skriv spillerne ind', '2 til 30 spillere. Navnene kommer direkte på kortene, så ingen kan gemme sig.'),
          ('Vælg pakker og niveau', 'Mild, Fræk eller Get Fu**ed. Niveauerne bygger oven på hinanden, så Get Fu**ed har det hele. Spil hver for sig, i faste par eller Rød mod Blå.'),
          ('Læs højt og spil', 'Oplæseren læser kortene. Terningen, twistene og Rapid-runderne dukker op af sig selv.')],
@@ -385,13 +386,13 @@ UPDATE = {
   calK='1.-24. december · gratis', calH=('Julekalender ', 'i appen'), calLead='Ny låge hver dag til jul. Det, I åbner, blandes ind i alle spil december ud.',
   calList=['17 nye kort: julefrokost, julestress, hjem til jul og familien', 'Decemberregler, der gælder hele aftenen', 'Nye sider på terningen og en julequiz'],
   groups=['Ude nu', 'Kommer snart', ''], cards='kort', freeCards='50 gratis kort hver aften',
-  packsLead='Fem pakker er klar fra start, og flere kommer hen over efteråret. Prøv 5 kort fra en hvilken som helst pakke gratis, før du køber.',
+  packsLead='Fra julefrokosten til sommerhuset og polterabenden. Prøv 5 kort fra en hvilken som helst pakke gratis, før du køber.',
   priceK='Køb', priceH=('Betal én gang. ', 'Intet abonnement.'), plusTag='',
   resp=[('Alkoholfri', 'Samme spil med point. Alle kan være med.'), ('Pauser', 'Vandpauser og pustepauser dukker op undervejs.'),
         ('Spring over', 'Du må altid springe et kort over. Altid.'), ('18+', 'Lavet til voksne. I vælger selv niveauet.')],
   respH='Lavet til en god aften',
   faq0=('Kan alle være med?', 'Ja. I alkoholfri tilstand bliver alt til point, og du må altid springe et kort over.'),
-  faqWhen=('Hvornår kommer den?', 'Snart til iPhone og Android, med Norge og Sverige først.'),
+  faqWhen=('Hvor henter jeg appen?', 'Get Busted er ude nu til iPhone (App Store) og Android (Google Play). Søg efter «Get Busted», eller tryk på knapperne øverst på siden.'),
   faqCal=('Hvad er julekalenderen?', 'En ny låge hver dag 1.-24. december, gratis for alle. Kortene, reglerne og terningsiderne I åbner, blandes ind i alle spil december ud.'),
   foot='For voksne 18+'),
 }
@@ -1037,7 +1038,7 @@ LANG_ITEMS = [('EN', 'en', 'English'), ('IE', 'ie', 'Ireland'), ('SE', 'sv', 'Sv
 
 def _lhref(l, alt):
     # Nye land har bare forside: lenk dit fra alle sider
-    return alt[l] if l not in NEW_LANGS or alt is HOME else HOME[l]
+    return alt[l] if l not in NEW_LANGS or alt in (HOME, FL.GUIDE_PATH) else HOME[l]
 
 def _cur(t, l):
     return t['lang'] == l or (t['lang'] == 'fs' and l == 'fi')
@@ -1074,7 +1075,7 @@ try { var c = localStorage.getItem('gb-lang'), l = navigator.language || '';
 def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
     """Felles ramme: head, header og footer. alt = adressene til samme side på hvert språk."""
     url = full(alt[t['lang']])
-    langs = LANGS + (NEW_LANGS if alt is HOME else []) + (['no'] if hreflang_no else [])
+    langs = LANGS + (NEW_LANGS if alt in (HOME, FL.GUIDE_PATH) else []) + (['no'] if hreflang_no else [])
     hl = '\n'.join(f'<link rel="alternate" hreflang="{NL.HREFLANG.get(l, l)}" href="{full(alt[l])}">' for l in langs)
     new = t['lang'] in NEW_LANGS
     launch = '' if new else ' data-launch="cta"'
@@ -1181,6 +1182,17 @@ MADE = {
 
 MADE.update(NL.NEW_MADE)
 
+STORE_SVG = {'ios': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.2zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>',
+             'play': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.3v17.8c0 .6.1 1 .4 1.3l.1.1 10-10v-.2l-10-10.4zM17 15.6l-3.3-3.3v-.2L17 8.7l.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22c.4.4 1 .4 1.7.1l11.6-6.4M16.9 8.3 5.3 1.7c-.7-.4-1.3-.3-1.7.1l10 10 3.3-3.5z"/></svg>'}
+
+def store_badge(t, store):
+    # Ekte lenke i HTML-en, så den virker uten JavaScript og for søkemotorer og AI-søk
+    small = NL.DL_ON.get(t['lang'], t['soonTo'])
+    return f'<a class="badge live" href="{NL.STORE_URL[store]}" rel="noopener">{STORE_SVG[store]}<span><small>{E(small)}</small><b>{"App Store" if store == "ios" else "Google Play"}</b></span></a>'
+
+def badges(t):
+    return '<div class="badges" id="download">' + store_badge(t, 'ios') + store_badge(t, 'play') + '</div>'
+
 def home(t):
     u = t['u']; L = t['lang']
     steps = ''.join(f"<div class='step'><div class='n'>{i}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>" for i, (h, p) in enumerate(t['steps'], 1))
@@ -1217,19 +1229,13 @@ def home(t):
     hyt = f'cover_hytta_{L}.jpg'
     if L in NL.HERO_COVERS: jul, hyt = NL.HERO_COVERS[L]
     ios_live, play_live = NL.STORES.get(L, (True, True))
-    def badge(store, svg, live):
-        name = 'App Store' if store == 'ios' else 'Google Play'
-        if new and live:  # nye land: direkte lenke (season.js styrer bare en/sv/da)
-            return f'<a class="badge live" href="{NL.STORE_URL[store]}" rel="noopener">{svg}<span><small>{E(NL.DL_ON[L])}</small><b>{name}</b></span></a>'
-        ds = f' data-store="{store}"' if live else ''
-        return f'<span class="badge"{ds}>{svg}<span><small>{E(t["soonTo"])}</small><b>{name}</b></span></span>'
+    badge = lambda store, svg, live: store_badge(t, store) if live else f'<span class="badge">{svg}<span><small>{E(t["soonTo"])}</small><b>{"App Store" if store == "ios" else "Google Play"}</b></span></span>'
     sw = ''
     if L in NL.FI_SWITCH:
         a, b = NL.FI_SWITCH[L]
         sw = f"<p class='fi-switch'><a href='/fi/' lang='fi'{CUR if L == 'fi' else ''}>{a}</a><a href='/fi/sv/' lang='sv-FI'{CUR if L == 'fs' else ''}>{b}</a></p>"
     h1a, h1b, h1c = u['h1']
-    apple = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.2zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>'
-    play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.3v17.8c0 .6.1 1 .4 1.3l.1.1 10-10v-.2l-10-10.4zM17 15.6l-3.3-3.3v-.2L17 8.7l.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22c.4.4 1 .4 1.7.1l11.6-6.4M16.9 8.3 5.3 1.7c-.7-.4-1.3-.3-1.7.1l10 10 3.3-3.5z"/></svg>'
+    apple, play = STORE_SVG['ios'], STORE_SVG['play']
     body = f"""<section class="hero">
   <div class="wrap">
     <div>
@@ -1325,7 +1331,7 @@ def help_page(t):
   <h1>{E(t['helpH'])}</h1>
   {qa}
 </article>"""
-    return shell(t, HELP, t['helpTitle'], t['helpDesc'], body, hreflang_no=False)
+    return shell(t, HELP, t['helpTitle'], t['helpDesc'], body)
 
 def legal_page(t, key, alt):
     """Juridisk side (vilkår, personvern, cookies, kjøp) i samme artikkeloppsett som hjelpesiden."""
@@ -1358,9 +1364,9 @@ LP_COVER = {'xmas': {'en': 'cover_jul_en.jpg', 'sv': 'cover_jul_sv.jpg', 'da': '
 PK = {'en': 'On three, point at the one who', 'sv': 'På tre - peka på den som', 'da': 'På tre - peg på den, der'}
 TR = {'en': 'Truth', 'sv': 'Sanning', 'da': 'Sandhed'}
 LPT = {
- 'en': dict(cardsK='A taste', cardsH='Cards from the pack', cardsLead='A few picks. The names get swapped for your crew.', whyK='Why Get Busted', whyH='Made for the night', tipsH='Get the most out of it', faqK='Questions', faqH='FAQ', more='More occasions:', note='For adults 18+. Alcohol-free mode is always included.', home='More about Get Busted', out='At launch', soon='Coming soon'),
- 'sv': dict(cardsK='Smakprov', cardsH='Kort från paketet', cardsLead='Ett litet urval. Namnen byts mot ert gäng.', whyK='Varför Get Busted', whyH='Gjort för kvällen', tipsH='Så får ni ut mest av det', faqK='Frågor', faqH='Vanliga frågor', more='Fler tillfällen:', note='För vuxna 18+. Alkoholfritt läge finns alltid med.', home='Mer om Get Busted', out='Med från start', soon='Kommer snart'),
- 'da': dict(cardsK='Smagsprøver', cardsH='Kort fra pakken', cardsLead='Et lille udvalg. Navnene bliver skiftet ud med jeres.', whyK='Hvorfor Get Busted', whyH='Lavet til aftenen', tipsH='Sådan får I mest ud af det', faqK='Spørgsmål', faqH='Ofte stillede spørgsmål', more='Flere anledninger:', note='For voksne 18+. Alkoholfri tilstand er altid med.', home='Mere om Get Busted', out='Med fra start', soon='Kommer snart'),
+ 'en': dict(cardsK='A taste', cardsH='Cards from the pack', cardsLead='A few picks. The names get swapped for your crew.', whyK='Why Get Busted', whyH='Made for the night', tipsH='Get the most out of it', faqK='Questions', faqH='FAQ', more='More occasions:', note='For adults 18+. Alcohol-free mode is always included.', home='More about Get Busted', out='Out now', soon='Coming soon'),
+ 'sv': dict(cardsK='Smakprov', cardsH='Kort från paketet', cardsLead='Ett litet urval. Namnen byts mot ert gäng.', whyK='Varför Get Busted', whyH='Gjort för kvällen', tipsH='Så får ni ut mest av det', faqK='Frågor', faqH='Vanliga frågor', more='Fler tillfällen:', note='För vuxna 18+. Alkoholfritt läge finns alltid med.', home='Mer om Get Busted', out='Ute nu', soon='Kommer snart'),
+ 'da': dict(cardsK='Smagsprøver', cardsH='Kort fra pakken', cardsLead='Et lille udvalg. Navnene bliver skiftet ud med jeres.', whyK='Hvorfor Get Busted', whyH='Lavet til aftenen', tipsH='Sådan får I mest ud af det', faqK='Spørgsmål', faqH='Ofte stillede spørgsmål', more='Flere anledninger:', note='For voksne 18+. Alkoholfri tilstand er altid med.', home='Mere om Get Busted', out='Ude nu', soon='Kommer snart'),
 }
 LANDINGS = {
  'en': {
@@ -1385,13 +1391,13 @@ LANDINGS = {
     cards=[(PK['en'], 'brings ten board games nobody asked for'), (PK['en'], 'says they’re going offline and posts five stories'), (PK['en'], 'claims the double room without asking anyone'), (PK['en'], 'would cheat at Catan and deny it to the grave'), (PK['en'], 'takes over the BBQ and then burns everything'), (PK['en'], 'would get the whole group banned from Airbnb'), (TR['en'], 'Freya: who in this room still owes you money from a trip, and how much?'), (TR['en'], 'Callum: what’s the pettiest thing you’ve ever argued about on a group trip?')],
     tips=['Download the app and packs before you leave, so everything works offline.', 'Pick The Cabin and Original. Save Get Fu**ed for after midnight.', 'Play in duos and keep the teams all weekend.'],
     faq=[('Does it work offline?', 'Yes, the cards live in the app. Download the app and the packs you want before you go.'), ('How many can play?', 'From 2 to 30, and you can add or remove players along the way.'), ('What does The Cabin pack cost?', 'It is a one-time purchase. Try 5 cards for free first.')]),
-  'wed': dict(pack='Stag & Hen', live=False, menu='Stag and hen dos', title='Stag and hen do games - Get Busted',
-    desc='Games for the stag or hen do: cards about the rings, the speech and the save the date. Get Busted, a party game for adults 18+ on one phone. Stag & Hen pack coming soon.',
+  'wed': dict(pack='Stag & Hen', live=True, menu='Stag and hen dos', title='Stag and hen do games - Get Busted',
+    desc='Games for the stag or hen do: cards about the rings, the speech and the save the date. Get Busted, a party game for adults 18+ on one phone. With its own Stag & Hen pack.',
     h1=('Games for the ', 'stag and hen do'), lead='One of you is getting married. The rest of you are making sure the weekend is remembered. The Stag & Hen pack is made for exactly that.',
     why=[('All about the one getting married', 'Cards about the rings, the speech, the guest list and the save the date sent too early.'), ('Just one phone', 'One reader, one card at a time. No props, no prep.'), ('Every level', 'Mild for the in-laws, Cheeky for the group and Get Fu**ed when the star of the show can take it.')],
     cards=[(PK['en'], 'would lose the rings on the way to the ceremony'), (PK['en'], 'will send a “save the date” before they have an actual date'), (PK['en'], 'will announce their engagement on Instagram before telling their parents'), (PK['en'], 'has the most embarrassing Love Island audition tape ready to go'), (PK['en'], 'will still be paying off this weekend in six months'), (PK['en'], 'will be the one who drops out of the next stag or hen do last minute'), (TR['en'], 'Orla: what’s the worst stag or hen do you’ve ever been on, and what went wrong?'), (TR['en'], 'Theo: how much are you honestly going to spend on the wedding gift?')],
     tips=['Make the one getting married the reader for the first round.', 'Mix Stag & Hen with Original for variety.', 'Use secret missions: the phone goes to one player, who gets a mission only they know about.'],
-    faq=[('When is the Stag & Hen pack out?', 'Later this autumn. Until then you can play Original, Christmas, Afterparty, The Cabin and Halloween.'), ('Does it work for both stag and hen dos?', 'Yes. The cards are about the wedding and the one getting married.'), ('What does it cost?', 'The pack is a one-time purchase, or get Busted+ for everything.')]),
+    faq=[('Is the Stag & Hen pack out?', 'Yes, it is in the app now. Mix it with Original for more variety.'), ('Does it work for both stag and hen dos?', 'Yes. The cards are about the wedding and the one getting married.'), ('What does it cost?', 'The pack is a one-time purchase, or get Busted+ for everything.')]),
  },
  'sv': {
   'xmas': dict(pack='Jul, mellandagar och nyår', live=True, menu='Julbord', title='Partyspel till julbordet - Get Busted',
@@ -1415,13 +1421,13 @@ LANDINGS = {
     cards=[(PK['sv'], 'säger att de ska vara offline hela helgen och lägger upp tre stories första kvällen'), (PK['sv'], 'kallar sin sommarstuga för ”landstället”'), (PK['sv'], 'skulle dö först om vi blev insnöade i Vemdalen'), (PK['sv'], 'har en Fjällrävenjacka för en månadshyra och aldrig går längre än till bilen'), (PK['sv'], 'alltid försvinner på städdagen innan man åker'), (PK['sv'], 'somnar först, mitt i ett parti Monopol'), (TR['sv'], 'Ebbe: vem i rummet skulle du minst vilja dela stuga med?'), (TR['sv'], 'Ingrid: vem ringer du först om täckningen kommer tillbaka klockan tre i natt?')],
     tips=['Ladda ner appen och paketen innan ni åker, så funkar allt utan täckning.', 'Välj Stugan och Original. Spara Get Fu**ed till efter midnatt.', 'Spela i duos och behåll lagen hela helgen.'],
     faq=[('Funkar det utan internet?', 'Ja, korten finns i appen. Ladda ner appen och paketen innan ni åker.'), ('Hur många kan spela?', 'Från 2 till 30, och ni kan lägga till eller ta bort spelare under kvällen.'), ('Vad kostar Stugan-paketet?', 'Ett engångsköp. Testa 5 kort gratis först.')]),
-  'wed': dict(pack='Svensexa & möhippa', live=False, menu='Svensexa och möhippa', title='Lekar till svensexa och möhippa - Get Busted',
-    desc='Lekar till svensexan och möhippan: kort om ringen, talet och gruppchatten. Get Busted, partyspel för vuxna 18+ på en telefon. Paketet kommer i höst.',
+  'wed': dict(pack='Svensexa & möhippa', live=True, menu='Svensexa och möhippa', title='Lekar till svensexa och möhippa - Get Busted',
+    desc='Lekar till svensexan och möhippan: kort om ringen, talet och gruppchatten. Get Busted, partyspel för vuxna 18+ på en telefon. Med eget paket för svensexa och möhippa.',
     h1=('Lekar till ', 'svensexan och möhippan'), lead='En av er ska gifta sig, resten ska se till att dagen blir ihågkommen. Svensexa & möhippa-paketet är gjort för just det.',
     why=[('Handlar om den som ska gifta sig', 'Kort om ringen, talet, gruppchatten och hur paret egentligen träffades.'), ('Bara en telefon', 'En läsare, ett kort i taget. Inga rekvisita, inga förberedelser.'), ('Alla nivåer', 'Mild för svärfamiljen, Fräck för gänget och Get Fu**ed när huvudpersonen klarar det.')],
     cards=[(PK['sv'], 'hade flyttat sitt eget bröllop om det krockade med Melodifestivalen'), (PK['sv'], 'gråter redan när musiken börjar på vigseln'), (PK['sv'], 'klagar mest på budgeten i gruppchatten'), (PK['sv'], 'skulle ge bort ett presentkort på Gekås i bröllopspresent'), (PK['sv'], 'har flest pinsamma bilder på den som ska gifta sig'), (PK['sv'], 'sjunger högst när ABBA kommer på'), (TR['sv'], 'Tyra: vad tyckte du om förlovningsringen, helt ärligt?'), (TR['sv'], 'Gösta: vad är det pinsammaste du vet om hur paret träffades?')],
     tips=['Låt huvudpersonen vara läsare första rundan.', 'Blanda Svensexa & möhippa med Original.', 'Kör hemliga uppdrag: telefonen går till en spelare som får ett uppdrag bara hen vet om.'],
-    faq=[('När kommer paketet?', 'I höst. Tills dess kan ni spela Original, Jul, Efterfest, Stugan och Halloween.'), ('Funkar det för både svensexa och möhippa?', 'Ja. Korten handlar om bröllopet och den som ska gifta sig.'), ('Vad kostar det?', 'Paketet är ett engångsköp, eller ta Busted+ för allt.')]),
+    faq=[('Finns paketet ute nu?', 'Ja, det finns i appen. Blanda det med Original för mer variation.'), ('Funkar det för både svensexa och möhippa?', 'Ja. Korten handlar om bröllopet och den som ska gifta sig.'), ('Vad kostar det?', 'Paketet är ett engångsköp, eller ta Busted+ för allt.')]),
  },
  'da': {
   'xmas': dict(pack='Jul, julefrokost og nytår', live=True, menu='Julefrokost', title='Festspil til julefrokosten - Get Busted',
@@ -1445,13 +1451,13 @@ LANDINGS = {
     cards=[(PK['da'], 'snyder i Bezzerwizzer'), (PK['da'], 'sætter dansktop på kl. 10 om morgenen'), (PK['da'], 'siger «den skal lige stå i blød» og aldrig kommer tilbage til gryden'), (PK['da'], 'har pakket mere slik end tøj'), (PK['da'], 'bruger alt det varme vand første morgen'), (PK['da'], 'aldrig betaler sin andel af sommerhuset til tiden'), (TR['da'], 'Frida: hvilken sommerhusferie var den værste, og hvis skyld var det?'), (TR['da'], 'Villum: hvad har du aldrig fortalt nogen her om den sidste sommerhustur?')],
     tips=['Hent appen og pakkerne, før I kører, så virker alt uden dækning.', 'Vælg Sommerhuset og Original. Gem Get Fu**ed til efter midnat.', 'Spil i par, og behold holdene hele weekenden.'],
     faq=[('Virker det uden internet?', 'Ja, kortene ligger i appen. Hent appen og pakkerne, før I tager af sted.'), ('Hvor mange kan spille?', 'Fra 2 til 30, og I kan tilføje eller fjerne spillere undervejs.'), ('Hvad koster Sommerhuset-pakken?', 'Det er et engangskøb. Prøv 5 kort gratis først.')]),
-  'wed': dict(pack='Polterabend', live=False, menu='Polterabend', title='Lege til polterabend - Get Busted',
-    desc='Lege til polterabenden: kort om vielsen, talen og polterbussen. Get Busted, festspil for voksne 18+ på én telefon. Polterabend-pakken kommer i efteråret.',
+  'wed': dict(pack='Polterabend', live=True, menu='Polterabend', title='Lege til polterabend - Get Busted',
+    desc='Lege til polterabenden: kort om vielsen, talen og polterbussen. Get Busted, festspil for voksne 18+ på én telefon. Med egen Polterabend-pakke.',
     h1=('Lege til ', 'polterabenden'), lead='En af jer skal giftes, resten skal sørge for, at dagen bliver husket. Polterabend-pakken er lavet til netop det.',
     why=[('Handler om den, der skal giftes', 'Kort om vielsen, talen, bryllupssangen og polterabendopgaverne.'), ('Kun én telefon', 'Én oplæser, ét kort ad gangen. Ingen rekvisitter, ingen forberedelse.'), ('Alle niveauer', 'Mild til svigerfamilien, Fræk til vennerne og Get Fu**ed, når hovedpersonen kan tåle det.')],
     cards=[(PK['da'], 'græder først til vielsen'), (PK['da'], 'bliver den næste, der skal giftes'), (PK['da'], 'ville holde sin polterabend i Lalandia'), (PK['da'], 'falder i søvn i polterbussen før frokost'), (PK['da'], 'har allerede valgt sin bryllupssang uden at have en kæreste'), (PK['da'], 'kræver omkørsel efter at være kørt af banen til go-kart'), (TR['da'], 'Ellen: hvad er det pinligste, du har sagt i en tale?'), (TR['da'], 'Bastian: hvilken polterabendopgave ville du aldrig lave, selv for 1.000 kr.?')],
     tips=['Lad hovedpersonen være oplæser i første runde.', 'Bland Polterabend med Original.', 'Brug hemmelige missioner: telefonen går til én spiller, der får en mission, kun vedkommende kender.'],
-    faq=[('Hvornår kommer Polterabend-pakken?', 'I efteråret. Indtil da kan I spille Original, Jul, Efterfest, Sommerhuset og Halloween.'), ('Virker det til både polterabend for mænd og kvinder?', 'Ja. Kortene handler om brylluppet og den, der skal giftes.'), ('Hvad koster det?', 'Pakken er et engangskøb, eller tag Busted+ for det hele.')]),
+    faq=[('Er Polterabend-pakken ude nu?', 'Ja, den ligger i appen. Bland den med Original for mere variation.'), ('Virker det til både polterabend for mænd og kvinder?', 'Ja. Kortene handler om brylluppet og den, der skal giftes.'), ('Hvad koster det?', 'Pakken er et engangskøb, eller tag Busted+ for det hele.')]),
  },
 }
 
@@ -1462,6 +1468,7 @@ def landing(t, key):
     tips = ''.join(f'<li>{E(c)}</li>' for c in d['tips'])
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in d['faq'])
     more = ' · '.join(f'<a href="{LP_ALT[k][L]}">{E(LANDINGS[L][k]["menu"])}</a>' for k in LP_ALT if k != key)
+    more = f'<a href="{FL.GUIDE_PATH[L]}">{E(FL.GUIDE[L]["menu"])}</a> · ' + more
     url = full(LP_ALT[key][L])
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': d['title'], 'description': d['desc'], 'inLanguage': L, 'isPartOf': {'@type': 'WebSite', 'url': full(HOME[L]), 'name': 'Get Busted'}},
@@ -1473,6 +1480,7 @@ def landing(t, key):
       <p class="kicker">{E(d['pack'])} · {E(x['out'] if d['live'] else x['soon'])}</p>
       <h1>{E(d['h1'][0])}<em>{E(d['h1'][1])}</em></h1>
       <p class="lead">{E(d['lead'])}</p>
+      {badges(t)}
       <p class="note">{E(x['note'])} <a href="{HOME[L]}">{E(x['home'])}</a>.</p>
     </div>
     <div class="stage lp-stage" aria-hidden="true"><img class="cover" src="/img/{LP_COVER[key][L]}" alt="" style="--c:{col}" width="360" height="503"></div>
@@ -1517,10 +1525,69 @@ def landing(t, key):
     page = shell(t, LP_ALT[key], d['title'], d['desc'], body)
     return page.replace('</head>', '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
 
-def lp_links(L):
-    if L not in LANDINGS: return ''
-    x = LPT[L]
-    return '<p class="lp-more">' + E(x['more']) + ' ' + ' · '.join(f'<a href="{LP_ALT[k][L]}">{E(LANDINGS[L][k]["menu"])}</a>' for k in LP_ALT) + '</p>'
+def lp_links(L, cur=None):
+    # Interne lenker mellom landingssidene. Nye land har foreløpig bare festlek-siden.
+    items = [(FL.GUIDE_PATH[L], FL.GUIDE[L]['menu'])] if cur != 'guide' else []
+    items += [(LP_ALT[k][L], LANDINGS[L][k]['menu']) for k in LP_ALT] if L in LANDINGS else []
+    if not items: return ''
+    more = E(LPT[L]['more']) + ' ' if L in LPT else ''
+    return '<p class="lp-more">' + more + ' · '.join(f'<a href="{u}">{E(n)}</a>' for u, n in items) + '</p>'
+
+def guide_page(t):
+    """Festleker for voksne: åtte leker med regler, og appen som hjelper. Tekstene står i _kilde/festleker.py."""
+    L = t['lang']; g = FL.GUIDE[L]; url = full(FL.GUIDE_PATH[L]); LL = NL.HREFLANG.get(L, L)
+    name = ''.join(g['h1'])
+    games = ''.join(f"<li class='feature'><h3>{i}. {E(h)}</h3><p>{E(p)}</p></li>" for i, (h, p) in enumerate(g['games'], 1))
+    tips = ''.join(f'<li>{E(x)}</li>' for x in g['tips'])
+    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in g['faq'])
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': g['title'], 'description': g['desc'], 'inLanguage': LL, 'isPartOf': {'@type': 'WebSite', 'url': full(HOME[L]), 'name': 'Get Busted'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Get Busted', 'item': full(HOME[L])}, {'@type': 'ListItem', 'position': 2, 'name': g['menu'], 'item': url}]},
+        {'@type': 'ItemList', 'name': name, 'numberOfItems': len(g['games']), 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': h, 'description': p} for i, (h, p) in enumerate(g['games'], 1)]},
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in g['faq']]}]}
+    body = f"""<section class="hero lp">
+  <div class="wrap">
+    <div>
+      <p class="kicker">{E(g['kicker'])}</p>
+      <h1>{E(g['h1'][0])}<em>{E(g['h1'][1])}</em></h1>
+      <p class="lead">{E(g['lead'])}</p>
+    </div>
+    <div class="stage lp-stage" aria-hidden="true"><img class="cover" src="/img/cover_original.jpg" alt="" style="--c:#B7D147" width="360" height="503"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">{E(g['gamesK'])}</p>
+    <h2>{E(g['gamesH'])}</h2>
+    <ol class="features games">{games}</ol>
+    <div class="lp-tips"><h3>{E(g['tipsH'])}</h3><ul>{tips}</ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>{E(g['appH'][0])}<em>{E(g['appH'][1])}</em></h2>
+    <p class="lead">{E(g['appLead'])}</p>
+    {badges(t)}
+    <p class="note">{E(t['note'])}</p>
+  </div>
+</section>
+
+{samples_html(L, 'guide')}
+
+<section class="alt">
+  <div class="wrap" style="max-width:820px">
+    <p class="kicker">{E(t['faqK'])}</p>
+    <h2>{E(t['faqH'])}</h2>
+    {faq}
+  </div>
+</section>"""
+    page = shell(t, FL.GUIDE_PATH, g['title'], g['desc'], body)
+    return page.replace('</head>', '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
+
+for lang in LANGS + NEW_LANGS:
+    write(FL.GUIDE_PATH[lang], guide_page(T[lang]))
 
 for lang in LANGS:
     t = T[lang]
@@ -1625,11 +1692,11 @@ AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Searc
 ROBOTS = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in AI_BOTS) + 'Sitemap: https://getbusted.online/sitemap.xml\n'
 LLMS = """# Get Busted
 
-> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Separate card decks written for English, Swedish, Danish and Norwegian speakers (not translations).
+> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Out now in the UK, Ireland, Norway, Sweden, Denmark, Finland and Germany. Separate cards written for each country (not translations).
 
 Key facts:
 - Levels: Mild, Cheeky and Get Fu**ed (the most adult level). The levels stack: Cheeky includes Mild, and Get Fu**ed includes everything.
-- Theme packs: Original, Halloween, Christmas, Afterparty, The Cabin at launch; Travel, Student, Stag & Hen, Football and Sport later. Sweden-only packs: Mello, Midsommar, Kräftskiva. English-only: Friendsgiving, St. Paddy's.
+- Theme packs: Original, Halloween, Christmas, Afterparty, The Cabin, Travel, Student, Stag & Hen, Football and Sport. Sweden-only packs: Mello, Midsommar, Kräftskiva. English-only: Friendsgiving, St. Paddy's.
 - Modes and features: team play (duos or Red vs Blue), Rapid rounds, secret missions, twists, odds cards, song cards, big text, "the night in numbers" summary, alcohol-free mode with points.
 - Pricing: free to start (50 Original cards every night). Theme packs and the Get Fu**ed level are one-time purchases. Busted+ unlocks everything with one payment. No subscription, no ads.
 - Responsible play: a card never asks for more than 6 sips, water breaks, alcohol-free mode, any card can be skipped.
@@ -1640,9 +1707,10 @@ Key facts:
 - [Svenska](https://getbusted.online/se/): partyspel för vuxna, svenska kort
 - [Dansk](https://getbusted.online/dk/): festspil for voksne, danske kort
 - [Suomi](https://getbusted.online/fi/): bilepeli aikuisille, suomalaiset kortit (also in Finland Swedish: https://getbusted.online/fi/sv/)
-- [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten (coming soon)
+- [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten
 - [Ireland](https://getbusted.online/ie/): Irish cards and packs
 - [Norsk](https://getbusted.no/): festspill for voksne, norske kort
+- [Party games for adults](https://getbusted.online/party-games-for-adults/): eight games with rules, no equipment (also in [Irish English](https://getbusted.online/ie/party-games-for-adults/), [Swedish](https://getbusted.online/se/festlekar-for-vuxna/), [Danish](https://getbusted.online/dk/festlege-for-voksne/), [Finnish](https://getbusted.online/fi/bilepelit-aikuisille/), [Finland Swedish](https://getbusted.online/fi/sv/festlekar-for-vuxna/), [German](https://getbusted.online/de/partyspiele-fuer-erwachsene/) and [Norwegian](https://getbusted.no/festleker-for-voksne/))
 - [Help](https://getbusted.online/help/)
 - [Purchases & refunds](https://getbusted.online/purchases/)
 - [Privacy](https://getbusted.online/privacy/)
@@ -1652,15 +1720,17 @@ Key facts:
 (ROOT / 'llms.txt').write_text(LLMS, encoding='utf-8')
 
 
-# Sitemap med hreflang mellom språkene. Norsk hjelpeside finnes ikke, så hjelpesidene lenker bare en/sv/da.
+# Sitemap med hreflang mellom språkene. 
 def sm_entry(loc, alt, langs):
     links = ''.join(f'\n  <xhtml:link rel="alternate" hreflang="{NL.HREFLANG.get(l, l)}" href="{full(alt[l])}"/>' for l in langs)
     return f'<url>\n  <loc>{full(loc)}</loc>{links}\n  <xhtml:link rel="alternate" hreflang="x-default" href="{full(alt["en"])}"/>\n</url>'
 entries = []
 for l in NEW_LANGS:
     entries.append(sm_entry(HOME[l], HOME, LANGS + NEW_LANGS + ['no']))
+for l in LANGS + NEW_LANGS:
+    entries.append(sm_entry(FL.GUIDE_PATH[l], FL.GUIDE_PATH, LANGS + NEW_LANGS + ['no']))
 entries.append('<url>\n  <loc>' + full(NL.IMPRESSUM) + '</loc>\n</url>')
-for alt, langs in ((HOME, LANGS + NEW_LANGS + ['no']), (HELP, LANGS), (LP_ALT['xmas'], LANGS + ['no']), (LP_ALT['cabin'], LANGS + ['no']), (LP_ALT['wed'], LANGS + ['no']), (LP_ALT['season'], LANGS + ['no']), (PRIV, LANGS + ['no']), (TERMS, LANGS + ['no']), (COOK, LANGS + ['no']), (BUY, LANGS + ['no'])):
+for alt, langs in ((HOME, LANGS + NEW_LANGS + ['no']), (HELP, LANGS + ['no']), (LP_ALT['xmas'], LANGS + ['no']), (LP_ALT['cabin'], LANGS + ['no']), (LP_ALT['wed'], LANGS + ['no']), (LP_ALT['season'], LANGS + ['no']), (PRIV, LANGS + ['no']), (TERMS, LANGS + ['no']), (COOK, LANGS + ['no']), (BUY, LANGS + ['no'])):
     for l in LANGS:
         entries.append(sm_entry(alt[l], alt, langs))
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(entries) + '\n</urlset>\n', encoding='utf-8')

@@ -76,3 +76,9 @@ dialog.cp::backdrop{background:rgba(0,0,0,.62)}
 .fi-switch a[aria-current]{background:var(--lime);color:#1E1E1E}
 footer .langs{flex-wrap:wrap}
 @media (max-width:760px){.nav nav .langs{display:inline-flex;margin:0 4px}.nav nav .langs a{display:inline-block}.nav nav a.cta{display:none}.nav .brand{white-space:nowrap;font-size:19px}.nav .brand img{width:34px;height:34px}.langs a{padding:4px 6px}}
+/* Festleker for voksne: nummerert liste i samme kort som funksjonene */
+.features.games{list-style:none;padding:0;grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.features.games{grid-template-columns:1fr}}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.lp-tips ul{padding-left:20px;margin:0}
+@media (max-width:900px){.hero.lp .wrap{grid-template-columns:minmax(0,1fr)}.hero.lp h1{font-size:clamp(28px,9.4vw,64px)}}

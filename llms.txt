@@ -1,10 +1,10 @@
 # Get Busted
 
-> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Separate card decks written for English, Swedish, Danish and Norwegian speakers (not translations).
+> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Out now in the UK, Ireland, Norway, Sweden, Denmark, Finland and Germany. Separate cards written for each country (not translations).
 
 Key facts:
 - Levels: Mild, Cheeky and Get Fu**ed (the most adult level). The levels stack: Cheeky includes Mild, and Get Fu**ed includes everything.
-- Theme packs: Original, Halloween, Christmas, Afterparty, The Cabin at launch; Travel, Student, Stag & Hen, Football and Sport later. Sweden-only packs: Mello, Midsommar, Kräftskiva. English-only: Friendsgiving, St. Paddy's.
+- Theme packs: Original, Halloween, Christmas, Afterparty, The Cabin, Travel, Student, Stag & Hen, Football and Sport. Sweden-only packs: Mello, Midsommar, Kräftskiva. English-only: Friendsgiving, St. Paddy's.
 - Modes and features: team play (duos or Red vs Blue), Rapid rounds, secret missions, twists, odds cards, song cards, big text, "the night in numbers" summary, alcohol-free mode with points.
 - Pricing: free to start (50 Original cards every night). Theme packs and the Get Fu**ed level are one-time purchases. Busted+ unlocks everything with one payment. No subscription, no ads.
 - Responsible play: a card never asks for more than 6 sips, water breaks, alcohol-free mode, any card can be skipped.
@@ -15,9 +15,10 @@ Key facts:
 - [Svenska](https://getbusted.online/se/): partyspel för vuxna, svenska kort
 - [Dansk](https://getbusted.online/dk/): festspil for voksne, danske kort
 - [Suomi](https://getbusted.online/fi/): bilepeli aikuisille, suomalaiset kortit (also in Finland Swedish: https://getbusted.online/fi/sv/)
-- [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten (coming soon)
+- [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten
 - [Ireland](https://getbusted.online/ie/): Irish cards and packs
 - [Norsk](https://getbusted.no/): festspill for voksne, norske kort
+- [Party games for adults](https://getbusted.online/party-games-for-adults/): eight games with rules, no equipment (also in [Irish English](https://getbusted.online/ie/party-games-for-adults/), [Swedish](https://getbusted.online/se/festlekar-for-vuxna/), [Danish](https://getbusted.online/dk/festlege-for-voksne/), [Finnish](https://getbusted.online/fi/bilepelit-aikuisille/), [Finland Swedish](https://getbusted.online/fi/sv/festlekar-for-vuxna/), [German](https://getbusted.online/de/partyspiele-fuer-erwachsene/) and [Norwegian](https://getbusted.no/festleker-for-voksne/))
 - [Help](https://getbusted.online/help/)
 - [Purchases & refunds](https://getbusted.online/purchases/)
 - [Privacy](https://getbusted.online/privacy/)

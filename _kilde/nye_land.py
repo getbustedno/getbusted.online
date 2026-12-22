@@ -130,8 +130,8 @@ def _u(**kw):
 NEW_T = {}
 
 NEW_T['fi'] = dict(
-  path='/fi/', lang='fi', title='Get Busted - bilepeli, joka vie illan',
-  desc='Get Busted on bilepeli koko vuodeksi: pikkujoulut, mökki, vappu, juhannus, laivareissu ja lätkäillat. Yli 1 400 korttia, kirjoitettu Suomeen. Jokainen kortti suomeksi ja ruotsiksi. Täysi-ikäisille (18+).',
+  path='/fi/', lang='fi', title='Bilepeli aikuisille puhelimeen, 2-30 pelaajaa - Get Busted',
+  desc='Bilepeli aikuisille (18+): yksi puhelin, yksi lukija, 2-30 pelaajaa. Yli 1 400 korttia bileisiin, mökille, vappuun ja laivalle, suomeksi ja ruotsiksi.',
   og='Yksi lukija, yli 1 400 korttia ja paketti joka kauteen. iPhonelle ja Androidille.',
   nav=[('#how', 'Näin pelaat'), ('#packs', 'Paketit'), ('#faq', 'Kysymykset')], download='Lataa',
   lead='Yksi pitää puhelinta ja lukee ääneen. Muut katsovat toisiaan, eivät ruutua. Yksi peli koko vuodeksi: paketit pikkujouluihin, mökille, vappuun, juhannukseen, laivalle ja lätkäiltoihin. Jokainen kortti on sekä suomeksi että ruotsiksi.',
@@ -184,8 +184,8 @@ NEW_T['fi'] = dict(
 )
 
 NEW_T['fs'] = dict(
-  path='/fi/sv/', lang='fs', title='Get Busted - partyspelet som tar över kvällen',
-  desc='Get Busted är partyspelet för hela året: lillajul, stugan, vappen, midsommar, Sverigebåten och hockeykvällar. Över 1 400 kort, skrivna för Finland. Varje kort på finlandssvenska och finska. För vuxna 18+.',
+  path='/fi/sv/', lang='fs', title='Partyspel för vuxna i Finland, på svenska - Get Busted',
+  desc='Partyspel för vuxna 18+: en telefon, en läsare och 2-30 spelare. Över 1 400 kort till stugan, vappen och Sverigebåten, på finlandssvenska och finska.',
   og='En läsare, över 1 400 kort och ett paket för varje säsong. För iPhone och Android.',
   nav=[('#how', 'Så funkar det'), ('#packs', 'Paket'), ('#faq', 'Frågor')], download='Ladda ner',
   lead='En person håller i telefonen och läser högt. Resten tittar på varandra, inte på en skärm. Ett spel för hela året: paket till lillajulen, stugan, vappen, midsommar, båten och hockeykvällarna. Varje kort finns på både svenska och finska.',
@@ -238,8 +238,8 @@ NEW_T['fs'] = dict(
 )
 
 NEW_T['de'] = dict(
-  path='/de/', lang='de', title='Get Busted - das Partyspiel, das den Abend übernimmt',
-  desc='Get Busted ist das Partyspiel für das ganze Jahr: Weihnachtsfeier, Silvester, Karneval, Après-Ski, JGA und Spieleabend. Über 1.400 deutsche Karten, für Deutschland geschrieben. Ab 18.',
+  path='/de/', lang='de', title='Partyspiel-App für Erwachsene ab 18 - Get Busted',
+  desc='Partyspiel ab 18: ein Handy, eine Person liest vor, 2-30 spielen mit. Über 1.400 deutsche Karten für WG-Party, Silvester, Karneval, JGA und Spieleabend.',
   og='Eine Person liest vor, über 1.400 Karten und ein Paket für jede Jahreszeit. Für iPhone und Android.',
   nav=[('#how', "So geht's"), ('#packs', 'Pakete'), ('#faq', 'FAQ')], download='Laden',
   lead='Eine Person hält das Handy und liest vor. Alle anderen schauen sich an, nicht auf einen Bildschirm. Ein Spiel für das ganze Jahr: Pakete für die Weihnachtsfeier, Silvester, Karneval, Après-Ski, den JGA und jeden Freitag dazwischen. Das Paket, das gerade passt, steht immer vorne.',
@@ -291,8 +291,8 @@ NEW_T['de'] = dict(
 )
 
 NEW_T['ie'] = dict(
-  path='/ie/', lang='ie', title='Get Busted - the party game that runs the night, made for Ireland',
-  desc="Get Busted is the party card game for the whole year: the Twelve Pubs, Stephen's Day, Paddy's Day, stag and hen dos, GAA nights and the afters. 1,200+ cards written for Ireland. Adults 18+.",
+  path='/ie/', lang='ie', title='Irish party game app for adults, 2-30 players - Get Busted',
+  desc="Party game app for adults 18+: one phone, one reader, 2-30 players. 1,200+ cards written for Ireland, for the gaff, hens and stags, GAA nights and Paddy's Day.",
   og='One reader, 1,200+ Irish cards and a pack for every season. For iPhone and Android.',
   nav=[('#how', 'How it works'), ('#packs', 'Packs'), ('#faq', 'FAQ')], download='Download',
   lead="One reader holds the phone. Everyone else looks at each other, not at a screen. One game for the whole year: Irish packs for Christmas, Paddy's Day, the stag or hen, match day, college and the afters. The pack that fits right now is always first.",
