@@ -19,6 +19,8 @@ BUY = {'en': '/purchases/', 'sv': '/se/kop/', 'da': '/dk/koeb/', 'no': 'https://
 # Nye land (des 2026): Finland (fi + finlandssvensk fs), Tyskland (de), Irland (ie). Bare forside per land, se _kilde/nye_land.py.
 import nye_land as NL
 import festleker as FL
+import aldri as AL
+import bryllup as WD
 NEW_LANGS = NL.NEW_LANGS
 HOME.update(NL.NEW_HOME)
 for _d in (HELP, PRIV, TERMS, COOK, BUY):
@@ -1036,9 +1038,13 @@ CUR = ' aria-current="page"'
 LANG_ITEMS = [('EN', 'en', 'English'), ('IE', 'ie', 'Ireland'), ('SE', 'sv', 'Svenska'), ('DK', 'da', 'Dansk'), ('NO', 'no', 'Norsk'),
               ('FI', 'fi', 'Suomi'), ('DE', 'de', 'Deutsch')]
 
+def in_all(alt):
+    # Sidene som finnes for alle land, også de nye (FI, FS, DE, IE)
+    return alt in (HOME, FL.GUIDE_PATH, AL.ALDRI_PATH, LP_ALT['wed'])
+
 def _lhref(l, alt):
-    # Nye land har bare forside: lenk dit fra alle sider
-    return alt[l] if l not in NEW_LANGS or alt in (HOME, FL.GUIDE_PATH) else HOME[l]
+    # Sider som ikke finnes for de nye landene, lenker til landets forside
+    return alt[l] if l not in NEW_LANGS or in_all(alt) else HOME[l]
 
 def _cur(t, l):
     return t['lang'] == l or (t['lang'] == 'fs' and l == 'fi')
@@ -1075,7 +1081,7 @@ try { var c = localStorage.getItem('gb-lang'), l = navigator.language || '';
 def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
     """Felles ramme: head, header og footer. alt = adressene til samme side på hvert språk."""
     url = full(alt[t['lang']])
-    langs = LANGS + (NEW_LANGS if alt in (HOME, FL.GUIDE_PATH) else []) + (['no'] if hreflang_no else [])
+    langs = LANGS + (NEW_LANGS if in_all(alt) else []) + (['no'] if hreflang_no else [])
     hl = '\n'.join(f'<link rel="alternate" hreflang="{NL.HREFLANG.get(l, l)}" href="{full(alt[l])}">' for l in langs)
     new = t['lang'] in NEW_LANGS
     launch = '' if new else ' data-launch="cta"'
@@ -1355,7 +1361,7 @@ LP_ALT = {
  'xmas':  {'en': '/christmas-party/', 'sv': '/se/julbord/', 'da': '/dk/julefrokost/', 'no': 'https://getbusted.no/julebord/'},
  'season': {'en': '/christmas-and-new-year/', 'sv': '/se/jul-och-nyar/', 'da': '/dk/jul-og-nytaar/', 'no': 'https://getbusted.no/jul-og-nyttar/'},
  'cabin': {'en': '/cabin-weekend/', 'sv': '/se/stugan/', 'da': '/dk/sommerhus/', 'no': 'https://getbusted.no/hyttetur/'},
- 'wed':   {'en': '/stag-and-hen/', 'sv': '/se/svensexa-mohippa/', 'da': '/dk/polterabend/', 'no': 'https://getbusted.no/utdrikningslag/'},
+ 'wed':   {'en': '/stag-and-hen/', 'sv': '/se/svensexa-mohippa/', 'da': '/dk/polterabend/', 'no': 'https://getbusted.no/utdrikningslag/', **WD.WED_PATH},
 }
 LP_COLOR = {'xmas': '#E0473E', 'season': '#E0473E', 'cabin': '#C7864A', 'wed': '#E94B8A'}
 LP_COVER = {'xmas': {'en': 'cover_jul_en.jpg', 'sv': 'cover_jul_sv.jpg', 'da': 'cover_jul_da.jpg'}, 'season': {'en': 'cover_jul_en.jpg', 'sv': 'cover_jul_sv.jpg', 'da': 'cover_jul_da.jpg'},
@@ -1468,7 +1474,7 @@ def landing(t, key):
     tips = ''.join(f'<li>{E(c)}</li>' for c in d['tips'])
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in d['faq'])
     more = ' · '.join(f'<a href="{LP_ALT[k][L]}">{E(LANDINGS[L][k]["menu"])}</a>' for k in LP_ALT if k != key)
-    more = f'<a href="{FL.GUIDE_PATH[L]}">{E(FL.GUIDE[L]["menu"])}</a> · ' + more
+    more = f'<a href="{FL.GUIDE_PATH[L]}">{E(FL.GUIDE[L]["menu"])}</a> · <a href="{AL.ALDRI_PATH[L]}">{E(AL.ALDRI[L]["menu"])}</a> · ' + more
     url = full(LP_ALT[key][L])
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': d['title'], 'description': d['desc'], 'inLanguage': L, 'isPartOf': {'@type': 'WebSite', 'url': full(HOME[L]), 'name': 'Get Busted'}},
@@ -1526,18 +1532,42 @@ def landing(t, key):
     return page.replace('</head>', '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
 
 def lp_links(L, cur=None):
-    # Interne lenker mellom landingssidene. Nye land har foreløpig bare festlek-siden.
+    # Interne lenker mellom landingssidene. Nye land har festleker, «jeg har aldri» og utdrikningslag.
     items = [(FL.GUIDE_PATH[L], FL.GUIDE[L]['menu'])] if cur != 'guide' else []
-    items += [(LP_ALT[k][L], LANDINGS[L][k]['menu']) for k in LP_ALT] if L in LANDINGS else []
-    if not items: return ''
+    if cur != 'aldri': items.append((AL.ALDRI_PATH[L], AL.ALDRI[L]['menu']))
+    if L in LANDINGS: items += [(LP_ALT[k][L], LANDINGS[L][k]['menu']) for k in LP_ALT]
+    elif cur != 'wed': items.append((LP_ALT['wed'][L], WD.WED[L]['menu']))
     more = E(LPT[L]['more']) + ' ' if L in LPT else ''
     return '<p class="lp-more">' + more + ' · '.join(f'<a href="{u}">{E(n)}</a>' for u, n in items) + '</p>'
 
-def guide_page(t):
-    """Festleker for voksne: åtte leker med regler, og appen som hjelper. Tekstene står i _kilde/festleker.py."""
-    L = t['lang']; g = FL.GUIDE[L]; url = full(FL.GUIDE_PATH[L]); LL = NL.HREFLANG.get(L, L)
+def never_link(L, name):
+    # «Jeg har aldri» på festleksiden lenker til siden med ferdige påstander
+    a = AL.ALDRI[L]
+    return f' <a href="{AL.ALDRI_PATH[L]}">{E(a["kicker"])}</a>' if name.lower().startswith(a['menu'].lower()) else ''
+
+def own_cards(L, g, cur):
+    x = WD.CARDS_T[L]
+    cards = ''.join(f"<figure class='sample' style='--c:{g['color']}'><figcaption>{E(g['pack'])}</figcaption><p class='sample-head'>{E(NL.PK[L])}</p><blockquote>{E(c)}</blockquote></figure>" for c in g['cards'])
+    return f"""<section id="cards">
+  <div class="wrap">
+    <p class="kicker">{E(x[0])}</p>
+    <h2>{E(x[1])}</h2>
+    <div class="samples">{cards}</div>
+    {lp_links(L, cur)}
+  </div>
+</section>"""
+
+def aldri_page(t):
+    """Jeg har aldri: regler og 32 påstander. Tekstene står i _kilde/aldri.py."""
+    L = t['lang']; g = AL.ALDRI[L]; url = full(AL.ALDRI_PATH[L]); LL = NL.HREFLANG.get(L, L)
+    page = shell(t, AL.ALDRI_PATH, g['title'], g['desc'], AL.body(g, badges(t), t['note'], t['faqK'], t['faqH'], lp_links(L, 'aldri')))
+    return page.replace('</head>', AL.jsonld(g, url, LL, full(HOME[L])) + '\n</head>', 1)
+
+def guide_page(t, src=FL.GUIDE, alt=FL.GUIDE_PATH, cur='guide'):
+    """Åtte leker med regler, og appen som hjelper. Festleker (_kilde/festleker.py) og utdrikningslag for nye land (_kilde/bryllup.py)."""
+    L = t['lang']; g = src[L]; url = full(alt[L]); LL = NL.HREFLANG.get(L, L)
     name = ''.join(g['h1'])
-    games = ''.join(f"<li class='feature'><h3>{i}. {E(h)}</h3><p>{E(p)}</p></li>" for i, (h, p) in enumerate(g['games'], 1))
+    games = ''.join(f"<li class='feature'><h3>{i}. {E(h)}</h3><p>{E(p)}{never_link(L, h) if cur == 'guide' else ''}</p></li>" for i, (h, p) in enumerate(g['games'], 1))
     tips = ''.join(f'<li>{E(x)}</li>' for x in g['tips'])
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in g['faq'])
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -1552,7 +1582,7 @@ def guide_page(t):
       <h1>{E(g['h1'][0])}<em>{E(g['h1'][1])}</em></h1>
       <p class="lead">{E(g['lead'])}</p>
     </div>
-    <div class="stage lp-stage" aria-hidden="true"><img class="cover" src="/img/cover_original.jpg" alt="" style="--c:#B7D147" width="360" height="503"></div>
+    <div class="stage lp-stage" aria-hidden="true"><img class="cover" src="/img/{g.get('cover', 'cover_original.jpg')}" alt="" style="--c:{g.get('color', '#B7D147')}" width="360" height="503"></div>
   </div>
 </section>
 
@@ -1574,7 +1604,7 @@ def guide_page(t):
   </div>
 </section>
 
-{samples_html(L, 'guide')}
+{own_cards(L, g, cur) if g.get('cards') else samples_html(L, cur)}
 
 <section class="alt">
   <div class="wrap" style="max-width:820px">
@@ -1583,11 +1613,14 @@ def guide_page(t):
     {faq}
   </div>
 </section>"""
-    page = shell(t, FL.GUIDE_PATH, g['title'], g['desc'], body)
+    page = shell(t, alt, g['title'], g['desc'], body)
     return page.replace('</head>', '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
 
 for lang in LANGS + NEW_LANGS:
     write(FL.GUIDE_PATH[lang], guide_page(T[lang]))
+    write(AL.ALDRI_PATH[lang], aldri_page(T[lang]))
+for lang in NEW_LANGS:
+    write(LP_ALT['wed'][lang], guide_page(T[lang], WD.WED, LP_ALT['wed'], 'wed'))
 
 for lang in LANGS:
     t = T[lang]
@@ -1683,6 +1716,11 @@ dialog.cp::backdrop{background:rgba(0,0,0,.62)}
 footer .langs{flex-wrap:wrap}
 @media (max-width:760px){.nav nav .langs{display:inline-flex;margin:0 4px}.nav nav .langs a{display:inline-block}.nav nav a.cta{display:none}.nav .brand{white-space:nowrap;font-size:19px}.nav .brand img{width:34px;height:34px}.langs a{padding:4px 6px}}
 /* Festleker for voksne: nummerert liste i samme kort som funksjonene */
+.never{list-style:none;padding:0;margin:0}
+.never li{padding:11px 0;border-top:1px solid var(--line);line-height:1.4}
+.never li:first-child{border-top:0}
+.lp-tips ol{padding-left:22px}
+.never-start{color:var(--muted);margin:0 0 6px}
 .features.games{list-style:none;padding:0;grid-template-columns:repeat(2,1fr)}
 @media (max-width:900px){.features.games{grid-template-columns:1fr}}
 .badges{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
@@ -1717,6 +1755,8 @@ Key facts:
 - [Ireland](https://getbusted.online/ie/): Irish cards and packs
 - [Norsk](https://getbusted.no/): festspill for voksne, norske kort
 - [Party games for adults](https://getbusted.online/party-games-for-adults/): eight games with rules, no equipment (also in [Irish English](https://getbusted.online/ie/party-games-for-adults/), [Swedish](https://getbusted.online/se/festlekar-for-vuxna/), [Danish](https://getbusted.online/dk/festlege-for-voksne/), [Finnish](https://getbusted.online/fi/bilepelit-aikuisille/), [Finland Swedish](https://getbusted.online/fi/sv/festlekar-for-vuxna/), [German](https://getbusted.online/de/partyspiele-fuer-erwachsene/) and [Norwegian](https://getbusted.no/festleker-for-voksne/))
+- [Never have I ever](https://getbusted.online/never-have-i-ever/): rules and 32 ready statements (also in [Irish English](https://getbusted.online/ie/never-have-i-ever/), [Swedish](https://getbusted.online/se/jag-har-aldrig/), [Danish](https://getbusted.online/dk/jeg-har-aldrig/), [Finnish](https://getbusted.online/fi/en-ole-koskaan/), [Finland Swedish](https://getbusted.online/fi/sv/jag-har-aldrig/), [German](https://getbusted.online/de/ich-hab-noch-nie/) and [Norwegian](https://getbusted.no/jeg-har-aldri/))
+- Hen, stag and bachelor parties: [UK](https://getbusted.online/stag-and-hen/), [Ireland](https://getbusted.online/ie/hen-and-stag-games/), [German JGA](https://getbusted.online/de/jga-spiele/), [Finnish polttarit](https://getbusted.online/fi/polttarit/), [Finland Swedish](https://getbusted.online/fi/sv/mohippa-svensexa/), [Swedish](https://getbusted.online/se/svensexa-mohippa/), [Danish](https://getbusted.online/dk/polterabend/) and [Norwegian](https://getbusted.no/utdrikningslag/)
 - [Help](https://getbusted.online/help/)
 - [Purchases & refunds](https://getbusted.online/purchases/)
 - [Privacy](https://getbusted.online/privacy/)
@@ -1734,9 +1774,10 @@ entries = []
 for l in NEW_LANGS:
     entries.append(sm_entry(HOME[l], HOME, LANGS + NEW_LANGS + ['no']))
 for l in LANGS + NEW_LANGS:
-    entries.append(sm_entry(FL.GUIDE_PATH[l], FL.GUIDE_PATH, LANGS + NEW_LANGS + ['no']))
+    for alt in (FL.GUIDE_PATH, AL.ALDRI_PATH, LP_ALT['wed']):
+        entries.append(sm_entry(alt[l], alt, LANGS + NEW_LANGS + ['no']))
 entries.append('<url>\n  <loc>' + full(NL.IMPRESSUM) + '</loc>\n</url>')
-for alt, langs in ((HOME, LANGS + NEW_LANGS + ['no']), (HELP, LANGS + ['no']), (LP_ALT['xmas'], LANGS + ['no']), (LP_ALT['cabin'], LANGS + ['no']), (LP_ALT['wed'], LANGS + ['no']), (LP_ALT['season'], LANGS + ['no']), (PRIV, LANGS + ['no']), (TERMS, LANGS + ['no']), (COOK, LANGS + ['no']), (BUY, LANGS + ['no'])):
+for alt, langs in ((HOME, LANGS + NEW_LANGS + ['no']), (HELP, LANGS + ['no']), (LP_ALT['xmas'], LANGS + ['no']), (LP_ALT['cabin'], LANGS + ['no']), (LP_ALT['season'], LANGS + ['no']), (PRIV, LANGS + ['no']), (TERMS, LANGS + ['no']), (COOK, LANGS + ['no']), (BUY, LANGS + ['no'])):
     for l in LANGS:
         entries.append(sm_entry(alt[l], alt, langs))
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(entries) + '\n</urlset>\n', encoding='utf-8')
