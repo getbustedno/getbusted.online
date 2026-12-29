@@ -409,7 +409,7 @@ T.update(NL.NEW_T)
 
 # ---------- Juridiske sider (okt 2026) ----------
 # Oversatt og tilpasset fra getbusted.no/_kilde/juridisk.py (norsk er kilden). Samme fakta og løfter på alle språk.
-# Forskjell: getbusted.online har ingen statistikk og ingen samtykkeboks, bare språkvalget i localStorage (gb-lang).
+# Forskjell: getbusted.online teller besøk på tjeneren (bare summer, Cloudflare) og har ingen samtykkeboks, bare språkvalget i localStorage (gb-lang).
 M = f'<a href="mailto:{MAIL}">{MAIL}</a>'
 
 def tbl(caption, heads, rows):
@@ -423,13 +423,13 @@ LEGAL = {}
 # ===== English (UK-oriented, also EU readers) =====
 LEGAL['en'] = dict(updated_privacy='Last updated: 21 December 2026', updated='Last updated: 7 October 2026', updated_terms='Last updated: 8 October 2026', updated_purchases='Last updated: 8 October 2026')
 
-LEGAL['en']['privacy'] = ('Privacy policy', 'How Get Busted handles personal data in the app and on the websites: no accounts, no ads, no analytics.', 'Privacy', f"""
+LEGAL['en']['privacy'] = ('Privacy policy', 'How Get Busted handles personal data in the app and on the websites: no accounts, no ads, no tracking.', 'Privacy', f"""
 <h2>In short</h2>
 <ul>
   <li>The app has no user accounts, no ads and no analytics tools.</li>
   <li>The names you enter and your settings are stored only on your phone.</li>
   <li>Purchases go through Apple or Google. We use RevenueCat to keep track of which packs you own, with a random ID and no name.</li>
-  <li>This website, getbusted.online, has no visitor statistics and no cookies. It only remembers the language you chose.</li>
+  <li>This website, getbusted.online, uses no cookies. We only count visits as daily totals, and we cannot see who you are.</li>
   <li>If you report a card or suggest a country, only what you send yourself is sent, with no name or ID.</li>
 </ul>
 
@@ -466,9 +466,9 @@ LEGAL['en']['privacy'] = ('Privacy policy', 'How Get Busted handles personal dat
 
 <h2>The websites</h2>
 <h3>Hosting</h3>
-<p>The websites are hosted on GitHub Pages (GitHub, Inc., USA). GitHub logs visitors' IP addresses for security reasons. GitHub is certified under the EU-US Data Privacy Framework. The legal basis is our legitimate interest in delivering the website securely (Art. 6(1)(f)).</p>
-<h3>No statistics on getbusted.online</h3>
-<p>getbusted.online has no visitor statistics, no analytics tools and no cookies. It only remembers the language you chose, in your browser's local storage, and that is never sent to us. Read more on the <a href="{COOK['en']}">cookies page</a>. The Norwegian site getbusted.no counts visits with Metricool, but only if you say yes to statistics there.</p>
+<p>The websites are hosted on GitHub Pages (GitHub, Inc., USA). Traffic to getbusted.online passes through Cloudflare (Cloudflare, Inc., USA), our processor, which handles IP addresses to deliver and protect the site. GitHub logs visitors' IP addresses for security reasons. GitHub is certified under the EU-US Data Privacy Framework. The legal basis is our legitimate interest in delivering the website securely (Art. 6(1)(f)).</p>
+<h3>Visit counts on getbusted.online</h3>
+<p>When you open a page, our server counts that it was shown. We only store daily totals: which page, which country and which website visitors came from. We do not store IP addresses, browser type or time of day, and we cannot recognise you. The legal basis is our legitimate interest in seeing how much the website is used (Art. 6(1)(f)). getbusted.online uses no cookies. It only remembers the language you chose, in your browser's local storage, and that is never sent to us. Read more on the <a href="{COOK['en']}">cookies page</a>. The Norwegian site getbusted.no counts visits with Metricool, but only if you say yes to statistics there.</p>
 <h3>Fonts and links</h3>
 <p>The fonts are on our own server, so nothing is sent to Google or anyone else when the page loads. Links to other services, such as the App Store, Google Play, Instagram or TikTok, only take you there when you tap them.</p>
 
@@ -582,22 +582,22 @@ LEGAL['en']['purchases'] = ('Purchases, cancellation and refunds', 'How purchase
 _tbl = tbl('Storage in the browser on getbusted.online', ['Name', 'What and why', 'How long', 'Consent'], [
   ['<code>gb-lang</code>', "Remembers the language you picked in the language menu (EN, SE, DK or NO), so the site shows the right language next time. Stored in the browser's local storage (localStorage), not sent to anyone.", 'Until you clear browser data or pick another language', 'No, strictly necessary'],
 ])
-LEGAL['en']['cookies'] = ('Cookies and local storage', 'What getbusted.online stores in your browser: no cookies, no statistics, only your language choice.', 'Cookies', f"""
+LEGAL['en']['cookies'] = ('Cookies and local storage', 'What getbusted.online stores in your browser: no cookies, only your language choice.', 'Cookies', f"""
 <h2>In short</h2>
-<p>getbusted.online uses no cookies and no statistics. Your browser only stores the language you chose. That is why there is no consent box on this site.</p>
+<p>getbusted.online uses no cookies. Your browser only stores the language you chose. Visits are counted on our server, without storing or reading anything in your browser. That is why there is no consent box on this site.</p>
 
 <h2>What is stored in your browser</h2>
 {_tbl}
 <p>Storage that is strictly necessary to give you something you have asked for, here the language you chose, does not require consent.</p>
 
-<h2>No statistics</h2>
-<p>getbusted.online has no visitor statistics, no analytics tools and no ads. Nothing is loaded that tracks what you do on the site.</p>
+<h2>Visit counts</h2>
+<p>Our server counts how many times each page is opened. We only store daily totals per page, country and referring website, never IP addresses or anything that identifies you. There are no ads and no analytics scripts on the site.</p>
 
 <h2>Deleting what is stored</h2>
 <p>You can delete the stored language choice by clearing site data for getbusted.online in your browser settings. Next time you open the front page, the site picks the language from your browser's language settings again.</p>
 
 <h2>No other third parties</h2>
-<p>The fonts are on our own server, and there are no embedded videos, maps, ads or social media buttons that load content from others. The site is hosted on GitHub Pages, which logs IP addresses for security, see the <a href="{PRIV['en']}">privacy policy</a>.</p>
+<p>The fonts are on our own server, and there are no embedded videos, maps, ads or social media buttons that load content from others. The site is hosted on GitHub Pages and delivered through Cloudflare, which handle IP addresses for delivery and security, see the <a href="{PRIV['en']}">privacy policy</a>.</p>
 
 <h2>getbusted.no</h2>
 <p>The Norwegian site getbusted.no also uses no cookies. It counts visits with Metricool (Metricool Software S.L., Spain), but only if you tap "Accept" in the box about statistics there. You can change your choice at any time on <a href="{COOK['no']}">getbusted.no</a>.</p>
@@ -615,7 +615,7 @@ LEGAL['sv']['privacy'] = ('Integritetspolicy', 'Så hanterar Get Busted personup
   <li>Appen har inga användarkonton, ingen reklam och inga analysverktyg.</li>
   <li>Namnen ni skriver in och era inställningar sparas bara på telefonen.</li>
   <li>Köp går via Apple eller Google. Vi använder RevenueCat för att hålla koll på vilka paket du äger, med ett slumpmässigt ID utan namn.</li>
-  <li>Den här webbplatsen, getbusted.online, har ingen besöksstatistik och inga cookies. Den kommer bara ihåg språket du har valt.</li>
+  <li>Den här webbplatsen, getbusted.online, använder inga cookies. Vi räknar bara besök som summor per dag och kan inte se vem du är.</li>
   <li>Appen är bara för personer som är minst 18 år.</li>
   <li>Om du rapporterar ett kort eller föreslår ett land skickas bara det du själv skickar in, utan namn eller ID.</li>
 </ul>
@@ -655,9 +655,9 @@ LEGAL['sv']['privacy'] = ('Integritetspolicy', 'Så hanterar Get Busted personup
 
 <h2>Webbplatserna</h2>
 <h3>Drift</h3>
-<p>Webbplatserna ligger hos GitHub Pages (GitHub, Inc., USA). GitHub registrerar besökarnas IP-adresser av säkerhetsskäl. GitHub är certifierat enligt EU-US Data Privacy Framework. Den rättsliga grunden är vårt berättigade intresse av att leverera webbplatsen på ett säkert sätt (artikel 6.1 f).</p>
-<h3>Ingen statistik på getbusted.online</h3>
-<p>getbusted.online har ingen besöksstatistik, inga analysverktyg och inga cookies. Den kommer bara ihåg språket du har valt, i webbläsarens lokala lagring, och det skickas aldrig till oss. Läs mer på sidan om <a href="{COOK['sv']}">cookies</a>. Den norska webbplatsen getbusted.no räknar besök med Metricool (Metricool Software S.L., Madrid, Spanien), men bara om du säger ja till statistik där. Metricool lagrar data inom EU/EES.</p>
+<p>Webbplatserna ligger hos GitHub Pages (GitHub, Inc., USA). Trafiken till getbusted.online går via Cloudflare (Cloudflare, Inc., USA), vårt personuppgiftsbiträde, som behandlar IP-adresser för att leverera och skydda webbplatsen. GitHub registrerar besökarnas IP-adresser av säkerhetsskäl. GitHub är certifierat enligt EU-US Data Privacy Framework. Den rättsliga grunden är vårt berättigade intresse av att leverera webbplatsen på ett säkert sätt (artikel 6.1 f).</p>
+<h3>Besökssiffror på getbusted.online</h3>
+<p>När du öppnar en sida räknar vår server att den har visats. Vi sparar bara summor per dag: vilken sida, vilket land och vilken webbplats besökarna kom från. Vi sparar inte IP-adress, webbläsartyp eller klockslag, och vi kan inte känna igen dig. Den rättsliga grunden är vårt berättigade intresse av att se hur mycket webbplatsen används (artikel 6.1 f). getbusted.online använder inga cookies. Den kommer bara ihåg språket du har valt, i webbläsarens lokala lagring, och det skickas aldrig till oss. Läs mer på sidan om <a href="{COOK['sv']}">cookies</a>. Den norska webbplatsen getbusted.no räknar besök med Metricool (Metricool Software S.L., Madrid, Spanien), men bara om du säger ja till statistik där. Metricool lagrar data inom EU/EES.</p>
 <h3>Typsnitt och länkar</h3>
 <p>Typsnitten ligger på vår egen server, så ingenting skickas till Google eller andra när sidan laddas. Länkar till andra tjänster, till exempel App Store, Google Play, Instagram eller TikTok, tar dig dit först när du trycker på dem.</p>
 
@@ -795,22 +795,22 @@ LEGAL['sv']['purchases'] = ('Köpvillkor och ångerrätt', 'Så fungerar köp i 
 _tbl = tbl('Lagring i webbläsaren på getbusted.online', ['Namn', 'Vad och varför', 'Hur länge', 'Samtycke'], [
   ['<code>gb-lang</code>', 'Kommer ihåg språket du valde i språkmenyn (EN, SE, DK eller NO), så att webbplatsen visar rätt språk nästa gång. Sparas i webbläsarens lokala lagring (localStorage), skickas inte till någon.', 'Tills du rensar webbläsardata eller väljer ett annat språk', 'Nej, nödvändig'],
 ])
-LEGAL['sv']['cookies'] = ('Cookies och lokal lagring', 'Vad getbusted.online sparar i din webbläsare: inga cookies, ingen statistik, bara ditt språkval.', 'Cookies', f"""
+LEGAL['sv']['cookies'] = ('Cookies och lokal lagring', 'Vad getbusted.online sparar i din webbläsare: inga cookies, bara ditt språkval.', 'Cookies', f"""
 <h2>Kort sagt</h2>
-<p>getbusted.online använder inga cookies och ingen statistik. Webbläsaren sparar bara språket du har valt. Därför finns det ingen samtyckesruta på den här webbplatsen.</p>
+<p>getbusted.online använder inga cookies. Webbläsaren sparar bara språket du har valt. Besök räknas på vår server, utan att något sparas i eller läses från din webbläsare. Därför finns det ingen samtyckesruta på den här webbplatsen.</p>
 
 <h2>Det som sparas i din webbläsare</h2>
 {_tbl}
 <p>Lagring som är nödvändig för att ge dig något du har bett om, här språket du valt, kräver inget samtycke.</p>
 
-<h2>Ingen statistik</h2>
-<p>getbusted.online har ingen besöksstatistik, inga analysverktyg och ingen reklam. Ingenting laddas som följer vad du gör på webbplatsen.</p>
+<h2>Besökssiffror</h2>
+<p>Vår server räknar hur många gånger varje sida öppnas. Vi sparar bara summor per dag för sida, land och webbplatsen besökaren kom från, aldrig IP-adresser eller något som identifierar dig. Det finns ingen reklam och inga analysskript på webbplatsen.</p>
 
 <h2>Radera det som sparas</h2>
 <p>Du kan radera det sparade språkvalet genom att rensa webbplatsdata för getbusted.online i webbläsarens inställningar. Nästa gång du öppnar startsidan väljer webbplatsen språk utifrån webbläsarens språkinställningar igen.</p>
 
 <h2>Inga andra tredje parter</h2>
-<p>Typsnitten ligger på vår egen server, och det finns inga inbäddade videor, kartor, reklam eller knappar för sociala medier som laddar innehåll från andra. Webbplatsen ligger hos GitHub Pages, som registrerar IP-adresser av säkerhetsskäl, se <a href="{PRIV['sv']}">integritetspolicyn</a>.</p>
+<p>Typsnitten ligger på vår egen server, och det finns inga inbäddade videor, kartor, reklam eller knappar för sociala medier som laddar innehåll från andra. Webbplatsen ligger hos GitHub Pages och levereras via Cloudflare, som behandlar IP-adresser för leverans och säkerhet, se <a href="{PRIV['sv']}">integritetspolicyn</a>.</p>
 
 <h2>getbusted.no</h2>
 <p>Den norska webbplatsen getbusted.no använder inte heller några cookies. Den räknar besök med Metricool (Metricool Software S.L., Spanien), men bara om du trycker «Godta» i rutan om statistik där. Du kan ändra ditt val när som helst på <a href="{COOK['no']}">getbusted.no</a>.</p>
@@ -828,7 +828,7 @@ LEGAL['da']['privacy'] = ('Privatlivspolitik', 'Sådan behandler Get Busted pers
   <li>Appen har ingen brugerkonti, ingen reklamer og ingen analyseværktøjer.</li>
   <li>De navne, I skriver ind, og jeres indstillinger gemmes kun på telefonen.</li>
   <li>Køb foregår gennem Apple eller Google. Vi bruger RevenueCat til at holde styr på, hvilke pakker du ejer, med et tilfældigt id uden navn.</li>
-  <li>Denne hjemmeside, getbusted.online, har ingen besøgsstatistik og ingen cookies. Den husker kun det sprog, du har valgt.</li>
+  <li>Denne hjemmeside, getbusted.online, bruger ingen cookies. Vi tæller kun besøg som summer pr. dag og kan ikke se, hvem du er.</li>
   <li>Hvis du rapporterer et kort eller foreslår et land, sendes kun det, du selv sender, uden navn eller id.</li>
 </ul>
 
@@ -865,9 +865,9 @@ LEGAL['da']['privacy'] = ('Privatlivspolitik', 'Sådan behandler Get Busted pers
 
 <h2>Hjemmesiderne</h2>
 <h3>Drift</h3>
-<p>Hjemmesiderne ligger hos GitHub Pages (GitHub, Inc., USA). GitHub registrerer de besøgendes IP-adresser af sikkerhedshensyn. GitHub er certificeret under EU-US Data Privacy Framework. Behandlingsgrundlaget er vores legitime interesse i at levere hjemmesiden sikkert (artikel 6, stk. 1, litra f).</p>
-<h3>Ingen statistik på getbusted.online</h3>
-<p>getbusted.online har ingen besøgsstatistik, ingen analyseværktøjer og ingen cookies. Den husker kun det sprog, du har valgt, i browserens lokale lager, og det sendes aldrig til os. Læs mere på siden om <a href="{COOK['da']}">cookies</a>. Den norske hjemmeside getbusted.no tæller besøg med Metricool, men kun hvis du siger ja til statistik dér.</p>
+<p>Hjemmesiderne ligger hos GitHub Pages (GitHub, Inc., USA). Trafikken til getbusted.online går gennem Cloudflare (Cloudflare, Inc., USA), vores databehandler, som behandler IP-adresser for at levere og beskytte hjemmesiden. GitHub registrerer de besøgendes IP-adresser af sikkerhedshensyn. GitHub er certificeret under EU-US Data Privacy Framework. Behandlingsgrundlaget er vores legitime interesse i at levere hjemmesiden sikkert (artikel 6, stk. 1, litra f).</p>
+<h3>Besøgstal på getbusted.online</h3>
+<p>Når du åbner en side, tæller vores server, at den er blevet vist. Vi gemmer kun summer pr. dag: hvilken side, hvilket land og hvilken hjemmeside de besøgende kom fra. Vi gemmer ikke IP-adresse, browsertype eller klokkeslæt, og vi kan ikke genkende dig. Behandlingsgrundlaget er vores legitime interesse i at se, hvor meget hjemmesiden bruges (artikel 6, stk. 1, litra f). getbusted.online bruger ingen cookies. Den husker kun det sprog, du har valgt, i browserens lokale lager, og det sendes aldrig til os. Læs mere på siden om <a href="{COOK['da']}">cookies</a>. Den norske hjemmeside getbusted.no tæller besøg med Metricool, men kun hvis du siger ja til statistik dér.</p>
 <h3>Skrifttyper og links</h3>
 <p>Skrifttyperne ligger på vores egen server, så intet sendes til Google eller andre, når siden indlæses. Links til andre tjenester, for eksempel App Store, Google Play, Instagram eller TikTok, sender dig først derhen, når du trykker på dem.</p>
 
@@ -981,22 +981,22 @@ LEGAL['da']['purchases'] = ('Køb, fortrydelsesret og refusion', 'Sådan fungere
 _tbl = tbl('Lagring i browseren på getbusted.online', ['Navn', 'Hvad og hvorfor', 'Hvor længe', 'Samtykke'], [
   ['<code>gb-lang</code>', 'Husker det sprog, du valgte i sprogmenuen (EN, SE, DK eller NO), så hjemmesiden viser det rigtige sprog næste gang. Gemmes i browserens lokale lager (localStorage) og sendes ikke til nogen.', 'Indtil du sletter browserdata eller vælger et andet sprog', 'Nej, nødvendig'],
 ])
-LEGAL['da']['cookies'] = ('Cookies og lokal lagring', 'Hvad getbusted.online gemmer i din browser: ingen cookies, ingen statistik, kun dit sprogvalg.', 'Cookies', f"""
+LEGAL['da']['cookies'] = ('Cookies og lokal lagring', 'Hvad getbusted.online gemmer i din browser: ingen cookies, kun dit sprogvalg.', 'Cookies', f"""
 <h2>Kort fortalt</h2>
-<p>getbusted.online bruger ingen cookies og ingen statistik. Browseren gemmer kun det sprog, du har valgt. Derfor er der ingen samtykkeboks på denne hjemmeside.</p>
+<p>getbusted.online bruger ingen cookies. Browseren gemmer kun det sprog, du har valgt. Besøg tælles på vores server, uden at noget gemmes i eller læses fra din browser. Derfor er der ingen samtykkeboks på denne hjemmeside.</p>
 
 <h2>Det, der gemmes i din browser</h2>
 {_tbl}
 <p>Lagring, der er nødvendig for at give dig noget, du har bedt om, her det sprog du har valgt, kræver ikke samtykke.</p>
 
-<h2>Ingen statistik</h2>
-<p>getbusted.online har ingen besøgsstatistik, ingen analyseværktøjer og ingen reklamer. Der indlæses intet, som følger, hvad du gør på hjemmesiden.</p>
+<h2>Besøgstal</h2>
+<p>Vores server tæller, hvor mange gange hver side åbnes. Vi gemmer kun summer pr. dag for side, land og den hjemmeside, den besøgende kom fra, aldrig IP-adresser eller noget, der identificerer dig. Der er ingen reklamer og ingen analysescripts på hjemmesiden.</p>
 
 <h2>Slet det, der er gemt</h2>
 <p>Du kan slette det gemte sprogvalg ved at rydde webstedsdata for getbusted.online i browserens indstillinger. Næste gang du åbner forsiden, vælger hjemmesiden sprog ud fra browserens sprogindstillinger igen.</p>
 
 <h2>Ingen andre tredjeparter</h2>
-<p>Skrifttyperne ligger på vores egen server, og der er ingen indlejrede videoer, kort, reklamer eller knapper til sociale medier, som henter indhold fra andre. Hjemmesiden ligger hos GitHub Pages, som registrerer IP-adresser af sikkerhedshensyn, se <a href="{PRIV['da']}">privatlivspolitikken</a>.</p>
+<p>Skrifttyperne ligger på vores egen server, og der er ingen indlejrede videoer, kort, reklamer eller knapper til sociale medier, som henter indhold fra andre. Hjemmesiden ligger hos GitHub Pages og leveres gennem Cloudflare, som behandler IP-adresser for levering og sikkerhed, se <a href="{PRIV['da']}">privatlivspolitikken</a>.</p>
 
 <h2>getbusted.no</h2>
 <p>Den norske hjemmeside getbusted.no bruger heller ingen cookies. Den tæller besøg med Metricool (Metricool Software S.L., Spanien), men kun hvis du trykker «Godta» i boksen om statistik dér. Du kan ændre dit valg når som helst på <a href="{COOK['no']}">getbusted.no</a>.</p>
