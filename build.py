@@ -1137,6 +1137,7 @@ def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
   </div>
 </footer>
 <script src="/season.js" defer></script>
+<script src="/tilbud.js" defer></script>
 <script src="/vaer.js" defer></script>
 <script src="/pakkeinfo.js" defer></script>
 <script>

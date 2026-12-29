@@ -8,6 +8,8 @@ Merk: `python3 build.py` endrer fotlenken («Terms of use», «Användarvillkor�
 
 ## Ingen priser og ingen datoer på en/sv/da
 
+Unntak fra 26. des 2026: godkjente kampanjepriser vises av `tilbud.js` (samme fil i getbusted.no) mens tilbudet varer. `bareIos: true` skriver at prisen gjelder i App Store. Sett til false når Google Play har samme pris.
+
 Vedtatt (okt 2026): sidene på getbusted.online har ingen priser og ingen lanseringspris. Sverige lanseres 29. oktober 2026, samme dag som Norge: /se/ viser datoen, og `LAUNCH` i `season.js` er satt per språk (bare sv). en og da har fortsatt ingen dato.
 - `season.js`: `LAUNCH` er `null` for en og da. Lanseringsbryteren (butikkmerker blir lenker, «Ute nu») er av. Sett en dato først når den er vedtatt for landet. `?launch=1` i adressen fungerer fortsatt som test.
 - Før lansering i et land: bestem pris, dato og tekst, og legg dem inn i `build.py` (PRICE_TXT, UPDATE) sammen.
