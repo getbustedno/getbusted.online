@@ -11,6 +11,7 @@
  * da endres ikke prisruta. Prisene må være godkjent og ligge inne i butikkene først.
  *   bareIos: true  = prisen gjelder bare i App Store, og det skrives på siden.
  *                    Sett til false når Google Play har samme pris.
+ *   merk           = valgfri kort setning etter prisen når bareIos er false.
  * Test en dato: legg ?tilbud=2026-12-31T12:00 til i adressen.
  */
 (function () {
@@ -18,19 +19,19 @@
     { // «Gjør årets siste kupp», godkjent 26. des 2026
       no: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '249 kr', bareIos: false,
             tag: 'Årets siste kupp', h: 'Busted+ til 249 kr', p: 'Alle pakker, også de som kommer i 2027. Du betaler én gang.', etter: 'Fra 1. januar koster det 299 kr.' },
-      sv: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '249 kr', bareIos: true,
+      sv: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '249 kr', bareIos: false,
             tag: 'Årets sista kap', h: 'Busted+ för 249 kr', p: 'Alla paket, även de som kommer 2027. Du betalar en gång.', etter: 'Från 1 januari kostar det 299 kr.' },
-      da: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '179 kr.', bareIos: true,
+      da: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '179 kr.', bareIos: false,
             tag: 'Årets sidste kup', h: 'Busted+ til 179 kr.', p: 'Alle pakker, også dem der kommer i 2027. Du betaler én gang.', etter: 'Fra 1. januar koster det 199 kr.' },
-      en: { fra: '2026-12-26T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '£19.99', bareIos: true,
+      en: { fra: '2026-12-26T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '£19.99', bareIos: false, merk: 'UK price.',
             tag: 'Last steal of the year', h: 'Busted+ for £19.99', p: 'Every pack, even the ones coming in 2027. You pay once.', etter: 'It goes up to £22.99 on 1 January.' },
-      'en-IE': { fra: '2026-12-29T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '€22.99', bareIos: true,
+      'en-IE': { fra: '2026-12-29T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '€22.99', bareIos: false,
             tag: 'Last steal of the year', h: 'Busted+ for €22.99', p: 'Every pack, even the ones coming in 2027. You pay once.', etter: 'It goes up to €26.99 on 1 January.' },
-      de: { fra: '2026-12-29T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '22,99 €', bareIos: true,
+      de: { fra: '2026-12-29T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '22,99 €', bareIos: false,
             tag: 'Letzter Coup des Jahres', h: 'Busted+ für 22,99 €', p: 'Alle Pakete, auch die für 2027. Du zahlst einmal.', etter: 'Ab 1. Januar kostet es 26,99 €.' },
-      fi: { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: true,
+      fi: { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: false,
             tag: 'Vuoden viimeinen löytö', h: 'Busted+ hintaan 22,99 €', p: 'Kaikki paketit, myös vuonna 2027 tulevat. Maksat kerran.', etter: 'Hinta on 26,99 € 1. tammikuuta alkaen.' },
-      'sv-FI': { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: true,
+      'sv-FI': { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: false,
             tag: 'Årets sista kap', h: 'Busted+ för 22,99 €', p: 'Alla paket, även de som kommer 2027. Du betalar en gång.', etter: 'Från 1 januari kostar det 26,99 €.' }
     }
   ];
@@ -87,7 +88,7 @@
   var wrap = el('div', 'wrap'), t = el('div', 'tb-t'), k = el('p', 'tb-k'), dag = el('span', 'tb-d');
   k.appendChild(el('span', '', o.tag)); k.appendChild(dag);
   t.appendChild(k); t.appendChild(el('p', 'tb-h', o.h));
-  t.appendChild(el('p', 'tb-p', [o.p, o.etter, o.bareIos ? tx.ios : ''].filter(Boolean).join(' ')));
+  t.appendChild(el('p', 'tb-p', [o.p, o.etter, o.bareIos ? tx.ios : o.merk].filter(Boolean).join(' ')));
   var a = el('a', 'tb-b', o.bareIos ? tx.knappIos : tx.knapp), ua = navigator.userAgent;
   a.href = o.lenke || (o.bareIos || /iPhone|iPad|iPod/.test(ua) ? IOS : /Android/.test(ua) ? PLAY : document.querySelector(tx.anker) ? tx.anker : '/' + tx.anker);
   wrap.appendChild(t); wrap.appendChild(a); stripe.appendChild(wrap);
@@ -98,7 +99,7 @@
     var amt = plus.querySelector('.amt');
     if (amt) { var vanlig = amt.textContent; amt.textContent = o.pris; angre.push(function () { amt.textContent = vanlig; }); }
     else { amt = el('div', 'amt', o.pris); plus.firstElementChild.appendChild(amt); lagt.push(amt); }
-    var merke = el('span', 'tag', o.tag), note = el('p', 'tb-n', [o.etter, o.bareIos ? tx.ios : ''].filter(Boolean).join(' '));
+    var merke = el('span', 'tag', o.tag), note = el('p', 'tb-n', [o.etter, o.bareIos ? tx.ios : o.merk].filter(Boolean).join(' '));
     plus.lastElementChild.appendChild(merke); plus.lastElementChild.appendChild(note); lagt.push(merke, note);
   }
 
