@@ -5,7 +5,7 @@
  * og i Busted+-ruta under priser. Alt regnes ut fra klokka: før «fra» og etter «til» vises ingenting,
  * og en side som står åpen når fristen går ut, fjerner tilbudet selv.
  *
- * Landet leses fra <html lang>. Land uten egen oppføring (Irland, Tyskland, Finland) får ikke noe tilbud.
+ * Landet leses fra <html lang>. Land uten egen oppføring får ikke noe tilbud.
  *
  * NYTT TILBUD: legg en ny oppføring i TILBUD. «pris» og «etter» kan utelates (f.eks. når en ny pakke slippes),
  * da endres ikke prisruta. Prisene må være godkjent og ligge inne i butikkene først.
@@ -23,15 +23,27 @@
       da: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '179 kr.', bareIos: true,
             tag: 'Årets sidste kup', h: 'Busted+ til 179 kr.', p: 'Alle pakker, også dem der kommer i 2027. Du betaler én gang.', etter: 'Fra 1. januar koster det 199 kr.' },
       en: { fra: '2026-12-26T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '£19.99', bareIos: true,
-            tag: 'Last steal of the year', h: 'Busted+ for £19.99', p: 'Every pack, even the ones coming in 2027. You pay once.', etter: 'It goes up to £22.99 on 1 January.' }
+            tag: 'Last steal of the year', h: 'Busted+ for £19.99', p: 'Every pack, even the ones coming in 2027. You pay once.', etter: 'It goes up to £22.99 on 1 January.' },
+      'en-IE': { fra: '2026-12-29T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '€22.99', bareIos: true,
+            tag: 'Last steal of the year', h: 'Busted+ for €22.99', p: 'Every pack, even the ones coming in 2027. You pay once.', etter: 'It goes up to €26.99 on 1 January.' },
+      de: { fra: '2026-12-29T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '22,99 €', bareIos: true,
+            tag: 'Letzter Coup des Jahres', h: 'Busted+ für 22,99 €', p: 'Alle Pakete, auch die für 2027. Du zahlst einmal.', etter: 'Ab 1. Januar kostet es 26,99 €.' },
+      fi: { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: true,
+            tag: 'Vuoden viimeinen löytö', h: 'Busted+ hintaan 22,99 €', p: 'Kaikki paketit, myös vuonna 2027 tulevat. Maksat kerran.', etter: 'Hinta on 26,99 € 1. tammikuuta alkaen.' },
+      'sv-FI': { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: true,
+            tag: 'Årets sista kap', h: 'Busted+ för 22,99 €', p: 'Alla paket, även de som kommer 2027. Du betalar en gång.', etter: 'Från 1 januari kostar det 26,99 €.' }
     }
   ];
   var TX = {
     no: { igjen: function (n) { return n === 1 ? '1 dag igjen' : n + ' dager igjen'; }, siste: 'Siste dag', ios: 'Prisen gjelder i App Store.', knapp: 'Hent appen', knappIos: 'Åpne App Store', felt: 'Tilbud', anker: '#last-ned' },
     sv: { igjen: function (n) { return n === 1 ? '1 dag kvar' : n + ' dagar kvar'; }, siste: 'Sista dagen', ios: 'Priset gäller i App Store.', knapp: 'Hämta appen', knappIos: 'Öppna App Store', felt: 'Erbjudande', anker: '#download' },
     da: { igjen: function (n) { return n === 1 ? '1 dag tilbage' : n + ' dage tilbage'; }, siste: 'Sidste dag', ios: 'Prisen gælder i App Store.', knapp: 'Hent appen', knappIos: 'Åbn App Store', felt: 'Tilbud', anker: '#download' },
-    en: { igjen: function (n) { return n === 1 ? '1 day left' : n + ' days left'; }, siste: 'Last day', ios: 'UK price, App Store only.', knapp: 'Get the app', knappIos: 'Open the App Store', felt: 'Offer', anker: '#download' }
+    en: { igjen: function (n) { return n === 1 ? '1 day left' : n + ' days left'; }, siste: 'Last day', ios: 'UK price, App Store only.', knapp: 'Get the app', knappIos: 'Open the App Store', felt: 'Offer', anker: '#download' },
+    de: { igjen: function (n) { return n === 1 ? 'Noch 1 Tag' : 'Noch ' + n + ' Tage'; }, siste: 'Letzter Tag', ios: 'Der Preis gilt im App Store.', knapp: 'App holen', knappIos: 'App Store öffnen', felt: 'Angebot', anker: '#download' },
+    fi: { igjen: function (n) { return n === 1 ? '1 päivä jäljellä' : n + ' päivää jäljellä'; }, siste: 'Viimeinen päivä', ios: 'Hinta on voimassa App Storessa.', knapp: 'Hanki sovellus', knappIos: 'Avaa App Store', felt: 'Tarjous', anker: '#download' }
   };
+  TX['sv-FI'] = TX.sv;
+  TX['en-IE'] = Object.assign({}, TX.en, { ios: 'App Store price.' });
   var IOS = 'https://apps.apple.com/app/id6822369497';
   var PLAY = 'https://play.google.com/store/apps/details?id=no.getbusted.app';
 
