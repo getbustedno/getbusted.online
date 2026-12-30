@@ -4,39 +4,46 @@
 # Finland og Tyskland er ikke åpnet i butikkene ennå: merkene sier «Tulossa pian» / «Bald verfügbar» og er ikke lenker.
 # Irland og Finland: App Store og Google Play er åpne (21. des). Tyskland: begge fra 21. des.
 
-NEW_LANGS = ['fi', 'fs', 'de', 'ie']
-HREFLANG = {'fi': 'fi', 'fs': 'sv-FI', 'de': 'de', 'ie': 'en-IE'}
-NEW_HOME = {'fi': '/fi/', 'fs': '/fi/sv/', 'de': '/de/', 'ie': '/ie/'}
+NEW_LANGS = ['fi', 'fs', 'de', 'ie', 'au']
+# Land som bare har forside (ikke egne sider for festleker, «jeg har aldri» og utdrikningslag)
+HOME_ONLY = {'au'}
+HREFLANG = {'fi': 'fi', 'fs': 'sv-FI', 'de': 'de', 'ie': 'en-IE', 'au': 'en-AU'}
+NEW_HOME = {'fi': '/fi/', 'fs': '/fi/sv/', 'de': '/de/', 'ie': '/ie/', 'au': '/au/'}
 # Hjelp og juridiske sider: finsk, tysk og irsk bruker de engelske, finlandssvensk de svenske
-FALLBACK = {'fi': 'en', 'fs': 'sv', 'de': 'en', 'ie': 'en'}
+FALLBACK = {'fi': 'en', 'fs': 'sv', 'de': 'en', 'ie': 'en', 'au': 'en'}
 IMPRESSUM = '/de/impressum/'
 
-NEW_COLORS = {'latka': '#4A90E2', 'vappu': '#F2D43D', 'juhannus': '#7CC36A', 'laiva': '#3FA7D6', 'karneval': '#E63946', 'afterski': '#FBD59E'}
+NEW_COLORS = {'sommer': '#F2A93B', 'latka': '#4A90E2', 'vappu': '#F2D43D', 'juhannus': '#7CC36A', 'laiva': '#3FA7D6', 'karneval': '#E63946', 'afterski': '#FBD59E'}
 NEW_COUNTS = {
  'fi': {'original': 229, 'jul': 178, 'hytta': 176, 'nach': 175, 'latka': 173, 'vappu': 177, 'juhannus': 174, 'laiva': 176},
  'de': {'original': 380, 'jul': 230, 'fotball': 341, 'utdrikning': 176, 'karneval': 181, 'afterski': 190},
  'ie': {'original': 271, 'jul': 193, 'paddys': 178, 'fotball': 176, 'nach': 155, 'utdrikning': 159, 'student': 162},
+ 'au': {'original': 202, 'sommer': 153, 'fotball': 154, 'nach': 156, 'student': 158, 'utdrikning': 151},
 }
 NEW_COUNTS['fs'] = NEW_COUNTS['fi']  # finlandssvensk spilles med de samme kortene
 NEW_RELEASE = {'karneval': '2027-01-15', 'afterski': '2027-02-01'}
 
 # Omslag i hero: (venstre, høyre)
 HERO_COVERS = {'fi': ('cover_jul_fi.jpg', 'cover_hytta_fi.jpg'), 'fs': ('cover_jul_sv.jpg', 'cover_hytta_sv.jpg'),
-               'de': ('cover_jul_de.jpg', 'cover_hytta_de.jpg'), 'ie': ('cover_jul_en.jpg', 'cover_hytta_en.jpg')}
-OG_IMG = {'fi': 'og_fi.jpg', 'fs': 'og_fs.jpg', 'de': 'og_de.jpg', 'ie': 'og_ie.jpg'}
+               'de': ('cover_jul_de.jpg', 'cover_hytta_de.jpg'), 'ie': ('cover_jul_en.jpg', 'cover_hytta_en.jpg'),
+               'au': ('cover_sommer_au.jpg', 'cover_fotball_au.jpg')}
+HERO_C = {'au': ('#F2A93B', '#3DAA6D')}  # glød rundt omslagene når det ikke er jul og hytta
+OG_IMG = {'fi': 'og_fi.jpg', 'fs': 'og_fs.jpg', 'de': 'og_de.jpg', 'ie': 'og_ie.jpg', 'au': 'og_au.jpg'}
 # Skjermbilder fra appen: bare Irland (samme som engelsk). Finsk og tysk har ingen ferdige skjermbilder uten drikketekst.
 SHOTS_FROM = {'ie': 'en'}
 
 FLAG_FI = "<svg viewBox='0 0 18 11' width='22' height='13' aria-hidden='true'><rect width='18' height='11' fill='#fff'/><path d='M6.5,0 V11 M0,5.5 H18' stroke='#002F6C' stroke-width='3'/></svg>"
 FLAG_DE = "<svg viewBox='0 0 5 3' width='22' height='13' aria-hidden='true'><rect width='5' height='1' fill='#000'/><rect y='1' width='5' height='1' fill='#DD0000'/><rect y='2' width='5' height='1' fill='#FFCE00'/></svg>"
 FLAG_IE = "<svg viewBox='0 0 3 2' width='22' height='13' aria-hidden='true'><rect width='1' height='2' fill='#169B62'/><rect x='1' width='1' height='2' fill='#fff'/><rect x='2' width='1' height='2' fill='#FF883E'/></svg>"
+FLAG_AU = "<svg viewBox='0 0 60 36' width='22' height='13' aria-hidden='true'><rect width='60' height='36' fill='#012169'/><path d='M0,0 30,18 M30,0 0,18' stroke='#fff' stroke-width='4'/><path d='M0,0 30,18 M30,0 0,18' stroke='#C8102E' stroke-width='1.8'/><path d='M15,0 V18 M0,9 H30' stroke='#fff' stroke-width='6'/><path d='M15,0 V18 M0,9 H30' stroke='#C8102E' stroke-width='3.4'/><g fill='#fff'><circle cx='15' cy='27' r='3.4'/><circle cx='45' cy='6.5' r='2'/><circle cx='45' cy='29' r='2'/><circle cx='37.5' cy='16' r='2'/><circle cx='52' cy='14' r='2'/><circle cx='48' cy='20' r='1.1'/></g></svg>"
 NEW_MADE = {
  'fi': ('Kirjoitettu Suomeen, ei käännetty', FLAG_FI),
  'fs': ('Skrivet för Finland, inte översatt', FLAG_FI),
  'de': ('Für Deutschland geschrieben, nicht übersetzt', FLAG_DE),
  'ie': ('Written for Ireland, not translated', FLAG_IE),
+ 'au': ('Written for Australia, not translated', FLAG_AU),
 }
-NEW_SHOTS_LABEL = {'fi': 'Kuvia sovelluksesta', 'fs': 'Skärmbilder från appen', 'de': 'Screenshots aus der App', 'ie': 'Screenshots from the app'}
+NEW_SHOTS_LABEL = {'fi': 'Kuvia sovelluksesta', 'fs': 'Skärmbilder från appen', 'de': 'Screenshots aus der App', 'ie': 'Screenshots from the app', 'au': 'Screenshots from the app'}
 
 NEW_YEAR = {
  'fi': [('original', 'Joka ilta'), ('jul', 'Marras-tammi'), ('latka', 'Talvi ja kevät'), ('vappu', 'Huhti-toukokuu'), ('juhannus', 'Kesäkuu'),
@@ -45,8 +52,9 @@ NEW_YEAR = {
         ('laiva', 'Hela året'), ('hytta', 'Hela året'), ('nach', 'Varje helg')],
  'de': [('original', 'Jeden Abend'), ('jul', 'Nov-Jan'), ('karneval', 'Jan-Feb'), ('afterski', 'Winter'), ('utdrikning', 'Das ganze Jahr'), ('fotball', 'Spieltag')],
  'ie': [('original', 'Every night'), ('jul', 'Nov-Jan'), ('paddys', 'March'), ('fotball', 'Match day'), ('utdrikning', 'All year'), ('student', 'Term time'), ('nach', 'Every weekend')],
+ 'au': [('original', 'Every night'), ('sommer', 'Dec-Feb'), ('fotball', 'Match day'), ('student', 'O-Week and semester'), ('utdrikning', 'All year'), ('nach', 'Every weekend')],
 }
-NEW_YEAR_T = {'fi': ('Ympäri vuoden', 'Katso kaikki paketit'), 'fs': ('Hela året', 'Se alla paket'), 'de': ('Das ganze Jahr', 'Alle Pakete ansehen'), 'ie': ('All year round', 'See all packs')}
+NEW_YEAR_T = {'fi': ('Ympäri vuoden', 'Katso kaikki paketit'), 'fs': ('Hela året', 'Se alla paket'), 'de': ('Das ganze Jahr', 'Alle Pakete ansehen'), 'ie': ('All year round', 'See all packs'), 'au': ('All year round', 'See all packs')}
 
 # Heltekortet i hero: ordrett fra cards.json (pekeleken, nivå 1, uten alkohol, sex og spillernavn)
 HERO_KORT = {
@@ -78,14 +86,21 @@ HERO_KORT = {
         ('IEP0045', 'pek', 'could fool a tourist into believing anything'),
         ('IES0058', 'pek', 'would go on Erasmus and never come back'),
         ('IEU0057', 'pek', "would get on with the bride's Mammy best")],
+ 'au': [('AU0052', 'pek', 'would fight a bin chicken for a hot chip'),
+        ('AU0046', 'pek', 'would bring a salad to a barbecue and defend it'),
+        ('AU0044', 'pek', 'would ring triple zero over a huntsman'),
+        ('AU0042', 'pek', 'would be first to start the Nutbush'),
+        ('AUB0024', 'pek', 'would buy an inflatable flamingo and lose it by lunch'),
+        ('AUF0023', 'pek', 'would get beaten by a kid at backyard cricket'),
+        ('AUU0023', 'pek', 'would get married in thongs')],
 }
 HERO_HEAD = {'fi': {'pek': 'Kolmesta - osoita sitä, joka'}, 'fs': {'pek': 'På tre - peka på den som'},
-             'de': {'pek': 'Auf drei - zeigt auf die Person, die'}, 'ie': {'pek': 'On three, point at the one who'}}
+             'de': {'pek': 'Auf drei - zeigt auf die Person, die'}, 'ie': {'pek': 'On three, point at the one who'}, 'au': {'pek': 'On three, point at the one who'}}
 HERO_FOOT = {'fi': 'Se, joka saa eniten sormia, saa 2 pistettä', 'fs': 'Den med flest pekningar får 2 poäng',
-             'de': 'Wer die meisten Finger abbekommt, bekommt 2 Punkte', 'ie': 'Whoever gets the most fingers gets 2 points'}
+             'de': 'Wer die meisten Finger abbekommt, bekommt 2 Punkte', 'ie': 'Whoever gets the most fingers gets 2 points', 'au': 'Whoever gets the most fingers gets 2 points'}
 
 # Eksempelkort (fra cards.json, nivå 1, uten alkohol). Navnene er oppdiktet.
-PK = {'fi': 'Kolmesta - osoita sitä, joka', 'fs': 'På tre - peka på den som', 'de': 'Auf drei - zeigt auf die Person, die', 'ie': 'On three, point at the one who'}
+PK = {'fi': 'Kolmesta - osoita sitä, joka', 'fs': 'På tre - peka på den som', 'de': 'Auf drei - zeigt auf die Person, die', 'ie': 'On three, point at the one who', 'au': 'On three, point at the one who'}
 NEW_SAMPLES = {
  'fi': dict(k='Maistiaisia', h=('Kortteja ', 'sovelluksesta'), lead='Pieni otos paketeista. Nimet vaihtuvat teidän porukkaanne.',
   cards=[('original', 'Original', PK['fi'], 'istuisi Linnan juhlissa väärässä pöydässä koko illan huomaamatta'),
@@ -119,6 +134,14 @@ NEW_SAMPLES = {
          ('utdrikning', 'Stag & Hen', PK['ie'], "would get on with the bride's Mammy best"),
          ('jul', 'Christmas', 'Truth', "Siobhán: what's the worst present you've ever got, and who gave it?"),
          ('paddys', "Paddy's Day", 'Truth', "Cian: what's the most ridiculous thing a tourist has asked you?")]),
+ 'au': dict(k='A taste', h=('Cards from ', 'the app'), lead='A few picks from the Aussie packs. The names get swapped for your crew.',
+  cards=[('original', 'Original', PK['au'], 'would ring triple zero over a huntsman'),
+         ('sommer', 'Summer', PK['au'], 'would come home from the beach with half of it'),
+         ('fotball', 'Footy', PK['au'], 'knows the least about footy and shouts the loudest'),
+         ('student', 'Uni', PK['au'], 'would live off free barbecues for a whole semester'),
+         ('utdrikning', 'Bucks & Hens', PK['au'], 'would plan a hens like a military operation'),
+         ('nach', 'Kick-ons', 'Truth', "Tahlia: what's your signature move at 4am?"),
+         ('original', 'Original', 'Truth', "Banjo: what's the worst reason you've ever given for a sickie?")]),
 }
 
 # Felles for alle nye sider (samme oppbygning som en/sv/da i build.py)
@@ -343,10 +366,42 @@ NEW_T['ie'] = dict(
        priceK='Buying', priceH=('Pay once. ', 'No subscription.')),
 )
 
+NEW_T['au'] = dict(
+  path='/au/', lang='au', title='Aussie party game app for adults, 2-30 players - Get Busted',
+  desc='Party game app for adults 18+: one phone, one reader, 2-30 players. 970+ cards written for Australia, for summer, the footy, uni, bucks and hens and kick-ons.',
+  og='One reader, 970+ Aussie cards and a pack for every season. For iPhone and Android.',
+  nav=[('#how', 'How it works'), ('#packs', 'Packs'), ('#faq', 'FAQ')], download='Download',
+  lead="One reader holds the phone. Everyone else looks at each other, not at a screen. One game for the whole year: Aussie packs for summer, the footy, uni, the bucks or hens and kick-ons in someone's backyard. The pack that fits right now is always first.",
+  soonTo='Coming soon to', note='For adults 18+. Alcohol-free mode is always included.',
+  howK='How it works', howH='Ready in 20 seconds',
+  steps=NEW_T['ie']['steps'],
+  featK='More than just cards', featH='Things only a phone can do',
+  feats=[('Written for Australia', 'Swooping magpies, share house fridges, Origin nights and the Nutbush. Aussie cards, not British ones with a kangaroo on top.')] + NEW_T['ie']['feats'][1:],
+  packsK='Packs', packsH='One for every occasion, all year round',
+  packsLead='From the long weekend to grand final day. Every pack below has its own Aussie cards, written for Aussie crews, and the pack that fits the season is always first. Try 5 cards from any pack for free before you buy.',
+  packs=[('original', 'cover_original.jpg', 'Original', '50 free cards every night', None),
+         ('sommer', 'cover_sommer_au.jpg', 'Summer', 'The beach, the barbie and the long weekend', None),
+         ('fotball', 'cover_fotball_au.jpg', 'Footy', 'AFL, NRL, Origin, the cricket and the Matildas', None),
+         ('student', 'cover_student_au.jpg', 'Uni', 'O-Week, share houses and HECS debt', None),
+         ('utdrikning', 'cover_utdrikning_au.jpg', 'Bucks & Hens', 'For the one getting married, and the party bus', None),
+         ('nach', 'cover_nach_au.jpg', 'Kick-ons', "Someone's got a backyard and nobody's going home", None)],
+  specialsK='', specialsH='', specials=[], soon='Coming soon',
+  prices=NEW_T['ie']['prices'],
+  respK='Play smart', respH='Made for a good night', resp=NEW_T['ie']['resp'],
+  faqK='Questions', faqH='FAQ',
+  faq=[(q, a) if q != 'How do I get the Irish cards?' else ('How do I get the Aussie cards?', 'Pick Australia on the start screen. Phones set to English (Australia) start there by themselves.') for q, a in NEW_T['ie']['faq']],
+  help='Help', privacy='Privacy', contact='Contact', foot='Adults 18+',
+  terms='Terms of use', cookies='Cookies', buy='Purchases & refunds', skip='Skip to content', orgno='Org. no.', country='Norway',
+  u=_u(h1=('The party game that ', 'runs the night', ''),
+       stats=[('970+', 'Aussie cards'), ('6', 'packs for every season'), ('2-30', 'players'), ('Free', 'to get started')],
+       shots=['Team play', 'Twists', 'Rapid', 'Odds', 'Big text'], groups=['Out now', 'Coming soon', 'Only in Australia'], cards='cards', freeCards='50 free cards every night',
+       priceK='Buying', priceH=('Pay once. ', 'No subscription.')),
+)
+
 # Butikkmerker: ('ios'|'play', live?) Live = lenke via season.js (STORE). Ikke live = «snart»-tekst og ingen lenke.
-STORES = {'fi': (True, True), 'fs': (True, True), 'de': (True, True), 'ie': (True, True)}  # (App Store, Google Play). 21. des: Play åpnet i FI og IE. DE åpnet i Play samme dag (171 land).
+STORES = {'fi': (True, True), 'fs': (True, True), 'de': (True, True), 'ie': (True, True), 'au': (True, True)}  # (App Store, Google Play). 21. des: Play åpnet i FI og IE. DE åpnet i Play samme dag (171 land).
 STORE_URL = {'ios': 'https://apps.apple.com/app/id6822369497', 'play': 'https://play.google.com/store/apps/details?id=no.getbusted.app'}
-DL_ON = {'fi': 'Lataa', 'fs': 'Hämta i', 'de': 'Laden im', 'ie': 'Download on'}
+DL_ON = {'fi': 'Lataa', 'fs': 'Hämta i', 'de': 'Laden im', 'ie': 'Download on', 'au': 'Download on'}
 
 # Bryteren Suomi / Svenska øverst på den finske siden
 FI_SWITCH = {'fi': ('Suomi', 'Svenska'), 'fs': ('Suomi', 'Svenska')}
@@ -376,24 +431,25 @@ FLAGS = {
  'fi': _cross('#fff', '#002F6C', 18, 11, 6.5).replace("stroke-width='2'", "stroke-width='3'"),
  'en': "<svg viewBox='0 0 60 36' aria-hidden='true'><rect width='60' height='36' fill='#012169'/><path d='M0,0 60,36 M60,0 0,36' stroke='#fff' stroke-width='7'/><path d='M0,0 60,36 M60,0 0,36' stroke='#C8102E' stroke-width='3'/><path d='M30,0 V36 M0,18 H60' stroke='#fff' stroke-width='11'/><path d='M30,0 V36 M0,18 H60' stroke='#C8102E' stroke-width='6'/></svg>",
  'ie': FLAG_IE.replace(" width='22' height='13'", ''),
+ 'au': FLAG_AU.replace(" width='22' height='13'", ''),
  'de': FLAG_DE.replace(" width='22' height='13'", ''),
 }
 # Landnavn på sidens språk (som country.names i appen)
-_N_EN = {'no': 'Norway', 'sv': 'Sweden', 'da': 'Denmark', 'en': 'United Kingdom', 'ie': 'Ireland', 'fi': 'Finland', 'de': 'Germany'}
-_N_SV = {'no': 'Norge', 'sv': 'Sverige', 'da': 'Danmark', 'en': 'Storbritannien', 'ie': 'Irland', 'fi': 'Finland', 'de': 'Tyskland'}
+_N_EN = {'no': 'Norway', 'sv': 'Sweden', 'da': 'Denmark', 'en': 'United Kingdom', 'ie': 'Ireland', 'fi': 'Finland', 'de': 'Germany', 'au': 'Australia'}
+_N_SV = {'no': 'Norge', 'sv': 'Sverige', 'da': 'Danmark', 'en': 'Storbritannien', 'ie': 'Irland', 'fi': 'Finland', 'de': 'Tyskland', 'au': 'Australien'}
 COUNTRY_NAMES = {
- 'en': _N_EN, 'ie': _N_EN, 'sv': _N_SV, 'fs': _N_SV,
- 'da': {'no': 'Norge', 'sv': 'Sverige', 'da': 'Danmark', 'en': 'Storbritannien', 'ie': 'Irland', 'fi': 'Finland', 'de': 'Tyskland'},
- 'fi': {'no': 'Norja', 'sv': 'Ruotsi', 'da': 'Tanska', 'en': 'Iso-Britannia', 'ie': 'Irlanti', 'fi': 'Suomi', 'de': 'Saksa'},
- 'de': {'no': 'Norwegen', 'sv': 'Schweden', 'da': 'Dänemark', 'en': 'Großbritannien', 'ie': 'Irland', 'fi': 'Finnland', 'de': 'Deutschland'},
+ 'en': _N_EN, 'ie': _N_EN, 'au': _N_EN, 'sv': _N_SV, 'fs': _N_SV,
+ 'da': {'no': 'Norge', 'sv': 'Sverige', 'da': 'Danmark', 'en': 'Storbritannien', 'ie': 'Irland', 'fi': 'Finland', 'de': 'Tyskland', 'au': 'Australien'},
+ 'fi': {'no': 'Norja', 'sv': 'Ruotsi', 'da': 'Tanska', 'en': 'Iso-Britannia', 'ie': 'Irlanti', 'fi': 'Suomi', 'de': 'Saksa', 'au': 'Australia'},
+ 'de': {'no': 'Norwegen', 'sv': 'Schweden', 'da': 'Dänemark', 'en': 'Großbritannien', 'ie': 'Irland', 'fi': 'Finnland', 'de': 'Deutschland', 'au': 'Australien'},
 }
-LANG_LABEL = {'no': 'Norsk', 'sv': 'Svenska', 'da': 'Dansk', 'en': 'English', 'ie': 'English', 'fi': 'Suomi · Svenska', 'de': 'Deutsch'}
+LANG_LABEL = {'no': 'Norsk', 'sv': 'Svenska', 'da': 'Dansk', 'en': 'English', 'ie': 'English', 'fi': 'Suomi · Svenska', 'de': 'Deutsch', 'au': 'English'}
 _PT = {'en': ('Choose country', 'Close', 'Missing your country?', 'Suggest a country'),
        'sv': ('Välj land', 'Stäng', 'Missing your country?', 'Suggest a country'),
        'da': ('Vælg land', 'Luk', 'Missing your country?', 'Suggest a country'),
        'fi': ('Valitse maa', 'Sulje', 'Missing your country?', 'Suggest a country'),
        'de': ('Land wählen', 'Schließen', 'Missing your country?', 'Suggest a country')}
-PICK_T = {**_PT, 'ie': _PT['en'], 'fs': _PT['sv']}
+PICK_T = {**_PT, 'ie': _PT['en'], 'au': _PT['en'], 'fs': _PT['sv']}
 # Land som ikke er åpnet i butikkene ennå: får «Kommer snart» i landvalget. Fjern landet herfra når appen med språket er godkjent og ute.
 COUNTRY_SOON = set()  # 21. des: 1.0.5 ute i App Store i FI, DE og IE
-SOON_LABEL = {'en': 'Coming soon', 'ie': 'Coming soon', 'sv': 'Kommer snart', 'fs': 'Kommer snart', 'da': 'Kommer snart', 'fi': 'Tulossa pian', 'de': 'Bald verfügbar'}
+SOON_LABEL = {'en': 'Coming soon', 'ie': 'Coming soon', 'au': 'Coming soon', 'sv': 'Kommer snart', 'fs': 'Kommer snart', 'da': 'Kommer snart', 'fi': 'Tulossa pian', 'de': 'Bald verfügbar'}

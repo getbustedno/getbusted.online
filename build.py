@@ -1036,7 +1036,7 @@ def packs(lst, t):
 CUR = ' aria-current="page"'
 
 LANG_ITEMS = [('EN', 'en', 'English'), ('IE', 'ie', 'Ireland'), ('SE', 'sv', 'Svenska'), ('DK', 'da', 'Dansk'), ('NO', 'no', 'Norsk'),
-              ('FI', 'fi', 'Suomi'), ('DE', 'de', 'Deutsch')]
+              ('FI', 'fi', 'Suomi'), ('DE', 'de', 'Deutsch'), ('AU', 'au', 'Australia')]
 
 def in_all(alt):
     # Sidene som finnes for alle land, også de nye (FI, FS, DE, IE)
@@ -1044,7 +1044,7 @@ def in_all(alt):
 
 def _lhref(l, alt):
     # Sider som ikke finnes for de nye landene, lenker til landets forside
-    return alt[l] if l not in NEW_LANGS or in_all(alt) else HOME[l]
+    return alt[l] if l in alt and (l not in NEW_LANGS or in_all(alt)) else HOME[l]
 
 def _cur(t, l):
     return t['lang'] == l or (t['lang'] == 'fs' and l == 'fi')
@@ -1074,6 +1074,7 @@ try { var c = localStorage.getItem('gb-lang'), l = navigator.language || '';
   else if (!c && /^fi\\b/i.test(l)) location.replace('/fi/');
   else if (!c && /^de\\b/i.test(l)) location.replace('/de/');
   else if (!c && (/^en-IE/i.test(l) || /^ga\\b/i.test(l))) location.replace('/ie/');
+  else if (!c && /^en-AU/i.test(l)) location.replace('/au/');
   else if (!c && /^sv\\b/i.test(l)) location.replace('/se/');
   else if (!c && /^da\\b/i.test(l)) location.replace('/dk/'); } catch (e) {}
 </script>"""
@@ -1081,7 +1082,7 @@ try { var c = localStorage.getItem('gb-lang'), l = navigator.language || '';
 def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
     """Felles ramme: head, header og footer. alt = adressene til samme side på hvert språk."""
     url = full(alt[t['lang']])
-    langs = LANGS + (NEW_LANGS if in_all(alt) else []) + (['no'] if hreflang_no else [])
+    langs = LANGS + ([l for l in NEW_LANGS if l in alt] if in_all(alt) else []) + (['no'] if hreflang_no else [])
     hl = '\n'.join(f'<link rel="alternate" hreflang="{NL.HREFLANG.get(l, l)}" href="{full(alt[l])}">' for l in langs)
     new = t['lang'] in NEW_LANGS
     launch = '' if new else ' data-launch="cta"'
@@ -1235,6 +1236,7 @@ def home(t):
     jul = {'en': 'cover_jul_en.jpg', 'sv': 'cover_jul_sv.jpg', 'da': 'cover_jul_da.jpg'}.get(L, 'cover_jul.jpg')
     hyt = f'cover_hytta_{L}.jpg'
     if L in NL.HERO_COVERS: jul, hyt = NL.HERO_COVERS[L]
+    hc = NL.HERO_C.get(L, ('#E0473E', '#C7864A'))
     ios_live, play_live = NL.STORES.get(L, (True, True))
     badge = lambda store, svg, live: store_badge(t, store) if live else f'<span class="badge">{svg}<span><small>{E(t["soonTo"])}</small><b>{"App Store" if store == "ios" else "Google Play"}</b></span></span>'
     sw = ''
@@ -1259,8 +1261,8 @@ def home(t):
       <p class="note">{E(t['note'])}</p>
     </div>
     <div class="stage" aria-hidden="true">
-      <img class="cover l" src="/img/{jul}" alt="" style="--c:#E0473E" width="360" height="503">
-      <img class="cover r" src="/img/{hyt}" alt="" style="--c:#C7864A" width="360" height="503">
+      <img class="cover l" src="/img/{jul}" alt="" style="--c:{hc[0]}" width="360" height="503">
+      <img class="cover r" src="/img/{hyt}" alt="" style="--c:{hc[1]}" width="360" height="503">
       {hero_card_html(L)}
     </div>
   </div>
@@ -1533,6 +1535,7 @@ def landing(t, key):
     return page.replace('</head>', '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
 
 def lp_links(L, cur=None):
+    if L in NL.HOME_ONLY: return ''
     # Interne lenker mellom landingssidene. Nye land har festleker, «jeg har aldri» og utdrikningslag.
     items = [(FL.GUIDE_PATH[L], FL.GUIDE[L]['menu'])] if cur != 'guide' else []
     if cur != 'aldri': items.append((AL.ALDRI_PATH[L], AL.ALDRI[L]['menu']))
@@ -1617,10 +1620,11 @@ def guide_page(t, src=FL.GUIDE, alt=FL.GUIDE_PATH, cur='guide'):
     page = shell(t, alt, g['title'], g['desc'], body)
     return page.replace('</head>', '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
 
-for lang in LANGS + NEW_LANGS:
+GUIDE_LANGS = [l for l in NEW_LANGS if l not in NL.HOME_ONLY]
+for lang in LANGS + GUIDE_LANGS:
     write(FL.GUIDE_PATH[lang], guide_page(T[lang]))
     write(AL.ALDRI_PATH[lang], aldri_page(T[lang]))
-for lang in NEW_LANGS:
+for lang in GUIDE_LANGS:
     write(LP_ALT['wed'][lang], guide_page(T[lang], WD.WED, LP_ALT['wed'], 'wed'))
 
 for lang in LANGS:
@@ -1737,7 +1741,7 @@ AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Searc
 ROBOTS = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in AI_BOTS) + 'Sitemap: https://getbusted.online/sitemap.xml\n'
 LLMS = """# Get Busted
 
-> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Out now in the UK, Ireland, Norway, Sweden, Denmark, Finland and Germany. Separate cards written for each country (not translations).
+> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Out now in the UK, Ireland, Australia, Norway, Sweden, Denmark, Finland and Germany. Separate cards written for each country (not translations).
 
 Key facts:
 - Levels: Mild, Cheeky and Get Fu**ed (the most adult level). The levels stack: Cheeky includes Mild, and Get Fu**ed includes everything.
@@ -1754,6 +1758,7 @@ Key facts:
 - [Suomi](https://getbusted.online/fi/): bilepeli aikuisille, suomalaiset kortit (also in Finland Swedish: https://getbusted.online/fi/sv/)
 - [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten
 - [Ireland](https://getbusted.online/ie/): Irish cards and packs
+- [Australia](https://getbusted.online/au/): Aussie cards and packs (Summer, Footy, Uni, Bucks & Hens, Kick-ons)
 - [Norsk](https://getbusted.no/): festspill for voksne, norske kort
 - [Party games for adults](https://getbusted.online/party-games-for-adults/): eight games with rules, no equipment (also in [Irish English](https://getbusted.online/ie/party-games-for-adults/), [Swedish](https://getbusted.online/se/festlekar-for-vuxna/), [Danish](https://getbusted.online/dk/festlege-for-voksne/), [Finnish](https://getbusted.online/fi/bilepelit-aikuisille/), [Finland Swedish](https://getbusted.online/fi/sv/festlekar-for-vuxna/), [German](https://getbusted.online/de/partyspiele-fuer-erwachsene/) and [Norwegian](https://getbusted.no/festleker-for-voksne/))
 - [Never have I ever](https://getbusted.online/never-have-i-ever/): rules and 32 ready statements (also in [Irish English](https://getbusted.online/ie/never-have-i-ever/), [Swedish](https://getbusted.online/se/jag-har-aldrig/), [Danish](https://getbusted.online/dk/jeg-har-aldrig/), [Finnish](https://getbusted.online/fi/en-ole-koskaan/), [Finland Swedish](https://getbusted.online/fi/sv/jag-har-aldrig/), [German](https://getbusted.online/de/ich-hab-noch-nie/) and [Norwegian](https://getbusted.no/jeg-har-aldri/))
@@ -1774,9 +1779,9 @@ def sm_entry(loc, alt, langs):
 entries = []
 for l in NEW_LANGS:
     entries.append(sm_entry(HOME[l], HOME, LANGS + NEW_LANGS + ['no']))
-for l in LANGS + NEW_LANGS:
+for l in LANGS + GUIDE_LANGS:
     for alt in (FL.GUIDE_PATH, AL.ALDRI_PATH, LP_ALT['wed']):
-        entries.append(sm_entry(alt[l], alt, LANGS + NEW_LANGS + ['no']))
+        entries.append(sm_entry(alt[l], alt, LANGS + GUIDE_LANGS + ['no']))
 entries.append('<url>\n  <loc>' + full(NL.IMPRESSUM) + '</loc>\n</url>')
 for alt, langs in ((HOME, LANGS + NEW_LANGS + ['no']), (HELP, LANGS + ['no']), (LP_ALT['xmas'], LANGS + ['no']), (LP_ALT['cabin'], LANGS + ['no']), (LP_ALT['season'], LANGS + ['no']), (PRIV, LANGS + ['no']), (TERMS, LANGS + ['no']), (COOK, LANGS + ['no']), (BUY, LANGS + ['no'])):
     for l in LANGS:

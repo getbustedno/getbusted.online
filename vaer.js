@@ -8,7 +8,7 @@
  */
 (function () {
   var hero = document.querySelector('.hero');
-  if (!hero || !window.fetch) return;
+  if (!hero || !window.fetch || document.documentElement.lang === 'en-AU') return; // ingen værdata for Australia
   var LANG = (document.documentElement.lang || 'no').slice(0, 2);
   var LAND = { sv: 'se', da: 'dk', en: 'gb' }[LANG] || 'no';
   var root = document.documentElement;

@@ -59,10 +59,20 @@
       mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
     return Date.UTC(y, mo - 1, da);
   }
+  var AU = document.documentElement.lang === 'en-AU'; // snudde årstider
+  if (AU) { TX.k.sommer = 'Beach season'; S.host.packs = ['fotball', 'nach']; S.vinter.packs = ['fotball', 'nach']; S.vinter.p = 'leaves'; S.vinter.col = S.host.col; S.paske.packs = ['nach']; S.nyttar.packs = ['sommer', 'nach']; S.sommer.packs = ['sommer', 'fotball']; S.vaar.packs = ['utdrikning', 'sommer']; S.halloween.packs = ['nach']; }
+  function seasonAU(md) {
+    if (md >= 1231 || md <= 101) return 'nyttar';
+    if (md >= 1201 || md <= 229) return 'sommer';
+    if (md <= 531) return 'host';
+    if (md <= 831) return 'vinter';
+    return 'vaar';
+  }
   function seasonFor(now) {
     var t = new Date(now.getTime() + 3600e3), y = t.getUTCFullYear();
     var md = (t.getUTCMonth() + 1) * 100 + t.getUTCDate(), day = Date.UTC(y, t.getUTCMonth(), t.getUTCDate()), e = easter(y);
     if (day >= e - 7 * 864e5 && day <= e + 864e5) return 'paske';
+    if (AU) return seasonAU(md);
     if (md >= 1010 && md <= 1101) return 'halloween';
     if (md >= 1113 && md <= 1220) return 'julebord';
     if (md >= 1221 && md <= 1226) return 'jul';
@@ -94,6 +104,7 @@
     en: { re: /the night\s*$/i, halloween: 'Halloween', julebord: 'the Christmas party', jul: 'the holidays', nyttar: "New Year's Eve", vinter: 'the ski trip', paske: 'Easter weekend', sommer: 'the summer nights' }
   }[LANG];
   var h1 = document.querySelector('.hero h1');
+  if (AU && ORD) { ORD.vinter = null; ORD.sommer = 'summer'; }
   if (ORD && ORD[season] && h1) {
     var tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), tn, sist = null;
     while ((tn = tw.nextNode())) if (tn.nodeValue.trim()) sist = tn;
@@ -203,7 +214,7 @@
     var pick = lead.concat(['jul', 'hytta', 'reise', 'nach']).filter(function (k, i, a) { return a.indexOf(k) === i && gp[k] && (k !== 'halloween' || season === 'halloween'); });
     covers.forEach(function (img, i) {
       var k = pick[i]; if (!k) return;
-      img.src = '/img/cover_' + k + '.jpg';
+      img.src = AU ? gp[k].querySelector('img').src : '/img/cover_' + k + '.jpg';
       img.style.setProperty('--c', gp[k].style.getPropertyValue('--c'));
     });
   }

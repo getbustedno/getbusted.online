@@ -10,7 +10,7 @@
   if ((!tiles.length && !gps.length) || !window.fetch) return;
   var LANG = (document.documentElement.lang || 'no').slice(0, 2);
   // Egne kort for Irland (en-IE) og Finland (fi, sv-FI): dataene ligger under ie, fi og fs
-  var DL = ({ fi: 'fi', 'sv-FI': 'fs', 'en-IE': 'ie' })[document.documentElement.lang] || LANG;
+  var DL = ({ fi: 'fi', 'sv-FI': 'fs', 'en-IE': 'ie', 'en-AU': 'au' })[document.documentElement.lang] || LANG;
   var TX = {
     no: { kort: 'kort', niv: ['Mild', 'Frekk', 'Get Fu**ed'], nivT: 'Nivåer', mix: 'Kortmiks', smak: 'Smakebiter', lukk: 'Lukk',
       orig: 'Gratis: 50 kort hver kveld. Lås opp alt med Busted+.', start: 'Med fra start', hint: 'Trykk for å se innholdet',
