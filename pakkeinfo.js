@@ -32,6 +32,10 @@
       orig: 'Ilmainen: 50 korttia joka ilta. Avaa kaikki Busted+:lla.', start: 'Mukana alusta asti', hint: 'Napauta nähdäksesi sisällön',
       head: { pekeleken: 'Kolmesta - osoita sitä, joka', drikk_om: 'Busted, jos olet', sannhet: 'Totuus', navnekort: 'Haaste' },
       typ: { drikk_om: 'Busted, jos', pekeleken: 'Osoitusleikki', navnekort: 'Haaste', sannhet: 'Totuus', duell: 'Kaksintaistelu', regel: 'Uusi sääntö', hemmelig: 'Salainen tehtävä', runde: 'Pöydän ympäri', sang: 'Biisikortti', quiz: 'Visa' } },
+    is: { kort: 'spil', niv: ['Milt', 'Djarft', 'Get Fu**ed'], nivT: 'Styrkur', mix: 'Blanda', smak: 'Sýnishorn', lukk: 'Loka',
+      orig: 'Ókeypis: 50 spil á hverju kvöldi. Opnaðu allt með Busted+.', start: 'Með frá upphafi', hint: 'Ýttu til að sjá innihaldið',
+      head: { pekeleken: 'Á þremur - bendið á þann sem', drikk_om: 'Busted ef þú hefur', sannhet: 'Sannleikur', navnekort: 'Áskorun' },
+      typ: { drikk_om: 'Busted ef', pekeleken: 'Bendileikur', navnekort: 'Áskorun', sannhet: 'Sannleikur', duell: 'Einvígi', regel: 'Ný regla', hemmelig: 'Leyniverkefni', runde: 'Hringinn', sang: 'Lagaspil', quiz: 'Spurning' } },
     en: { kort: 'cards', niv: ['Mild', 'Cheeky', 'Get Fu**ed'], nivT: 'Levels', mix: 'Card mix', smak: 'Sneak peek', lukk: 'Close',
       orig: 'Free: 50 cards every night. Unlock everything with Busted+.', start: 'In from day one', hint: 'Tap to see what is inside',
       head: { pekeleken: 'On three, point at the one who', drikk_om: 'Have you ever ...', sannhet: 'Truth', navnekort: 'Challenge' },
@@ -90,7 +94,7 @@
     var maks = Math.max.apply(null, p.niv) || 1;
     var bars = p.niv.map(function (n, i) { return '<div class="pi-bar"><b>' + TX.niv[i] + '</b><i><em style="width:' + (100 * n / maks).toFixed(0) + '%"></em></i><span>' + n + '</span></div>'; }).join('');
     var chips = p.typer.slice(0, 6).map(function (t) { return '<span>' + esc(TX.typ[t[0]] || t[0]) + '<b>' + t[1] + '</b></span>'; }).join('');
-    var smak = p.smak.map(function (k) { return '<div class="pi-k"><p class="h">' + esc(TX.head[k.t] || '') + '</p><p class="t">' + esc(k.x) + (k.t === 'drikk_om' && LANG !== 'de' && LANG !== 'fi' ? '?' : '') + '</p></div>'; }).join('');
+    var smak = p.smak.map(function (k) { return '<div class="pi-k"><p class="h">' + esc(TX.head[k.t] || '') + '</p><p class="t">' + esc(k.x) + (k.t === 'drikk_om' && LANG !== 'de' && LANG !== 'fi' && LANG !== 'is' ? '?' : '') + '</p></div>'; }).join('');
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.className = 'pi';
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
