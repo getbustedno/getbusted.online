@@ -91,7 +91,8 @@
   var T = S[season];
   if (LANG !== 'no' && season === 'mai17') T = S.vaar; // 17. mai bare på norsk
   var kicker = TX.k[season] || T.k;
-  var launched = (!!LAUNCH && now.getTime() >= at(LAUNCH)) || /[?&]launch=1/.test(location.search);
+  var landSoon = document.documentElement.hasAttribute('data-soon'); // landet står som «Kommer snart»
+  var launched = !landSoon && ((!!LAUNCH && now.getTime() >= at(LAUNCH)) || /[?&]launch=1/.test(location.search));
   var root = document.documentElement;
   root.setAttribute('data-season', season);
   root.style.setProperty('--season', T.c);

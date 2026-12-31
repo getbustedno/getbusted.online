@@ -524,5 +524,25 @@ _PT = {'is': ('Veldu land', 'Loka', 'Missing your country?', 'Suggest a country'
        'de': ('Land wählen', 'Schließen', 'Missing your country?', 'Suggest a country')}
 PICK_T = {**_PT, 'ie': _PT['en'], 'au': _PT['en'], 'fs': _PT['sv']}
 # Land som ikke er åpnet i butikkene ennå: får «Kommer snart» i landvalget. Fjern landet herfra når appen med språket er godkjent og ute.
-COUNTRY_SOON = set()  # 21. des: 1.0.5 ute i App Store i FI, DE og IE
+COUNTRY_SOON = {'au', 'is'}  # 31. des: kommer med 1.0.6. Tøm settet når 1.0.6 er ute i begge butikker, og kjør build.py: da får sidene butikklenker, vanlige tekster og videresending igjen.
 SOON_LABEL = {'is': 'Væntanlegt', 'en': 'Coming soon', 'ie': 'Coming soon', 'au': 'Coming soon', 'sv': 'Kommer snart', 'fs': 'Kommer snart', 'da': 'Kommer snart', 'fi': 'Tulossa pian', 'de': 'Bald verfügbar'}
+
+# Tekster mens landet står som «Kommer snart». Alt her slås av av seg selv når landet tas ut av COUNTRY_SOON.
+SOON_T = {
+  'au': dict(download='Coming soon', soonTo='Coming soon', group='In from day one',
+             desc='Coming soon to Australia: a party game app for adults 18+. One phone, one reader, 2-30 players. 970+ Aussie cards for summer, the footy, uni, bucks and hens and kick-ons.',
+             og='Coming soon to iPhone and Android: one reader, 970+ Aussie cards and a pack for every season.',
+             faq={'How do I get the Aussie cards?': ('How do I get the Aussie cards?', 'They arrive with the next update of the app. Then you pick Australia on the start screen, and phones set to English (Australia) start there by themselves.'),
+                  'Where do I get it?': ('When is it out?', 'Soon, on iPhone and Android. The Aussie cards are ready and arrive with the next update in the App Store and on Google Play.')}),
+  'is': dict(download='Væntanlegt', group='Með frá byrjun',
+             desc='Væntanlegt á Íslandi: partíleikur fyrir 18 ára og eldri. Einn sími, einn lesari og 2-30 leikmenn. Yfir 480 íslensk spil fyrir partíið, jólin, áramótin og útihátíðina.',
+             og='Væntanlegt fyrir iPhone og Android: einn lesari, yfir 480 íslensk spil og sérpakki fyrir útihátíðina.',
+             faq={'Hvernig fæ ég íslensku spilin?': ('Hvernig fæ ég íslensku spilin?', 'Þau koma með næstu uppfærslu á appinu. Þá velur þú Ísland á upphafsskjánum og símar sem eru stilltir á íslensku byrja þar sjálfkrafa.'),
+                  'Hvar fæ ég appið?': ('Hvenær kemur þetta út?', 'Bráðum, bæði fyrir iPhone og Android. Íslensku spilin eru tilbúin og koma með næstu uppfærslu í App Store og Google Play.')}),
+}
+for _l in COUNTRY_SOON & set(SOON_T):
+    _s, _t = SOON_T[_l], NEW_T[_l]
+    assert set(_s['faq']) <= {q for q, _ in _t['faq']}, _l
+    _t.update(download=_s['download'], soonTo=_s.get('soonTo', _t['soonTo']), desc=_s['desc'], og=_s['og'], faq=[_s['faq'].get(q, (q, a)) for q, a in _t['faq']])
+    _t['u']['groups'] = [_s['group']] + list(_t['u']['groups'][1:])
+    STORES[_l] = (False, False)

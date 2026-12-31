@@ -1080,6 +1080,9 @@ try { var c = localStorage.getItem('gb-lang'), l = navigator.language || '';
   else if (!c && /^da\\b/i.test(l)) location.replace('/dk/'); } catch (e) {}
 </script>"""
 
+# Land som står som «Kommer snart» får ikke telefoner sendt til seg: der er det ingen butikklenker ennå.
+REDIRECT = '\n'.join(l for l in REDIRECT.split('\n') if not any(f"replace('/{c}/')" in l for c in NL.COUNTRY_SOON))
+
 def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
     """Felles ramme: head, header og footer. alt = adressene til samme side på hvert språk."""
     url = full(alt[t['lang']])
@@ -1094,7 +1097,7 @@ def shell(t, alt, title, desc, body, hreflang_no=True, redirect=False):
     dl = '#download' if redirect else home + '#download'
     L = t['lang']
     return f"""<!doctype html>
-<html lang="{NL.HREFLANG.get(t['lang'], t['lang'])}">
+<html lang="{NL.HREFLANG.get(t['lang'], t['lang'])}"{' data-soon' if t['lang'] in NL.COUNTRY_SOON else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1742,7 +1745,7 @@ AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Searc
 ROBOTS = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in AI_BOTS) + 'Sitemap: https://getbusted.online/sitemap.xml\n'
 LLMS = """# Get Busted
 
-> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Out now in the UK, Ireland, Australia, Norway, Sweden, Denmark, Finland, Iceland and Germany. Separate cards written for each country (not translations).
+> Get Busted is a party card game app for adults (18+) on iPhone and Android, made in Norway. One person holds the phone and reads the cards out loud; everyone else plays together. 2 to 30 players. Out now in the UK, Ireland, Norway, Sweden, Denmark, Finland and Germany. Australia and Iceland are coming soon. Separate cards written for each country (not translations).
 
 Key facts:
 - Levels: Mild, Cheeky and Get Fu**ed (the most adult level). The levels stack: Cheeky includes Mild, and Get Fu**ed includes everything.
@@ -1759,8 +1762,8 @@ Key facts:
 - [Suomi](https://getbusted.online/fi/): bilepeli aikuisille, suomalaiset kortit (also in Finland Swedish: https://getbusted.online/fi/sv/)
 - [Deutsch](https://getbusted.online/de/): Partyspiel für Erwachsene, deutsche Karten
 - [Ireland](https://getbusted.online/ie/): Irish cards and packs
-- [Australia](https://getbusted.online/au/): Aussie cards and packs (Summer, Footy, Uni, Bucks & Hens, Kick-ons)
-- [Ísland](https://getbusted.online/is/): partíleikur fyrir fullorðna, Icelandic cards (Original, Christmas & New Year, summer festival)
+- [Australia](https://getbusted.online/au/): coming soon, Aussie cards and packs (Summer, Footy, Uni, Bucks & Hens, Kick-ons)
+- [Ísland](https://getbusted.online/is/): partíleikur fyrir fullorðna, coming soon, Icelandic cards (Original, Christmas & New Year, summer festival)
 - [Norsk](https://getbusted.no/): festspill for voksne, norske kort
 - [Party games for adults](https://getbusted.online/party-games-for-adults/): eight games with rules, no equipment (also in [Irish English](https://getbusted.online/ie/party-games-for-adults/), [Swedish](https://getbusted.online/se/festlekar-for-vuxna/), [Danish](https://getbusted.online/dk/festlege-for-voksne/), [Finnish](https://getbusted.online/fi/bilepelit-aikuisille/), [Finland Swedish](https://getbusted.online/fi/sv/festlekar-for-vuxna/), [German](https://getbusted.online/de/partyspiele-fuer-erwachsene/) and [Norwegian](https://getbusted.no/festleker-for-voksne/))
 - [Never have I ever](https://getbusted.online/never-have-i-ever/): rules and 32 ready statements (also in [Irish English](https://getbusted.online/ie/never-have-i-ever/), [Swedish](https://getbusted.online/se/jag-har-aldrig/), [Danish](https://getbusted.online/dk/jeg-har-aldrig/), [Finnish](https://getbusted.online/fi/en-ole-koskaan/), [Finland Swedish](https://getbusted.online/fi/sv/jag-har-aldrig/), [German](https://getbusted.online/de/ich-hab-noch-nie/) and [Norwegian](https://getbusted.no/jeg-har-aldri/))
