@@ -15,26 +15,10 @@
  * Test en dato: legg ?tilbud=2026-12-31T12:00 til i adressen.
  */
 (function () {
-  var TILBUD = [
-    { // «Gjør årets siste kupp», godkjent 26. des 2026
-      no: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '249 kr', bareIos: false,
-            tag: 'Årets siste kupp', h: 'Busted+ til 249 kr', p: 'Alle pakker, også de som kommer i 2027. Du betaler én gang.', etter: 'Fra 1. januar koster det 299 kr.' },
-      sv: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '249 kr', bareIos: false,
-            tag: 'Årets sista kap', h: 'Busted+ för 249 kr', p: 'Alla paket, även de som kommer 2027. Du betalar en gång.', etter: 'Från 1 januari kostar det 299 kr.' },
-      da: { fra: '2026-12-26T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '179 kr.', bareIos: false,
-            tag: 'Årets sidste kup', h: 'Busted+ til 179 kr.', p: 'Alle pakker, også dem der kommer i 2027. Du betaler én gang.', etter: 'Fra 1. januar koster det 199 kr.' },
-      en: { fra: '2026-12-26T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '£19.99', bareIos: false, merk: 'UK price.',
-            tag: 'Last steal of the year', h: 'Busted+ for £19.99', p: 'Every pack, even the ones coming in 2027. You pay once.', etter: 'It goes up to £22.99 on 1 January.' },
-      'en-IE': { fra: '2026-12-29T00:00:00+00:00', til: '2027-01-01T00:00:00+00:00', pris: '€22.99', bareIos: false,
-            tag: 'Last steal of the year', h: 'Busted+ for €22.99', p: 'Every pack, even the ones coming in 2027. You pay once.', etter: 'It goes up to €26.99 on 1 January.' },
-      de: { fra: '2026-12-29T00:00:00+01:00', til: '2027-01-01T00:00:00+01:00', pris: '22,99 €', bareIos: false,
-            tag: 'Letzter Coup des Jahres', h: 'Busted+ für 22,99 €', p: 'Alle Pakete, auch die für 2027. Du zahlst einmal.', etter: 'Ab 1. Januar kostet es 26,99 €.' },
-      fi: { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: false,
-            tag: 'Vuoden viimeinen löytö', h: 'Busted+ hintaan 22,99 €', p: 'Kaikki paketit, myös vuonna 2027 tulevat. Maksat kerran.', etter: 'Hinta on 26,99 € 1. tammikuuta alkaen.' },
-      'sv-FI': { fra: '2026-12-29T00:00:00+02:00', til: '2027-01-01T00:00:00+02:00', pris: '22,99 €', bareIos: false,
-            tag: 'Årets sista kap', h: 'Busted+ för 22,99 €', p: 'Alla paket, även de som kommer 2027. Du betalar en gång.', etter: 'Från 1 januari kostar det 26,99 €.' }
-    }
-  ];
+  // Ingen aktive tilbud. Mal (kampanjen i desember 2026 ligger i git-historikken), én blokk per kampanje og <html lang>:
+  // { no: { fra: 'ÅÅÅÅ-MM-DDT00:00:00+01:00', til: 'ÅÅÅÅ-MM-DDT00:00:00+01:00', pris: '', bareIos: false,
+  //         tag: 'Kort merke', h: 'Overskrift', p: 'Én setning.', etter: 'Hva som skjer etterpå.' }, sv: {...} }
+  var TILBUD = [];
   var TX = {
     no: { igjen: function (n) { return n === 1 ? '1 dag igjen' : n + ' dager igjen'; }, siste: 'Siste dag', ios: 'Prisen gjelder i App Store.', knapp: 'Hent appen', knappIos: 'Åpne App Store', felt: 'Tilbud', anker: '#last-ned' },
     sv: { igjen: function (n) { return n === 1 ? '1 dag kvar' : n + ' dagar kvar'; }, siste: 'Sista dagen', ios: 'Priset gäller i App Store.', knapp: 'Hämta appen', knappIos: 'Öppna App Store', felt: 'Erbjudande', anker: '#download' },
